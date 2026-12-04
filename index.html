@@ -1,0 +1,3151 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f473c" />
+  <title>Arsip Keluarga</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f473c'/%3E%3Cpath d='M18 46V18h24a4 4 0 0 1 4 4v24H22a4 4 0 0 1-4-4zm6-20h14m-14 7h10' stroke='%23f6f3ec' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Arsip%20Keluarga%22%2C%22short_name%22%3A%22ArsipKeluarga%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f6f3ec%22%2C%22theme_color%22%3A%22%232f473c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%3D%2527192%2527%2520height%3D%2527192%2527%2520rx%3D%252736%2527%2520fill%3D%2527%25232f473c%2527%2F%253E%253Cpath%2520d%3D%2527M54%2520138V54h72a12%252012%25200%25200%25201%252012%252012v72H66a12%252012%25200%25200%25201-12-12z%2527%2520stroke%3D%2527%2523f6f3ec%2527%2520stroke-width%3D%25279%2527%2520fill%3D%2527none%2527%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --bg: #f6f3ec;
+      --surface: #fcfbf8;
+      --surface-2: #efeae0;
+      --glass: rgba(252, 251, 248, 0.88);
+      --glass-border: rgba(226, 220, 208, 0.92);
+      --text: #1f1d1a;
+      --muted: #756f66;
+      --border: #e2dcd0;
+      --primary: #2f473c;
+      --primary-hover: #23362d;
+      --primary-soft: #e7ede9;
+      --success: #2d5a43;
+      --success-soft: #e6efe9;
+      --warn: #8c5828;
+      --warn-soft: #f5ece1;
+      --danger: #993b36;
+      --danger-soft: #f6e7e6;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+      --radius: 10px;
+    }
+    [data-theme="dark"] {
+      --bg: #151412;
+      --surface: #1e1c19;
+      --surface-2: #282521;
+      --glass: rgba(30, 28, 25, 0.88);
+      --glass-border: rgba(58, 53, 47, 0.9);
+      --text: #f3efe6;
+      --muted: #a0998e;
+      --border: #332f2a;
+      --primary: #466b5a;
+      --primary-hover: #547d6a;
+      --primary-soft: rgba(70, 107, 90, 0.22);
+      --success: #68a384;
+      --success-soft: rgba(104, 163, 132, 0.16);
+      --warn: #d49b63;
+      --warn-soft: rgba(212, 155, 99, 0.16);
+      --danger: #d97772;
+      --danger-soft: rgba(217, 119, 114, 0.16);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; font-family: var(--font-sans); font-weight: 400; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-feature-settings: "cv02", "cv03", "cv04"; }
+    #family-app-root { position: fixed; inset: 0; z-index: 2147483000; background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: var(--primary); text-decoration: none; }
+    img, video { max-width: 100%; display: block; }
+    b, strong { font-weight: 600; }
+    svg.ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    /* Banner Pratinjau Tenang */
+    .preview-banner { background: #23201d; color: #dfd9ce; font-size: 12px; padding: 6px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; flex-wrap: wrap; z-index: 40; border-bottom: 1px solid #36322d; }
+    .preview-pill { background: rgba(255,255,255,0.1); color: #f6f3ec; padding: 2px 8px; border-radius: 4px; font-weight: 500; font-size: 11px; letter-spacing: 0.03em; }
+
+    /* Layout Utama */
+    .app-body { flex: 1; display: flex; min-height: 0; overflow: hidden; position: relative; }
+    .sidebar { width: 248px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-right: 1px solid var(--glass-border); display: flex; flex-direction: column; padding: 20px 14px; gap: 18px; flex-shrink: 0; z-index: 20; }
+    .brand-box { display: flex; align-items: center; gap: 11px; padding: 4px 8px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: #f6f3ec; display: grid; place-items: center; flex-shrink: 0; }
+    .brand-title { font-family: var(--font-serif); font-weight: 500; font-size: 18px; line-height: 1.15; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; }
+    .nav-btn { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; font-size: 13.5px; font-weight: 400; color: var(--muted); transition: background 0.14s ease, color 0.14s ease; text-align: left; width: 100%; }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--surface-2); color: var(--text); font-weight: 500; }
+    .nav-btn.active .nav-icon { color: var(--primary); }
+    .nav-icon { width: 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+    .nav-badge { margin-left: auto; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; }
+    .sidebar-footer { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .user-chip { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); display: grid; place-items: center; font-family: var(--font-serif); font-weight: 500; font-size: 13px; flex-shrink: 0; overflow: hidden; }
+    .avatar-lg { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--surface-2); color: var(--text); display: grid; place-items: center; font-family: var(--font-serif); font-weight: 500; font-size: 23px; flex-shrink: 0; overflow: hidden; border: 1px solid var(--border); }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    .topbar { height: 60px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--glass-border); padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 15; }
+    .topbar-title { font-family: var(--font-serif); font-size: 20px; font-weight: 500; letter-spacing: -0.015em; display: flex; align-items: center; gap: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .content-scroll { flex: 1; overflow-y: auto; padding: 28px; padding-bottom: 52px; }
+    .container-max { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+    /* Bottom Nav Mobile */
+    .mobile-bottom-nav { display: none; position: fixed; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 14px; box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12); padding: 5px 6px; z-index: 35; justify-content: space-around; align-items: center; }
+    .mob-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px; border-radius: 9px; font-size: 10.5px; font-weight: 500; color: var(--muted); flex: 1; }
+    .mob-nav-btn.active { color: var(--primary); background: var(--surface-2); }
+
+    @media (max-width: 1023px) {
+      .sidebar { display: none; }
+      .mobile-bottom-nav { display: flex; }
+      .topbar { padding: 0 16px; height: 56px; }
+      .content-scroll { padding: 16px; padding-bottom: 96px; }
+      .hide-mobile { display: none !important; }
+    }
+
+    /* Komponen UI Editorial */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .glass-card { background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease; white-space: nowrap; }
+    .btn-primary { background: var(--primary); color: #f8f6f1; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { border-color: var(--muted); }
+    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid transparent; }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; position: relative; }
+    .icon-btn:hover { background: var(--surface-2); }
+    .notif-dot { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 600; display: grid; place-items: center; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 500; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-muted { background: var(--surface-2); color: var(--muted); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .input, .select, .textarea { width: 100%; padding: 8.5px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13.5px; outline: none; transition: border-color 0.14s; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .textarea { min-height: 84px; resize: vertical; line-height: 1.55; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--border); padding: 11px 14px; border-radius: var(--radius); }
+
+    /* Media Card Bergaya Album Cetak */
+    .media-card { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.16s ease; display: flex; flex-direction: column; }
+    .media-card:hover { border-color: var(--muted); }
+    .media-thumb-wrap { aspect-ratio: 4/3; width: 100%; background: var(--surface-2); position: relative; overflow: hidden; }
+    .media-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .media-card:hover .media-thumb-wrap img { transform: scale(1.02); }
+    .media-type-pill { position: absolute; top: 8px; right: 8px; background: rgba(24, 22, 19, 0.72); color: #f6f3ec; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; backdrop-filter: blur(4px); }
+    .media-card-body { padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
+    .media-card-title { font-family: var(--font-serif); font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .media-card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+
+    /* Ledger Statistik Editorial */
+    .ledger-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .ledger-item { padding: 18px 20px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+    .ledger-item:last-child { border-right: none; }
+    .stat-val { font-family: var(--font-serif); font-size: 28px; font-weight: 400; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-item:nth-child(2) { border-right: none; }
+      .ledger-item:nth-child(1), .ledger-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+
+    /* Empty State */
+    .empty-state { text-align: center; padding: 38px 20px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--surface); }
+    .empty-icon { color: var(--muted); opacity: 0.7; }
+
+    /* Login Screen */
+    .login-screen { flex: 1; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: var(--bg); }
+    .login-card { width: 100%; max-width: 410px; display: flex; flex-direction: column; gap: 16px; padding: 30px; }
+    .tab-switch { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+    .tab-switch button { padding: 7px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-switch button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+    /* Modal & Lightbox */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 18, 15, 0.52); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 60; display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+    .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 20px 44px rgba(20, 18, 15, 0.18); display: flex; flex-direction: column; gap: 16px; }
+    .modal-lg { max-width: 840px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .modal-head h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+
+    .lightbox { position: fixed; inset: 0; background: #12110f; z-index: 70; display: flex; overflow: hidden; color: #f5f2eb; }
+    .lb-stage { flex: 1; display: flex; flex-direction: column; position: relative; min-width: 0; }
+    .lb-topbar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .lb-media-wrap { flex: 1; display: grid; place-items: center; overflow: auto; padding: 20px; position: relative; }
+    .lb-media-wrap img { max-height: 80vh; max-width: 100%; object-fit: contain; border-radius: 4px; transition: transform 0.2s ease; }
+    .lb-media-wrap img.zoomed { transform: scale(1.75); cursor: zoom-out; }
+    .lb-media-wrap video { max-height: 80vh; max-width: 100%; border-radius: 4px; background: #000; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #fff; display: grid; place-items: center; }
+    .lb-nav:hover { background: rgba(255,255,255,0.2); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-sidebar { width: 370px; background: var(--surface); color: var(--text); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; padding: 20px; gap: 15px; }
+    @media (max-width: 900px) {
+      .lightbox { flex-direction: column; overflow-y: auto; }
+      .lb-stage { min-height: 52vh; flex: none; }
+      .lb-sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); flex: 1; overflow-y: visible; }
+    }
+
+    /* Vault PIN Keypad */
+    .vault-gate { max-width: 380px; margin: 28px auto; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 28px; }
+    .pin-dots { display: flex; gap: 10px; justify-content: center; margin: 4px 0; }
+    .pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; transition: all 0.12s; }
+    .pin-dot.filled { background: var(--primary); border-color: var(--primary); }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 66px); gap: 8px; justify-content: center; }
+    .pin-key { height: 50px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 16px; font-weight: 500; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+    .pin-key:hover { background: var(--surface-2); border-color: var(--muted); }
+
+    /* Dropzone */
+    .dropzone { border: 1.5px dashed var(--muted); background: var(--bg); border-radius: var(--radius); padding: 26px; text-align: center; cursor: pointer; transition: background 0.15s; }
+    .dropzone.dragover { background: var(--surface-2); border-color: var(--primary); }
+    .progress-track { width: 100%; height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    /* Family Tree Canvas */
+    .tree-viewport { width: 100%; height: 500px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: relative; cursor: grab; user-select: none; }
+    .tree-viewport:active { cursor: grabbing; }
+    .tree-controls { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+
+    /* Chips & Reactions */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--bg); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .chip.selected, .chip:has(input:checked) { background: var(--primary); color: #f8f6f1; border-color: var(--primary); }
+    .react-btn { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-size: 12.5px; display: inline-flex; align-items: center; gap: 4px; }
+    .react-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 500; }
+
+    /* Toast & Section Header */
+    .toast-stack { position: fixed; right: 18px; bottom: 82px; z-index: 95; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { background: #23201d; color: #f6f3ec; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 400; box-shadow: 0 10px 24px rgba(0,0,0,0.22); border-left: 3px solid var(--primary); }
+    .toast.err { border-left-color: #d97772; }
+    .toast.ok { border-left-color: #68a384; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .section-head h2 { font-family: var(--font-serif); font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
+    .section-head h3, .card h3 { font-family: var(--font-serif); font-size: 17.5px; font-weight: 500; letter-spacing: -0.01em; }
+    .kicker { font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+    .draggable-item[draggable="true"] { cursor: move; }
+    .draggable-item.drag-target { outline: 1.5px dashed var(--primary); }
+  </style>
+</head>
+<body>
+  <div id="family-app-root"></div>
+
+  <script type="module">
+    // KONFIGURASI APLIKASI
+    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+
+    // PASTE FIREBASE CONFIG ANDA DI SINI
+    const firebaseConfig = {
+  apiKey: "AIzaSyB_seUVdpa6dr5_m9V92h41AG_wu-qfUcs",
+  authDomain: "arsip-keluarga-inti.firebaseapp.com",
+  projectId: "arsip-keluarga-inti",
+  storageBucket: "arsip-keluarga-inti.firebasestorage.app",
+  messagingSenderId: "926235384195",
+  appId: "1:926235384195:web:7670c7b8464ca5fcbf3eb6"
+    };
+
+    // ==================== PWA SERVICE WORKER (1-FILE BLOB) ====================
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+        self.addEventListener('fetch', e => {});
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      } catch (_) {}
+    }
+
+    // ==================== UTILITAS & KRIPTOGRAFI (WEB CRYPTO API) ====================
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    const randomSalt = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function hashSecret(secret, salt) {
+      return sha256Hex(`${salt}:${secret}`);
+    }
+    async function verifySecret(secret, salt, hash) {
+      if (!secret || !salt || !hash) return false;
+      return (await hashSecret(secret, salt)) === hash;
+    }
+
+    function tokenize(texts) {
+      // shortcut: tokenisasi kata per spasi (>=2 huruf) untuk pencarian Firestore array-contains, upgrade ke Algolia/Typesense jika >20.000 dokumen
+      const raw = texts.filter(Boolean).join(' ').toLowerCase().replace(/[^a-z0-9\u00C0-\u024f\s]/g, ' ');
+      return [...new Set(raw.split(/\s+/).filter((w) => w.length >= 2))].slice(0, 60);
+    }
+
+    function formatBytes(bytes = 0) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+      if (bytes < 1073741824) return `${(bytes / 1048576).toFixed(2)} MB`;
+      return `${(bytes / 1073741824).toFixed(2)} GB`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return esc(iso);
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function todayParts() {
+      const now = new Date();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return { year: now.getFullYear(), mmdd: `${mm}-${dd}`, isoDate: `${now.getFullYear()}-${mm}-${dd}` };
+    }
+
+    function daysUntilBirthday(birthDate) {
+      if (!birthDate) return null;
+      const parts = birthDate.split('-').map(Number);
+      if (parts.length < 3) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let next = new Date(now.getFullYear(), parts[1] - 1, parts[2]);
+      if (next < today) next = new Date(now.getFullYear() + 1, parts[1] - 1, parts[2]);
+      const diff = Math.round((next - today) / 86400000);
+      return { days: diff, age: next.getFullYear() - parts[0] };
+    }
+
+    function daysUntilExpiry(expiryDate) {
+      if (!expiryDate) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const exp = new Date(expiryDate + 'T00:00:00');
+      if (Number.isNaN(exp.getTime())) return null;
+      return Math.round((exp - today) / 86400000);
+    }
+
+    // ==================== CLIENT-SIDE MEDIA PIPELINE (WEBP & VIDEO THUMB) ====================
+    function loadImg(fileOrUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (typeof fileOrUrl === 'string' && /^https?:/i.test(fileOrUrl)) img.crossOrigin = 'anonymous';
+        const url = typeof fileOrUrl === 'string' ? fileOrUrl : URL.createObjectURL(fileOrUrl);
+        img.onload = () => {
+          if (typeof fileOrUrl !== 'string') URL.revokeObjectURL(url);
+          resolve(img);
+        };
+        img.onerror = () => {
+          if (typeof fileOrUrl !== 'string') URL.revokeObjectURL(url);
+          reject(new Error('Gagal memuat gambar'));
+        };
+        img.src = url;
+      });
+    }
+
+    async function renderImageToWebp(img, maxDim, quality) {
+      let { naturalWidth: w, naturalHeight: h } = img;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, w);
+      canvas.height = Math.max(1, h);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((res) => canvas.toBlob(res, 'image/webp', quality));
+      return { blob, width: canvas.width, height: canvas.height };
+    }
+
+    async function processPhotoFile(file) {
+      const img = await loadImg(file);
+      const main = await renderImageToWebp(img, 1920, 0.80);
+      const thumb = await renderImageToWebp(img, 400, 0.75);
+      return { mainBlob: main.blob, thumbBlob: thumb.blob, width: main.width, height: main.height, duration: null };
+    }
+
+    async function processVideoFile(file, maxMb) {
+      if (file.size > maxMb * 1048576) {
+        throw new Error(`Ukuran video (${formatBytes(file.size)}) melebihi batas ${maxMb} MB.`);
+      }
+      return new Promise((resolve, reject) => {
+        const video = document.createElement('video');
+        video.preload = 'metadata';
+        video.muted = true;
+        video.playsInline = true;
+        const url = URL.createObjectURL(file);
+        const cleanup = () => URL.revokeObjectURL(url);
+        video.onerror = () => { cleanup(); reject(new Error('Format video tidak didukung browser.')); };
+        video.onloadeddata = () => {
+          video.currentTime = Math.min(0.5, (video.duration || 0) * 0.1);
+        };
+        video.onseeked = async () => {
+          try {
+            const w = video.videoWidth || 640;
+            const h = video.videoHeight || 360;
+            const scale = w > 400 ? 400 / w : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(w * scale);
+            canvas.height = Math.round(h * scale);
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            const thumbBlob = await new Promise((res) => canvas.toBlob(res, 'image/webp', 0.75));
+            const duration = Math.round(video.duration || 0);
+            cleanup();
+            resolve({ mainBlob: file, thumbBlob, width: w, height: h, duration });
+          } catch (err) {
+            cleanup();
+            reject(err);
+          }
+        };
+        video.src = url;
+      });
+    }
+
+    // ==================== IKON VEKTOR MONOKROM & KONSTANTA FITUR ====================
+    const SVG_PATHS = {
+      brand: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h4"/>',
+      home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',
+      image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+      tree: '<circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5V12m0 0H6v4.5m6-4.5h6v4.5"/>',
+      lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      unlock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.5"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+      sliders: '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>',
+      upload: '<path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>',
+      download: '<path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      minus: '<path d="M5 12h14"/>',
+      close: '<path d="M18 6L6 18M6 6l12 12"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>',
+      moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+      bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+      switch: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+      logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+      calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+      eye: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>',
+      file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+      folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+      heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
+      comment: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      zoom: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/>',
+      menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
+      chevLeft: '<polyline points="15 18 9 12 15 6"/>',
+      chevRight: '<polyline points="9 18 15 12 9 6"/>',
+      archive: '<rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/>',
+      alert: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+      gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'
+    };
+    const ico = (name, size = 16) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG_PATHS[name] || ''}</svg>`;
+
+    const MENUS = [
+      { id: 'dashboard', label: 'Beranda', icon: 'home' },
+      { id: 'gallery', label: 'Galeri', icon: 'image' },
+      { id: 'albums', label: 'Album', icon: 'book' },
+      { id: 'members', label: 'Anggota Keluarga', icon: 'users' },
+      { id: 'tree', label: 'Pohon Keluarga', icon: 'tree' },
+      { id: 'vault', label: 'Berkas Digital', icon: 'lock' },
+      { id: 'search', label: 'Pencarian', icon: 'search' },
+      { id: 'settings', label: 'Pengaturan', icon: 'sliders' }
+    ];
+    const DOC_CATEGORIES = ['KTP', 'KK', 'Akte Kelahiran', 'Ijazah', 'Paspor', 'SIM', 'BPJS', 'Sertifikat', 'Lainnya'];
+    const FAMILY_ROLES = ['Ayah', 'Ibu', 'Anak', 'Kakek', 'Nenek', 'Kerabat'];
+    const EMOJIS = [
+      { key: 'heart', icon: '♥', label: 'Hangat' },
+      { key: 'laugh', icon: '☺', label: 'Ceria' },
+      { key: 'emotional', icon: '✦', label: 'Haru' },
+      { key: 'wow', icon: '★', label: 'Kagum' },
+      { key: 'clap', icon: '✓', label: 'Bangga' }
+    ];
+
+    // ==================== STATE APLIKASI (MURNI MEMORI & FIRESTORE) ====================
+    const state = {
+      ready: false,
+      loginTab: 'admin',
+      currentUser: null, // objek family_member aktif
+      firebaseAdminAuth: null, // objek user Firebase Auth jika login sebagai Admin
+      needsAdminSetup: false, // true jika Admin pertama login di produksi saat koleksi masih kosong
+      activeMenu: 'dashboard',
+      selectedAlbumId: null,
+      selectedMemberProfileId: null,
+      // Status Vault PIN
+      vaultUnlocked: false,
+      vaultUnlockTimer: null,
+      vaultFailedAttempts: 0,
+      vaultLockoutUntil: 0,
+      pinBuffer: '',
+      // Filter Galeri & Pencarian
+      galleryView: 'grid', // 'grid' | 'timeline'
+      galleryFilter: { memberId: '', year: '', albumId: '', mediaType: '', sort: 'newest', limit: 24 },
+      vaultFilter: { ownerId: '', category: '' },
+      searchFilter: { q: '', entity: 'all', memberId: '', yearFrom: '', yearTo: '', docCategory: '' },
+      // Lightbox & Slideshow
+      lightboxMediaId: null,
+      lightboxZoom: false,
+      slideshowTimer: null,
+      // Tree Pan & Zoom
+      treeTransform: { x: 40, y: 36, scale: 1 },
+      treeNodeModalId: null,
+      // Modal Global
+      activeModal: null, // 'upload' | 'albumForm' | 'memberForm' | 'relationForm' | 'docForm' | 'docPreview' | 'switchProfile' | 'mobileMore' | 'notifications'
+      modalPayload: null,
+      uploadProgressText: '',
+      uploadPercent: 0,
+      // Data Koleksi
+      members: [],
+      relations: [],
+      albums: [],
+      media: [],
+      comments: [],
+      reactions: [],
+      documents: [],
+      activities: [],
+      preferences: { theme: 'light', notify_birthday: true, notify_expiry: true, notify_uploads: true },
+      systemStats: { family_title: 'Arsip Keluarga Inti', max_video_mb: 50, quota_limit_bytes: 5 * 1073741824 },
+      toasts: []
+    };
+
+    function notify(msg, type = 'info') {
+      const id = uid('t');
+      state.toasts.push({ id, msg, type });
+      renderToasts();
+      setTimeout(() => {
+        state.toasts = state.toasts.filter((t) => t.id !== id);
+        renderToasts();
+      }, 3400);
+    }
+
+    function resetVaultIdleTimer() {
+      if (state.vaultUnlockTimer) clearTimeout(state.vaultUnlockTimer);
+      if (state.vaultUnlocked) {
+        state.vaultUnlockTimer = setTimeout(() => {
+          state.vaultUnlocked = false;
+          state.pinBuffer = '';
+          if (state.activeMenu === 'vault') renderApp();
+          notify('Brankas Berkas Digital dikunci otomatis karena tidak aktif.', 'info');
+        }, 5 * 60 * 1000);
+      }
+    }
+
+    // ==================== DATA DUMMY KHUSUS PREVIEW (MAKS 1-2 PER KOLEKSI) ====================
+    function svgPhotoDataUri(title, subtitle, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${esc(c1)}"/><stop offset="100%" stop-color="${esc(c2)}"/></linearGradient></defs>
+        <rect width="960" height="640" fill="url(#g)"/>
+        <circle cx="760" cy="150" r="68" fill="rgba(246,243,236,0.16)"/>
+        <path d="M0 475 L270 325 L520 460 L730 350 L960 485 L960 640 L0 640 Z" fill="rgba(24,22,19,0.28)"/>
+        <text x="56" y="532" fill="#f6f3ec" font-family="Georgia, serif" font-size="36">${esc(title)}</text>
+        <text x="56" y="572" fill="rgba(246,243,236,0.82)" font-family="sans-serif" font-size="19">${esc(subtitle)}</text>
+      </svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    async function initPreviewDummyData() {
+      if (!IS_PREVIEW) return;
+      const { year, mmdd, isoDate } = todayParts();
+      const saltAdmin = 'a1b2c3d4';
+      const saltMember = 'e5f6a7b8';
+      const adminPassHash = await hashSecret('admin123', saltAdmin);
+      const adminPinHash = await hashSecret('123456', saltAdmin);
+      const memberPassHash = await hashSecret('rina123', saltMember);
+      const memberPinHash = await hashSecret('654321', saltMember);
+
+      // Maksimal 2 data dummy per koleksi krusial sesuai aturan ketat
+      const bdaySoon = new Date(Date.now() + 9 * 86400000);
+      const bdayMmdd = `${String(bdaySoon.getMonth() + 1).padStart(2, '0')}-${String(bdaySoon.getDate()).padStart(2, '0')}`;
+      const expSoon = new Date(Date.now() + 18 * 86400000);
+      const expIso = `${expSoon.getFullYear()}-${String(expSoon.getMonth() + 1).padStart(2, '0')}-${String(expSoon.getDate()).padStart(2, '0')}`;
+
+      state.members = [
+        {
+          id: 'mem_admin', full_name: 'Budi Santoso', nickname: 'Ayah Budi', role_type: 'admin', family_role: 'Ayah',
+          email: 'ayah@keluarga.id', username: 'ayah', password_hash: adminPassHash, password_salt: saltAdmin,
+          vault_pin_hash: adminPinHash, vault_pin_salt: saltAdmin, avatar_url: '',
+          birth_date: '1982-04-15', birth_mmdd: '04-15', bio: 'Kepala keluarga & penjaga dokumentasi sejarah keluarga.',
+          is_login_enabled: true, is_active: true, created_at: `${isoDate}T08:00:00Z`
+        },
+        {
+          id: 'mem_anak', full_name: 'Rina Santoso', nickname: 'Kak Rina', role_type: 'member', family_role: 'Anak',
+          email: '', username: 'rina', password_hash: memberPassHash, password_salt: saltMember,
+          vault_pin_hash: memberPinHash, vault_pin_salt: saltMember, avatar_url: '',
+          birth_date: `2006-${bdayMmdd}`, birth_mmdd: bdayMmdd, bio: 'Mahasiswi desain visual, suka memotret momen liburan.',
+          is_login_enabled: true, is_active: true, created_at: `${isoDate}T08:05:00Z`
+        }
+      ];
+      state.relations = [
+        { id: 'rel_1', from_member_id: 'mem_admin', to_member_id: 'mem_anak', relation_type: 'parent', created_by: 'mem_admin' }
+      ];
+      const img1 = svgPhotoDataUri('Pagi di Kaliurang', `Catatan ${year - 1}-${mmdd} · Yogyakarta`, '#5f6f61', '#36453b');
+      const img2 = svgPhotoDataUri('Meja Makan Akhir Pekan', `${isoDate} · Rumah Keluarga`, '#8a684c', '#4a382b');
+      state.albums = [
+        {
+          id: 'alb_1', title: 'Kenangan Liburan Keluarga', category: 'Liburan',
+          description: 'Kumpulan foto perjalanan hangat bersama keluarga inti.', event_date: `${year - 1}-${mmdd}`,
+          cover_url: img1, visibility: 'all', shared_member_ids: [],
+          search_tokens: tokenize(['Kenangan Liburan Keluarga', 'perjalanan hangat']), created_by: 'mem_admin', created_at: `${isoDate}T08:10:00Z`
+        }
+      ];
+      state.media = [
+        {
+          id: 'med_1', media_type: 'photo', title: 'Pagi Cerah di Kaliurang',
+          caption_story: 'Udara sejuk pagi hari sambil menikmati teh hangat bersama Ayah dan Kak Rina.',
+          location_name: 'Yogyakarta', file_url: img1, thumbnail_url: img1, storage_path: '', thumbnail_path: '',
+          mime_type: 'image/svg+xml', file_size_bytes: 284000, width: 960, height: 640, duration_seconds: null,
+          taken_at: `${year - 1}-${mmdd}T07:30:00Z`, taken_year: year - 1, taken_year_month: `${year - 1}-${mmdd.slice(0, 2)}`, taken_mmdd: mmdd,
+          album_id: 'alb_1', sort_order: 1, tagged_member_ids: ['mem_admin', 'mem_anak'],
+          search_tokens: tokenize(['Pagi Cerah di Kaliurang', 'Yogyakarta', 'teh hangat']),
+          uploaded_by: 'mem_admin', created_at: `${isoDate}T08:15:00Z`
+        },
+        {
+          id: 'med_2', media_type: 'photo', title: 'Makan Malam Bersama di Rumah',
+          caption_story: 'Masak bersama menu favorit keluarga di ruang makan.',
+          location_name: 'Jakarta', file_url: img2, thumbnail_url: img2, storage_path: '', thumbnail_path: '',
+          mime_type: 'image/svg+xml', file_size_bytes: 246000, width: 960, height: 640, duration_seconds: null,
+          taken_at: `${isoDate}T19:00:00Z`, taken_year: year, taken_year_month: isoDate.slice(0, 7), taken_mmdd: mmdd,
+          album_id: 'alb_1', sort_order: 2, tagged_member_ids: ['mem_anak'],
+          search_tokens: tokenize(['Makan Malam Bersama di Rumah', 'Jakarta', 'menu favorit']),
+          uploaded_by: 'mem_anak', created_at: `${isoDate}T09:00:00Z`
+        }
+      ];
+      state.comments = [
+        { id: 'com_1', media_id: 'med_1', author_member_id: 'mem_anak', author_name: 'Kak Rina', text: 'Kangen suasana pagi di sana!', created_at: `${isoDate}T09:10:00Z` }
+      ];
+      state.reactions = [
+        { id: 'med_1_mem_admin', media_id: 'med_1', member_id: 'mem_admin', emoji_key: 'heart' }
+      ];
+      const sampleDocSvg = svgPhotoDataUri('Arsip Pindaian Dokumen', 'Disimpan utuh sesuai resolusi asli', '#4a463f', '#26231f');
+      state.documents = [
+        {
+          id: 'doc_1', title: 'Paspor RI - Budi Santoso', category: 'Paspor', document_number: 'C8899123',
+          owner_member_id: 'mem_admin', visibility: 'private', file_url: sampleDocSvg, storage_path: '',
+          file_name: 'Paspor_Budi.png', mime_type: 'image/svg+xml', file_size_bytes: 920000,
+          issue_date: '2021-12-20', expiry_date: expIso, notes: 'Perlu diperpanjang bulan ini di kantor imigrasi.',
+          search_tokens: tokenize(['Paspor RI Budi Santoso', 'C8899123', 'imigrasi']),
+          uploaded_by: 'mem_admin', created_at: `${isoDate}T08:30:00Z`
+        },
+        {
+          id: 'doc_2', title: 'Kartu Keluarga (KK) Utama', category: 'KK', document_number: '3174051209880001',
+          owner_member_id: 'mem_admin', visibility: 'family', file_url: sampleDocSvg, storage_path: '',
+          file_name: 'KK_Keluarga_Santoso.png', mime_type: 'image/svg+xml', file_size_bytes: 1180000,
+          issue_date: '2023-02-10', expiry_date: '', notes: 'Dokumen bersama untuk keperluan administrasi seluruh anggota.',
+          search_tokens: tokenize(['Kartu Keluarga KK Utama', '3174051209880001']),
+          uploaded_by: 'mem_admin', created_at: `${isoDate}T08:35:00Z`
+        }
+      ];
+      state.activities = [
+        { id: 'act_1', actor_name: 'Kak Rina', action_type: 'upload', target_title: 'Makan Malam Bersama di Rumah', created_at: `${isoDate}T09:00:00Z` },
+        { id: 'act_2', actor_name: 'Ayah Budi', action_type: 'vault', target_title: 'Paspor RI - Budi Santoso', created_at: `${isoDate}T08:30:00Z` }
+      ];
+    }
+
+    // ==================== BACKEND ADAPTER (PREVIEW IN-MEMORY vs FIREBASE PRODUKSI) ====================
+    let fb = null; // diisi hanya saat IS_PREVIEW === false
+    let unsubListeners = [];
+
+    async function initBackend() {
+      if (IS_PREVIEW) {
+        await initPreviewDummyData();
+        state.ready = true;
+        renderApp();
+        return;
+      }
+      // Mode Produksi Murni (IS_PREVIEW === false)
+      try {
+        const [{ initializeApp }, authMod, fsMod, stMod] = await Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js')
+        ]);
+        const app = initializeApp(firebaseConfig);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+        const storage = stMod.getStorage(app);
+        fb = { auth, db, storage, ...authMod, ...fsMod, ...stMod };
+
+        fb.onAuthStateChanged(auth, async (authUser) => {
+          state.firebaseAdminAuth = authUser;
+          if (authUser) {
+            await bindRealtimeCollections();
+            const existing = state.members.find((m) => m.auth_uid === authUser.uid || (m.email && m.email.toLowerCase() === (authUser.email || '').toLowerCase()));
+            if (existing) {
+              state.currentUser = existing;
+              state.needsAdminSetup = false;
+              await loadUserPreferences(existing.id);
+            } else {
+              state.needsAdminSetup = true;
+            }
+          }
+          state.ready = true;
+          renderApp();
+        });
+      } catch (err) {
+        state.ready = true;
+        renderApp();
+        notify('Gagal menginisialisasi Firebase. Periksa firebaseConfig Anda: ' + err.message, 'err');
+      }
+    }
+
+    async function bindRealtimeCollections() {
+      if (IS_PREVIEW || !fb) return;
+      clearRealtimeListeners();
+      const mapSnap = (colName, targetKey, sortDesc = true) => new Promise((resolve) => {
+        let first = true;
+        const unsub = fb.onSnapshot(fb.collection(fb.db, colName), (snap) => {
+          const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (sortDesc) items.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+          state[targetKey] = items;
+          if (state.currentUser) {
+            const refreshed = state.members.find((m) => m.id === state.currentUser.id);
+            if (refreshed) state.currentUser = refreshed;
+          }
+          if (first) { first = false; resolve(); } else { renderApp(); }
+        }, () => { if (first) { first = false; resolve(); } });
+        unsubListeners.push(unsub);
+      });
+
+      const sysUnsub = fb.onSnapshot(fb.doc(fb.db, 'system_stats', 'summary'), (snap) => {
+        if (snap.exists()) state.systemStats = { ...state.systemStats, ...snap.data() };
+        renderApp();
+      }, () => {});
+      unsubListeners.push(sysUnsub);
+
+      await Promise.all([
+        mapSnap('family_members', 'members', false),
+        mapSnap('family_relations', 'relations', false),
+        mapSnap('albums', 'albums', true),
+        mapSnap('media_items', 'media', true),
+        mapSnap('media_comments', 'comments', false),
+        mapSnap('media_reactions', 'reactions', false),
+        mapSnap('documents', 'documents', true),
+        mapSnap('activity_logs', 'activities', true)
+      ]);
+    }
+
+    function clearRealtimeListeners() {
+      unsubListeners.forEach((u) => { try { u(); } catch (_) {} });
+      unsubListeners = [];
+    }
+
+    async function loadUserPreferences(memberId) {
+      if (IS_PREVIEW || !fb || !memberId) return;
+      try {
+        const snap = await fb.getDoc(fb.doc(fb.db, 'user_preferences', memberId));
+        if (snap.exists()) {
+          state.preferences = { ...state.preferences, ...snap.data() };
+          document.documentElement.setAttribute('data-theme', state.preferences.theme || 'light');
+        }
+      } catch (_) {}
+    }
+
+    async function saveRecord(colName, id, data) {
+      if (IS_PREVIEW) {
+        const keyMap = {
+          family_members: 'members', family_relations: 'relations', albums: 'albums',
+          media_items: 'media', media_comments: 'comments', media_reactions: 'reactions',
+          documents: 'documents', activity_logs: 'activities'
+        };
+        const arr = state[keyMap[colName]];
+        if (arr) {
+          const idx = arr.findIndex((x) => x.id === id);
+          if (idx >= 0) arr[idx] = { ...arr[idx], ...data, id };
+          else arr.unshift({ ...data, id });
+        }
+        return;
+      }
+      await fb.setDoc(fb.doc(fb.db, colName, id), data, { merge: true });
+    }
+
+    async function removeRecord(colName, id) {
+      if (IS_PREVIEW) {
+        const keyMap = {
+          family_members: 'members', family_relations: 'relations', albums: 'albums',
+          media_items: 'media', media_comments: 'comments', media_reactions: 'reactions',
+          documents: 'documents', activity_logs: 'activities'
+        };
+        const k = keyMap[colName];
+        if (k) state[k] = state[k].filter((x) => x.id !== id);
+        return;
+      }
+      await fb.deleteDoc(fb.doc(fb.db, colName, id));
+    }
+
+    async function uploadBlobToStorage(path, blob, onProgress) {
+      if (IS_PREVIEW) {
+        if (onProgress) onProgress(100);
+        return { url: URL.createObjectURL(blob), path: '' };
+      }
+      const storageRef = fb.ref(fb.storage, path);
+      const task = fb.uploadBytesResumable(storageRef, blob);
+      await new Promise((resolve, reject) => {
+        task.on('state_changed', (snap) => {
+          if (onProgress && snap.totalBytes) onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+        }, reject, resolve);
+      });
+      const url = await fb.getDownloadURL(task.snapshot.ref);
+      return { url, path };
+    }
+
+    async function deleteStoragePath(path) {
+      if (IS_PREVIEW || !path || !fb) return;
+      try { await fb.deleteObject(fb.ref(fb.storage, path)); } catch (_) {}
+    }
+
+    async function logActivity(actionType, targetTitle) {
+      if (!state.currentUser) return;
+      const act = {
+        id: uid('act'),
+        actor_member_id: state.currentUser.id,
+        actor_name: state.currentUser.nickname || state.currentUser.full_name,
+        action_type: actionType,
+        target_title: targetTitle,
+        created_at: new Date().toISOString()
+      };
+      await saveRecord('activity_logs', act.id, act);
+    }
+
+    // ==================== HAK AKSES & HELPER DOMAIN ====================
+    const isAdmin = () => state.currentUser?.role_type === 'admin';
+    const canManageItem = (ownerFieldVal) => isAdmin() || (state.currentUser && ownerFieldVal === state.currentUser.id);
+    const memberById = (id) => state.members.find((m) => m.id === id);
+    const visibleAlbums = () => state.albums.filter((a) => isAdmin() || a.visibility === 'all' || a.created_by === state.currentUser?.id || (a.shared_member_ids || []).includes(state.currentUser?.id));
+    const visibleDocuments = () => state.documents.filter((d) => isAdmin() || d.owner_member_id === state.currentUser?.id || d.visibility === 'family');
+
+    function getNotificationItems() {
+      const notes = [];
+      const activeMembers = state.members.filter((m) => m.is_active !== false);
+      if (state.preferences.notify_birthday) {
+        activeMembers.forEach((m) => {
+          const b = daysUntilBirthday(m.birth_date);
+          if (b && b.days <= 30) {
+            notes.push({
+              icon: 'gift',
+              title: b.days === 0 ? `Hari ini ulang tahun ${m.nickname || m.full_name} ke-${b.age}` : `Ulang tahun ${m.nickname || m.full_name} dalam ${b.days} hari`,
+              sub: formatDate(m.birth_date),
+              menu: 'members'
+            });
+          }
+        });
+      }
+      if (state.preferences.notify_expiry) {
+        visibleDocuments().forEach((d) => {
+          const days = daysUntilExpiry(d.expiry_date);
+          if (days !== null && days <= 30) {
+            notes.push({
+              icon: 'alert',
+              title: days < 0 ? `Masa berlaku habis: ${d.title}` : `Masa berlaku ${days} hari lagi: ${d.title}`,
+              sub: `Berlaku s/d ${formatDate(d.expiry_date)}`,
+              menu: 'vault'
+            });
+          }
+        });
+      }
+      if (state.preferences.notify_uploads) {
+        state.activities.slice(0, 3).forEach((a) => {
+          notes.push({ icon: 'image', title: `${a.actor_name} menambahkan ${a.target_title}`, sub: formatDate(a.created_at), menu: 'dashboard' });
+        });
+      }
+      return notes;
+    }
+
+    // ==================== RENDER ENGINE UTAMA ====================
+    const rootEl = document.getElementById('family-app-root');
+
+    function renderToasts() {
+      let stack = document.getElementById('toast-stack');
+      if (!stack) {
+        stack = document.createElement('div');
+        stack.id = 'toast-stack';
+        stack.className = 'toast-stack';
+        rootEl.appendChild(stack);
+      }
+      stack.innerHTML = state.toasts.map((t) => `<div class="toast ${t.type === 'err' ? 'err' : t.type === 'ok' ? 'ok' : ''}">${esc(t.msg)}</div>`).join('');
+    }
+
+    function renderAvatar(member, cls = 'avatar-sm') {
+      if (!member) return `<div class="${cls}">?</div>`;
+      if (member.avatar_url) return `<div class="${cls}"><img src="${esc(member.avatar_url)}" alt="${esc(member.full_name)}" style="width:100%;height:100%;object-fit:cover"/></div>`;
+      const initials = (member.nickname || member.full_name || 'K').split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase();
+      return `<div class="${cls}">${esc(initials)}</div>`;
+    }
+
+    function renderPreviewBanner() {
+      if (!IS_PREVIEW) return '';
+      return `
+        <div class="preview-banner">
+          <span class="preview-pill">Mode Pratinjau</span>
+          <span>Data tersimpan sementara di memori. Akun uji — <b>Admin:</b> ayah@keluarga.id / admin123 (PIN 123456) · <b>Anggota:</b> rina / rina123 (PIN 654321)</span>
+        </div>
+      `;
+    }
+
+    function renderLoginScreen() {
+      if (state.needsAdminSetup && state.firebaseAdminAuth) {
+        return `
+          ${renderPreviewBanner()}
+          <div class="login-screen">
+            <form id="first-admin-form" class="glass-card login-card">
+              <div class="brand-box" style="padding:0">
+                <div class="brand-logo">${ico('brand', 18)}</div>
+                <div>
+                  <div class="brand-title">Profil Pengelola Utama</div>
+                  <div class="brand-sub">${esc(state.firebaseAdminAuth.email)}</div>
+                </div>
+              </div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.5">Lengkapi identitas Anda sebagai pengelola arsip keluarga dan tentukan 6 digit PIN pembuka brankas dokumen.</p>
+              <div class="field"><label>Nama Lengkap</label><input class="input" name="full_name" required placeholder="Budi Santoso" /></div>
+              <div class="grid-2">
+                <div class="field"><label>Nama Panggilan</label><input class="input" name="nickname" required placeholder="Ayah Budi" /></div>
+                <div class="field"><label>Peran Keluarga</label><select class="select" name="family_role">${FAMILY_ROLES.map((r) => `<option>${r}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Tanggal Lahir</label><input class="input" type="date" name="birth_date" required /></div>
+                <div class="field"><label>PIN Brankas (6 Digit)</label><input class="input" name="pin" pattern="\\d{6}" maxlength="6" inputmode="numeric" required placeholder="123456" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;padding:10px">Simpan &amp; Buka Arsip</button>
+            </form>
+          </div>
+        `;
+      }
+
+      return `
+        ${renderPreviewBanner()}
+        <div class="login-screen">
+          <div class="glass-card login-card">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div class="brand-logo">${ico('brand', 18)}</div>
+              <div class="brand-title" style="font-size:24px;margin-top:4px">${esc(state.systemStats.family_title)}</div>
+              <div class="brand-sub" style="font-size:13px;line-height:1.45">Ruang penyimpanan foto, catatan momen, silsilah, dan dokumen keluarga.</div>
+            </div>
+
+            <div class="tab-switch">
+              <button type="button" data-action="login-tab" data-tab="admin" class="${state.loginTab === 'admin' ? 'active' : ''}">Orang Tua (Admin)</button>
+              <button type="button" data-action="login-tab" data-tab="member" class="${state.loginTab === 'member' ? 'active' : ''}">Anggota Keluarga</button>
+            </div>
+
+            ${state.loginTab === 'admin' ? `
+              <form id="login-admin-form" style="display:flex;flex-direction:column;gap:12px">
+                <div class="field">
+                  <label>Alamat Email</label>
+                  <input class="input" type="email" name="email" required placeholder="nama@keluarga.id" value="${IS_PREVIEW ? 'ayah@keluarga.id' : ''}" />
+                </div>
+                <div class="field">
+                  <label>Kata Sandi</label>
+                  <input class="input" type="password" name="password" required placeholder="••••••••" value="${IS_PREVIEW ? 'admin123' : ''}" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="padding:10px;margin-top:4px">Masuk</button>
+              </form>
+            ` : `
+              <form id="login-member-form" style="display:flex;flex-direction:column;gap:12px">
+                <div class="field">
+                  <label>Username Anggota</label>
+                  <input class="input" type="text" name="username" required placeholder="rina" value="${IS_PREVIEW ? 'rina' : ''}" />
+                </div>
+                <div class="field">
+                  <label>Kata Sandi</label>
+                  <input class="input" type="password" name="password" required placeholder="••••••••" value="${IS_PREVIEW ? 'rina123' : ''}" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="padding:10px;margin-top:4px">Masuk</button>
+              </form>
+            `}
+
+            ${IS_PREVIEW ? `
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.55">
+                <b style="color:var(--text)">Akun Pratinjau</b><br/>
+                Admin: <code>ayah@keluarga.id</code> / <code>admin123</code> (PIN <code>123456</code>)<br/>
+                Anggota: <code>rina</code> / <code>rina123</code> (PIN <code>654321</code>)
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 1. MENU BERANDA (DASHBOARD) ====================
+    function renderDashboard() {
+      const photosCount = state.media.filter((m) => m.media_type === 'photo').length;
+      const videosCount = state.media.filter((m) => m.media_type === 'video').length;
+      const docsCount = visibleDocuments().length;
+      const activeMembers = state.members.filter((m) => m.is_active !== false);
+      const { year, mmdd } = todayParts();
+      const hr = new Date().getHours();
+      const sapaan = hr < 11 ? 'Selamat pagi' : hr < 15 ? 'Selamat siang' : hr < 19 ? 'Selamat sore' : 'Selamat malam';
+      const longDate = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+      const onThisDay = state.media.filter((m) => m.taken_mmdd === mmdd && Number(m.taken_year) < year);
+      const birthdays = activeMembers
+        .map((m) => ({ member: m, info: daysUntilBirthday(m.birth_date) }))
+        .filter((x) => x.info && x.info.days <= 30)
+        .sort((a, b) => a.info.days - b.info.days);
+      const expiringDocs = visibleDocuments()
+        .map((d) => ({ doc: d, days: daysUntilExpiry(d.expiry_date) }))
+        .filter((x) => x.days !== null && x.days <= 30)
+        .sort((a, b) => a.days - b.days);
+
+      return `
+        <div class="container-max">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:4px">
+            <div>
+              <div class="kicker">${esc(longDate)}</div>
+              <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:400;letter-spacing:-0.02em;margin-top:4px">${sapaan}, <i>${esc(state.currentUser.nickname || state.currentUser.full_name)}</i></h2>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" data-action="open-upload">${ico('upload', 15)} Tambah Kenangan</button>
+              <button class="btn btn-outline" data-action="nav" data-menu="vault">${ico('lock', 15)} Brankas Berkas</button>
+            </div>
+          </div>
+
+          <div class="ledger-strip">
+            <div class="ledger-item"><div class="stat-val">${photosCount}</div><div class="stat-lbl">Foto Tersimpan</div></div>
+            <div class="ledger-item"><div class="stat-val">${videosCount}</div><div class="stat-lbl">Rekaman Video</div></div>
+            <div class="ledger-item"><div class="stat-val">${docsCount}</div><div class="stat-lbl">Berkas Penting</div></div>
+            <div class="ledger-item"><div class="stat-val">${activeMembers.length}</div><div class="stat-lbl">Anggota Keluarga</div></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head" style="margin-bottom:14px">
+              <h2>Kenangan Hari Ini</h2>
+              <span style="font-size:12px;color:var(--muted);font-style:italic;font-family:var(--font-serif)">Catatan tanggal ${esc(mmdd)} dari tahun sebelumnya</span>
+            </div>
+            ${onThisDay.length ? `
+              <div class="media-grid">
+                ${onThisDay.map((m) => renderMediaCard(m, `${year - Number(m.taken_year)} tahun lalu`)).join('')}
+              </div>
+            ` : `<div class="empty-state" style="padding:24px"><p style="font-size:13px">Belum ada dokumentasi pada tanggal ${esc(mmdd)} di tahun-tahun sebelumnya.</p></div>`}
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-head" style="margin-bottom:12px"><h2>Ulang Tahun Terdekat</h2><span class="kicker">30 Hari</span></div>
+              ${birthdays.length ? birthdays.map(({ member, info }) => `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    ${renderAvatar(member)}
+                    <div>
+                      <div style="font-size:13.5px;font-weight:500">${esc(member.full_name)}</div>
+                      <div style="font-size:12px;color:var(--muted)">${formatDate(member.birth_date)} · Ke-${info.age} tahun</div>
+                    </div>
+                  </div>
+                  <span class="badge ${info.days === 0 ? 'badge-success' : 'badge-warn'}">${info.days === 0 ? 'Hari ini' : `${info.days} hari lagi`}</span>
+                </div>
+              `).join('') : `<p style="font-size:13px;color:var(--muted)">Tidak ada jadwal ulang tahun dalam 30 hari ke depan.</p>`}
+            </div>
+
+            <div class="card">
+              <div class="section-head" style="margin-bottom:12px"><h2>Masa Berlaku Dokumen</h2><span class="kicker">Perhatian</span></div>
+              ${expiringDocs.length ? expiringDocs.map(({ doc, days }) => `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;cursor:pointer" data-action="nav" data-menu="vault">
+                  <div>
+                    <div style="font-size:13.5px;font-weight:500">${esc(doc.title)}</div>
+                    <div style="font-size:12px;color:var(--muted)">${esc(doc.category)} · s/d ${formatDate(doc.expiry_date)}</div>
+                  </div>
+                  <span class="badge ${days < 0 ? 'badge-danger' : 'badge-warn'}">${days < 0 ? 'Lewat masa berlaku' : `${days} hari lagi`}</span>
+                </div>
+              `).join('') : `<p style="font-size:13px;color:var(--muted)">Seluruh dokumen aktif masih berlaku lebih dari 30 hari.</p>`}
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-head" style="margin-bottom:14px">
+                <h2>Unggahan Terbaru</h2>
+                <button class="btn btn-sm btn-soft" data-action="nav" data-menu="gallery">Buka Galeri</button>
+              </div>
+              ${state.media.length ? `<div class="media-grid">${state.media.slice(0, 4).map((m) => renderMediaCard(m)).join('')}</div>` : `<div class="empty-state" style="padding:24px"><p>Belum ada foto atau video tersimpan.</p></div>`}
+            </div>
+
+            <div class="card">
+              <div class="section-head" style="margin-bottom:12px"><h2>Catatan Aktivitas</h2></div>
+              ${state.activities.length ? state.activities.slice(0, 7).map((a) => `
+                <div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px">
+                  <div><b>${esc(a.actor_name)}</b> menyimpan <span>${esc(a.target_title)}</span></div>
+                  <span style="color:var(--muted);font-size:11.5px;white-space:nowrap">${formatDate(a.created_at)}</span>
+                </div>
+              `).join('') : `<p style="font-size:13px;color:var(--muted)">Belum ada riwayat aktivitas.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMediaCard(m, customPill = '') {
+      const reactTotal = state.reactions.filter((r) => r.media_id === m.id).length;
+      const comTotal = state.comments.filter((c) => c.media_id === m.id).length;
+      const pill = customPill || (m.media_type === 'video' ? `Video${m.duration_seconds ? ` · ${m.duration_seconds}d` : ''}` : '');
+      return `
+        <div class="media-card" data-action="open-lightbox" data-id="${esc(m.id)}">
+          <div class="media-thumb-wrap">
+            <img src="${esc(m.thumbnail_url || m.file_url)}" alt="${esc(m.title)}" loading="lazy" />
+            ${pill ? `<span class="media-type-pill">${esc(pill)}</span>` : ''}
+          </div>
+          <div class="media-card-body">
+            <div class="media-card-title">${esc(m.title || 'Tanpa Judul')}</div>
+            <div class="media-card-meta">
+              <span>${formatDate(m.taken_at)}</span>
+              <span style="display:inline-flex;align-items:center;gap:8px">${ico('heart', 12)} ${reactTotal} ${ico('comment', 12)} ${comTotal}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 2. MENU GALERI ====================
+    function getFilteredGalleryMedia() {
+      const f = state.galleryFilter;
+      let list = [...state.media];
+      if (f.memberId) list = list.filter((m) => (m.tagged_member_ids || []).includes(f.memberId));
+      if (f.year) list = list.filter((m) => String(m.taken_year) === String(f.year));
+      if (f.albumId) list = list.filter((m) => m.album_id === f.albumId);
+      if (f.mediaType) list = list.filter((m) => m.media_type === f.mediaType);
+      list.sort((a, b) => f.sort === 'oldest'
+        ? String(a.taken_at || '').localeCompare(String(b.taken_at || ''))
+        : String(b.taken_at || '').localeCompare(String(a.taken_at || '')));
+      return list;
+    }
+
+    function renderGallery() {
+      const f = state.galleryFilter;
+      const allFiltered = getFilteredGalleryMedia();
+      const sliced = allFiltered.slice(0, f.limit);
+      const years = [...new Set(state.media.map((m) => m.taken_year).filter(Boolean))].sort((a, b) => b - a);
+      const albums = visibleAlbums();
+
+      let bodyHtml = '';
+      if (!sliced.length) {
+        bodyHtml = `<div class="empty-state"><div class="empty-icon">${ico('image', 28)}</div><b>Belum ada dokumentasi yang sesuai</b><p style="font-size:13px">Tambahkan foto baru atau sesuaikan penyaring di atas.</p><button class="btn btn-primary" data-action="open-upload">${ico('upload', 15)} Unggah Media</button></div>`;
+      } else if (state.galleryView === 'grid') {
+        bodyHtml = `<div class="media-grid">${sliced.map((m) => renderMediaCard(m)).join('')}</div>`;
+      } else {
+        const groups = {};
+        sliced.forEach((m) => {
+          const ym = (m.taken_at || '').slice(0, 7) || 'Lainnya';
+          (groups[ym] = groups[ym] || []).push(m);
+        });
+        bodyHtml = Object.entries(groups).map(([ym, items]) => {
+          const label = ym.includes('-')
+            ? new Date(`${ym}-01T00:00:00`).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
+            : ym;
+          return `
+            <div class="card" style="display:flex;flex-direction:column;gap:14px">
+              <div class="section-head"><h2>${esc(label)}</h2><span class="badge badge-muted">${items.length} item</span></div>
+              <div class="media-grid">${items.map((m) => renderMediaCard(m)).join('')}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      return `
+        <div class="container-max">
+          <div class="section-head">
+            <div>
+              <h2>Galeri Keluarga</h2>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Menampilkan ${sliced.length} dari ${allFiltered.length} dokumentasi</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-outline ${state.galleryView === 'grid' ? 'btn-soft' : ''}" data-action="gallery-view" data-view="grid">${ico('grid', 14)} Grid</button>
+              <button class="btn btn-outline ${state.galleryView === 'timeline' ? 'btn-soft' : ''}" data-action="gallery-view" data-view="timeline">${ico('calendar', 14)} Kronologi</button>
+              ${sliced.length ? `<button class="btn btn-outline" data-action="start-slideshow">${ico('play', 14)} Tayang Slaid</button>` : ''}
+              <button class="btn btn-primary" data-action="open-upload">${ico('upload', 14)} Unggah</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <select class="select" style="width:auto;min-width:150px" data-filter="gallery-member">
+              <option value="">Semua Anggota</option>
+              ${state.members.map((m) => `<option value="${esc(m.id)}" ${f.memberId === m.id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}
+            </select>
+            <select class="select" style="width:auto;min-width:120px" data-filter="gallery-year">
+              <option value="">Semua Tahun</option>
+              ${years.map((y) => `<option value="${y}" ${String(f.year) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
+            </select>
+            <select class="select" style="width:auto;min-width:150px" data-filter="gallery-album">
+              <option value="">Semua Album</option>
+              ${albums.map((a) => `<option value="${esc(a.id)}" ${f.albumId === a.id ? 'selected' : ''}>${esc(a.title)}</option>`).join('')}
+            </select>
+            <select class="select" style="width:auto;min-width:130px" data-filter="gallery-type">
+              <option value="">Foto &amp; Video</option>
+              <option value="photo" ${f.mediaType === 'photo' ? 'selected' : ''}>Foto</option>
+              <option value="video" ${f.mediaType === 'video' ? 'selected' : ''}>Video</option>
+            </select>
+            <select class="select" style="width:auto;min-width:130px" data-filter="gallery-sort">
+              <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>Terbaru</option>
+              <option value="oldest" ${f.sort === 'oldest' ? 'selected' : ''}>Terlama</option>
+            </select>
+            ${(f.memberId || f.year || f.albumId || f.mediaType) ? `<button class="btn btn-sm btn-danger" data-action="reset-gallery-filter">Atur Ulang</button>` : ''}
+          </div>
+
+          ${bodyHtml}
+          ${allFiltered.length > sliced.length ? `<div style="text-align:center"><button class="btn btn-outline" data-action="gallery-load-more">Muat Lebih Banyak (${allFiltered.length - sliced.length} tersisa)</button></div>` : ''}
+        </div>
+      `;
+    }
+
+    // ==================== 3. MENU ALBUM ====================
+    function renderAlbums() {
+      if (state.selectedAlbumId) {
+        const album = visibleAlbums().find((a) => a.id === state.selectedAlbumId);
+        if (!album) { state.selectedAlbumId = null; return renderAlbums(); }
+        const items = state.media
+          .filter((m) => m.album_id === album.id)
+          .sort((a, b) => (a.sort_order ?? 9999) - (b.sort_order ?? 9999));
+        const canEdit = canManageItem(album.created_by);
+
+        return `
+          <div class="container-max">
+            <div class="card" style="display:flex;flex-direction:column;gap:14px">
+              <div class="section-head">
+                <button class="btn btn-sm btn-outline" data-action="close-album">${ico('chevLeft', 14)} Daftar Album</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-sm btn-primary" data-action="open-upload" data-album="${esc(album.id)}">${ico('upload', 14)} Tambah ke Album</button>
+                  ${items.length ? `<button class="btn btn-sm btn-outline" data-action="download-album-zip" data-id="${esc(album.id)}">${ico('archive', 14)} Unduh ZIP (${items.length})</button>` : ''}
+                  ${canEdit ? `<button class="btn btn-sm btn-outline" data-action="edit-album" data-id="${esc(album.id)}">${ico('edit', 14)} Sunting</button>` : ''}
+                  ${canEdit ? `<button class="btn btn-sm btn-danger" data-action="delete-album" data-id="${esc(album.id)}">${ico('trash', 14)} Hapus</button>` : ''}
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <span class="badge badge-primary">${esc(album.category || 'Acara')}</span>
+                  <span class="badge badge-muted">${album.visibility === 'all' ? 'Seluruh Keluarga' : `Terbatas (${(album.shared_member_ids || []).length} anggota)`}</span>
+                  <span style="font-size:12px;color:var(--muted)">${formatDate(album.event_date)}</span>
+                </div>
+                <h2 style="font-family:var(--font-serif);font-size:25px;font-weight:500;margin-top:8px">${esc(album.title)}</h2>
+                <p style="font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.55">${esc(album.description || 'Belum ada catatan pengantar album.')}</p>
+              </div>
+              ${canEdit && items.length > 1 ? `<p style="font-size:12px;color:var(--muted)">Seret kartu foto atau gunakan tombol panah untuk menyusun urutan cerita album.</p>` : ''}
+            </div>
+
+            ${items.length ? `
+              <div class="media-grid" id="album-sortable-grid">
+                ${items.map((m, idx) => `
+                  <div class="media-card draggable-item" ${canEdit ? `draggable="true" data-drag-id="${esc(m.id)}"` : ''}>
+                    <div class="media-thumb-wrap" data-action="open-lightbox" data-id="${esc(m.id)}">
+                      <img src="${esc(m.thumbnail_url || m.file_url)}" alt="${esc(m.title)}" loading="lazy" />
+                      <span class="media-type-pill">${idx + 1}</span>
+                    </div>
+                    <div class="media-card-body">
+                      <div class="media-card-title">${esc(m.title)}</div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+                        <span style="font-size:11px;color:var(--muted)">${formatDate(m.taken_at)}</span>
+                        ${canEdit ? `
+                          <div style="display:flex;gap:4px">
+                            <button class="btn btn-sm btn-outline" style="padding:3px 6px" title="Geser Kiri" data-action="move-album-item" data-id="${esc(m.id)}" data-dir="-1">${ico('chevLeft', 13)}</button>
+                            <button class="btn btn-sm btn-outline" style="padding:3px 6px" title="Geser Kanan" data-action="move-album-item" data-id="${esc(m.id)}" data-dir="1">${ico('chevRight', 13)}</button>
+                            <button class="btn btn-sm btn-outline" style="padding:3px 6px" title="Jadikan Sampul" data-action="set-album-cover" data-album="${esc(album.id)}" data-url="${esc(m.thumbnail_url || m.file_url)}">${ico('star', 13)}</button>
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="empty-state"><div class="empty-icon">${ico('book', 28)}</div><b>Album ini masih kosong</b><button class="btn btn-primary" data-action="open-upload" data-album="${esc(album.id)}">${ico('upload', 14)} Tambah Foto / Video</button></div>`}
+          </div>
+        `;
+      }
+
+      const list = visibleAlbums();
+      return `
+        <div class="container-max">
+          <div class="section-head">
+            <div><h2>Album Keluarga</h2><p style="font-size:12.5px;color:var(--muted);margin-top:2px">Kumpulan dokumentasi berdasarkan peristiwa, perjalanan, atau tahun.</p></div>
+            <button class="btn btn-primary" data-action="new-album">${ico('plus', 14)} Album Baru</button>
+          </div>
+          ${list.length ? `
+            <div class="grid-3">
+              ${list.map((a) => {
+                const mediaInAlbum = state.media.filter((m) => m.album_id === a.id);
+                const cover = a.cover_url || mediaInAlbum[0]?.thumbnail_url || '';
+                return `
+                  <div class="media-card" data-action="open-album" data-id="${esc(a.id)}">
+                    <div class="media-thumb-wrap">
+                      ${cover ? `<img src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy" />` : `<div style="height:100%;display:grid;place-items:center;color:var(--muted)">${ico('book', 32)}</div>`}
+                      <span class="media-type-pill">${mediaInAlbum.length} item</span>
+                    </div>
+                    <div class="media-card-body" style="padding:15px">
+                      <div style="display:flex;gap:6px;margin-bottom:4px">
+                        <span class="badge badge-primary">${esc(a.category || 'Acara')}</span>
+                        ${a.visibility !== 'all' ? `<span class="badge badge-warn">Terbatas</span>` : ''}
+                      </div>
+                      <div class="media-card-title" style="font-size:17px">${esc(a.title)}</div>
+                      <p style="font-size:12.5px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(a.description || 'Tanpa catatan pengantar')}</p>
+                      <div class="media-card-meta" style="margin-top:8px"><span>${formatDate(a.event_date)}</span><span>Buka Album →</span></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `<div class="empty-state"><div class="empty-icon">${ico('book', 28)}</div><b>Belum ada album keluarga</b><button class="btn btn-primary" data-action="new-album">${ico('plus', 14)} Buat Album Pertama</button></div>`}
+        </div>
+      `;
+    }
+
+    // ==================== 4. MENU ANGGOTA KELUARGA ====================
+    function renderMembers() {
+      if (state.selectedMemberProfileId) {
+        const m = memberById(state.selectedMemberProfileId);
+        if (!m) { state.selectedMemberProfileId = null; return renderMembers(); }
+        const taggedMedia = state.media.filter((item) => (item.tagged_member_ids || []).includes(m.id));
+        const memberDocs = visibleDocuments().filter((d) => d.owner_member_id === m.id);
+        const bday = daysUntilBirthday(m.birth_date);
+
+        return `
+          <div class="container-max">
+            <div class="card" style="display:flex;flex-direction:column;gap:14px">
+              <div class="section-head">
+                <button class="btn btn-sm btn-outline" data-action="close-member-profile">${ico('chevLeft', 14)} Semua Anggota</button>
+                ${(isAdmin() || state.currentUser.id === m.id) ? `<button class="btn btn-sm btn-outline" data-action="edit-member" data-id="${esc(m.id)}">${ico('edit', 14)} Sunting Profil</button>` : ''}
+              </div>
+              <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+                ${renderAvatar(m, 'avatar-lg')}
+                <div style="flex:1;min-width:220px">
+                  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                    <h2 style="font-family:var(--font-serif);font-size:24px;font-weight:500">${esc(m.full_name)}</h2>
+                    <span class="badge badge-primary">${esc(m.family_role)}</span>
+                    <span class="badge ${m.role_type === 'admin' ? 'badge-warn' : 'badge-muted'}">${m.role_type === 'admin' ? 'Admin' : 'Anggota'}</span>
+                    <span class="badge ${m.is_active !== false ? 'badge-success' : 'badge-danger'}">${m.is_active !== false ? 'Aktif' : 'Nonaktif'}</span>
+                  </div>
+                  <p style="font-size:13px;color:var(--muted);margin-top:4px">Panggilan: <b>${esc(m.nickname || '-')}</b> · Lahir: <b>${formatDate(m.birth_date)}</b> ${bday ? `(${bday.age - 1} tahun)` : ''}</p>
+                  <p style="font-size:13.5px;margin-top:6px;line-height:1.5">${esc(m.bio || 'Belum ada catatan biodata.')}</p>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <div class="card" style="padding:10px 16px;text-align:center"><div style="font-family:var(--font-serif);font-size:22px">${taggedMedia.length}</div><div style="font-size:11px;color:var(--muted)">Foto Ditandai</div></div>
+                  <div class="card" style="padding:10px 16px;text-align:center"><div style="font-family:var(--font-serif);font-size:22px">${memberDocs.length}</div><div style="font-size:11px;color:var(--muted)">Berkas</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-head" style="margin-bottom:14px"><h2>Dokumentasi Bersama ${esc(m.nickname || m.full_name)}</h2></div>
+              ${taggedMedia.length ? `<div class="media-grid">${taggedMedia.map((item) => renderMediaCard(item)).join('')}</div>` : `<div class="empty-state" style="padding:24px"><p>Belum ada foto atau video yang menandai anggota ini.</p></div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="container-max">
+          <div class="section-head">
+            <div><h2>Anggota Keluarga</h2><p style="font-size:12.5px;color:var(--muted);margin-top:2px">Pilih kartu profil untuk melihat biodata dan kumpulan foto anggota terkait.</p></div>
+            ${isAdmin() ? `<button class="btn btn-primary" data-action="new-member">${ico('plus', 14)} Tambah Anggota</button>` : ''}
+          </div>
+          ${state.members.length ? `
+            <div class="grid-3">
+              ${state.members.map((m) => {
+                const countTag = state.media.filter((med) => (med.tagged_member_ids || []).includes(m.id)).length;
+                return `
+                  <div class="card" style="display:flex;flex-direction:column;gap:12px;cursor:pointer" data-action="open-member-profile" data-id="${esc(m.id)}">
+                    <div style="display:flex;gap:13px;align-items:center">
+                      ${renderAvatar(m, 'avatar-lg')}
+                      <div style="min-width:0;flex:1">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+                          <span class="badge badge-primary">${esc(m.family_role)}</span>
+                          <span class="badge ${m.is_active !== false ? 'badge-success' : 'badge-danger'}">${m.is_active !== false ? 'Aktif' : 'Nonaktif'}</span>
+                        </div>
+                        <div style="font-family:var(--font-serif);font-weight:500;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.full_name)}</div>
+                        <div style="font-size:12px;color:var(--muted)">${formatDate(m.birth_date)}</div>
+                      </div>
+                    </div>
+                    <p style="font-size:12.5px;color:var(--muted);line-height:1.5;flex:1">${esc(m.bio || 'Belum ada catatan biodata.')}</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:10px;font-size:12px;color:var(--muted)">
+                      <span>${countTag} foto ditandai</span>
+                      ${isAdmin() ? `<button class="btn btn-sm btn-outline" data-action="edit-member" data-id="${esc(m.id)}">Kelola</button>` : `<span style="color:var(--primary);font-weight:500">Lihat Profil →</span>`}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `<div class="empty-state"><p>Belum ada data anggota keluarga.</p></div>`}
+        </div>
+      `;
+    }
+
+    // ==================== 5. MENU POHON KELUARGA (SILSILAH SVG INTERAKTIF) ====================
+    function computeTreeLayout() {
+      const members = state.members;
+      const parentLinks = state.relations.filter((r) => r.relation_type === 'parent');
+      const spouseLinks = state.relations.filter((r) => r.relation_type === 'spouse');
+      const level = {};
+      members.forEach((m) => { level[m.id] = 0; });
+
+      for (let i = 0; i < members.length + 2; i++) {
+        parentLinks.forEach((r) => {
+          if (level[r.from_member_id] !== undefined && level[r.to_member_id] !== undefined) {
+            if (level[r.to_member_id] <= level[r.from_member_id]) {
+              level[r.to_member_id] = level[r.from_member_id] + 1;
+            }
+          }
+        });
+        spouseLinks.forEach((r) => {
+          if (level[r.from_member_id] !== undefined && level[r.to_member_id] !== undefined) {
+            const mx = Math.max(level[r.from_member_id], level[r.to_member_id]);
+            level[r.from_member_id] = mx;
+            level[r.to_member_id] = mx;
+          }
+        });
+      }
+
+      const rows = {};
+      members.forEach((m) => {
+        const lv = level[m.id] || 0;
+        (rows[lv] = rows[lv] || []).push(m);
+      });
+      Object.values(rows).forEach((arr) => {
+        arr.sort((a, b) => String(a.birth_date || '').localeCompare(String(b.birth_date || '')));
+      });
+
+      const nodeW = 200, nodeH = 76, gapX = 48, gapY = 110;
+      const maxCols = Math.max(1, ...Object.values(rows).map((r) => r.length));
+      const totalWidth = Math.max(760, maxCols * (nodeW + gapX) + 80);
+      const pos = {};
+      const lvKeys = Object.keys(rows).map(Number).sort((a, b) => a - b);
+
+      lvKeys.forEach((lv, rowIdx) => {
+        const arr = rows[lv];
+        const rowW = arr.length * nodeW + (arr.length - 1) * gapX;
+        const startX = (totalWidth - rowW) / 2;
+        arr.forEach((m, colIdx) => {
+          pos[m.id] = { x: Math.round(startX + colIdx * (nodeW + gapX)), y: 50 + rowIdx * (nodeH + gapY), w: nodeW, h: nodeH, member: m };
+        });
+      });
+
+      const totalHeight = Math.max(380, lvKeys.length * (nodeH + gapY) + 90);
+      return { pos, parentLinks, spouseLinks, totalWidth, totalHeight };
+    }
+
+    function buildTreeSvgMarkup(forExport = false) {
+      const { pos, parentLinks, spouseLinks, totalWidth, totalHeight } = computeTreeLayout();
+      const isDark = !forExport && document.documentElement.getAttribute('data-theme') === 'dark';
+      const cardFill = isDark ? '#24211d' : '#fcfbf8';
+      const cardStroke = isDark ? '#3d3831' : '#d8d0c3';
+      const circleFill = isDark ? '#332f29' : '#efeae0';
+      const textMain = isDark ? '#f3efe6' : '#1f1d1a';
+      const textSub = isDark ? '#a0998e' : '#756f66';
+      const accent = isDark ? '#8ab09d' : '#2f473c';
+      const lineStroke = isDark ? '#575046' : '#b8afa0';
+      const t = forExport ? { x: 0, y: 0, scale: 1 } : state.treeTransform;
+
+      const spouseLines = spouseLinks.map((r) => {
+        const a = pos[r.from_member_id], b = pos[r.to_member_id];
+        if (!a || !b) return '';
+        const x1 = a.x + a.w / 2, y1 = a.y + a.h / 2, x2 = b.x + b.w / 2, y2 = b.y + b.h / 2;
+        return `<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8c5828" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="5" fill="${cardFill}" stroke="#8c5828" stroke-width="1.5"/></g>`;
+      }).join('');
+
+      const pLines = parentLinks.map((r) => {
+        const p = pos[r.from_member_id], c = pos[r.to_member_id];
+        if (!p || !c) return '';
+        const x1 = p.x + p.w / 2, y1 = p.y + p.h;
+        const x2 = c.x + c.w / 2, y2 = c.y;
+        const midY = (y1 + y2) / 2;
+        return `<path d="M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}" fill="none" stroke="${lineStroke}" stroke-width="1.5"/>`;
+      }).join('');
+
+      const nodes = Object.values(pos).map((n) => {
+        const m = n.member;
+        const yr = m.birth_date ? m.birth_date.slice(0, 4) : '';
+        const initials = (m.nickname || m.full_name || 'K').split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase();
+        return `
+          <g class="tree-node" data-node-id="${esc(m.id)}" transform="translate(${n.x},${n.y})" style="cursor:pointer">
+            <rect width="${n.w}" height="${n.h}" rx="8" fill="${cardFill}" stroke="${cardStroke}" stroke-width="1.2"/>
+            <circle cx="32" cy="38" r="19" fill="${circleFill}" stroke="${cardStroke}" stroke-width="1"/>
+            <text x="32" y="43" text-anchor="middle" font-size="13" fill="${textMain}" font-family="Georgia, serif">${esc(initials)}</text>
+            <text x="60" y="31" font-size="13.5" fill="${textMain}" font-family="Georgia, serif">${esc((m.full_name || '').slice(0, 18))}</text>
+            <text x="60" y="48" font-size="11" fill="${accent}" font-family="sans-serif">${esc(m.family_role)}${yr ? ` · ${esc(yr)}` : ''}</text>
+            <text x="60" y="63" font-size="10" fill="${textSub}" font-family="sans-serif">${forExport ? esc(formatDate(m.birth_date)) : 'Lihat profil &amp; foto'}</text>
+          </g>
+        `;
+      }).join('');
+
+      if (forExport) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="${totalHeight + 48}" viewBox="0 0 ${totalWidth} ${totalHeight + 48}">
+          <rect width="100%" height="100%" fill="#f6f3ec"/>
+          <text x="${totalWidth / 2}" y="34" text-anchor="middle" font-size="20" fill="#1f1d1a" font-family="Georgia, serif">Silsilah ${esc(state.systemStats.family_title)}</text>
+          <g transform="translate(0,28)">${spouseLines}${pLines}${nodes}</g>
+        </svg>`;
+      }
+
+      return `<svg id="family-tree-svg" width="100%" height="100%" viewBox="0 0 ${totalWidth} ${totalHeight}">
+        <g id="tree-pan-group" transform="translate(${t.x},${t.y}) scale(${t.scale})">${spouseLines}${pLines}${nodes}</g>
+      </svg>`;
+    }
+
+    function renderFamilyTree() {
+      const selectedNode = state.treeNodeModalId ? memberById(state.treeNodeModalId) : null;
+      const nodePhotos = selectedNode ? state.media.filter((m) => (m.tagged_member_ids || []).includes(selectedNode.id)).slice(0, 4) : [];
+
+      return `
+        <div class="container-max">
+          <div class="section-head">
+            <div>
+              <h2>Pohon Silsilah Keluarga</h2>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Geser kanvas untuk menelusuri generasi, klik kartu nama untuk melihat profil dan foto.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${isAdmin() ? `<button class="btn btn-primary" data-action="open-relation-modal">${ico('link', 14)} Atur Hubungan</button>` : ''}
+              <button class="btn btn-outline" data-action="export-tree-png">${ico('download', 14)} Unduh PNG</button>
+              <button class="btn btn-outline" data-action="export-tree-pdf">${ico('file', 14)} Unduh PDF</button>
+            </div>
+          </div>
+
+          ${state.members.length ? `
+            <div class="tree-viewport" id="tree-viewport">
+              <div class="tree-controls">
+                <button class="btn btn-sm btn-outline" data-action="tree-zoom" data-delta="0.15" title="Perbesar">${ico('plus', 13)}</button>
+                <button class="btn btn-sm btn-outline" data-action="tree-zoom" data-delta="-0.15" title="Perkecil">${ico('minus', 13)}</button>
+                <button class="btn btn-sm btn-outline" data-action="tree-reset"> Tengah</button>
+              </div>
+              ${buildTreeSvgMarkup(false)}
+            </div>
+          ` : `<div class="empty-state"><p>Tambahkan anggota keluarga terlebih dahulu untuk menyusun silsilah.</p></div>`}
+
+          ${selectedNode ? `
+            <div class="card">
+              <div class="section-head">
+                <div style="display:flex;align-items:center;gap:12px">
+                  ${renderAvatar(selectedNode)}
+                  <div>
+                    <h3>${esc(selectedNode.full_name)} · ${esc(selectedNode.family_role)}</h3>
+                    <p style="font-size:12px;color:var(--muted)">Lahir ${formatDate(selectedNode.birth_date)} ${selectedNode.bio ? `· ${esc(selectedNode.bio)}` : ''}</p>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-sm btn-primary" data-action="open-member-profile" data-id="${esc(selectedNode.id)}">Buka Profil</button>
+                  <button class="btn btn-sm btn-outline" data-action="close-tree-node">${ico('close', 13)}</button>
+                </div>
+              </div>
+              ${nodePhotos.length ? `<div class="media-grid" style="margin-top:14px">${nodePhotos.map((p) => renderMediaCard(p)).join('')}</div>` : `<p style="font-size:12.5px;color:var(--muted);margin-top:10px">Belum ada foto yang menandai ${esc(selectedNode.nickname || selectedNode.full_name)}.</p>`}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==================== 6. MENU BERKAS DIGITAL (VAULT MODE) ====================
+    function renderVault() {
+      if (!state.vaultUnlocked) {
+        const lockedSeconds = Math.max(0, Math.ceil((state.vaultLockoutUntil - Date.now()) / 1000));
+        return `
+          <div class="container-max">
+            <div class="card vault-gate">
+              <div class="brand-logo" style="width:46px;height:46px;border-radius:10px">${ico('lock', 20)}</div>
+              <div>
+                <h2 style="font-family:var(--font-serif);font-size:22px;font-weight:500">Brankas Berkas Digital</h2>
+                <p style="font-size:13px;color:var(--muted);margin-top:4px">Masukkan 6 digit PIN milik <b>${esc(state.currentUser.nickname || state.currentUser.full_name)}</b></p>
+              </div>
+              <div class="pin-dots">
+                ${[0, 1, 2, 3, 4, 5].map((i) => `<span class="pin-dot ${state.pinBuffer.length > i ? 'filled' : ''}"></span>`).join('')}
+              </div>
+              ${lockedSeconds > 0 ? `<span class="badge badge-danger">Tunggu ${lockedSeconds} detik sebelum mencoba kembali.</span>` : ''}
+              <div class="pin-pad">
+                ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button class="pin-key" data-action="pin-digit" data-digit="${n}">${n}</button>`).join('')}
+                <button class="pin-key" style="font-size:12px;color:var(--muted)" data-action="pin-clear">Ulang</button>
+                <button class="pin-key" data-action="pin-digit" data-digit="0">0</button>
+                <button class="pin-key" style="font-size:13px;color:var(--muted)" data-action="pin-back">Hapus</button>
+              </div>
+              ${IS_PREVIEW ? `<p style="font-size:11.5px;color:var(--muted)">PIN Pratinjau (${esc(state.currentUser.nickname)}): <b>${state.currentUser.id === 'mem_admin' ? '123456' : '654321'}</b></p>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      const vf = state.vaultFilter;
+      let docs = visibleDocuments();
+      if (vf.ownerId === '__family__') docs = docs.filter((d) => d.visibility === 'family');
+      else if (vf.ownerId) docs = docs.filter((d) => d.owner_member_id === vf.ownerId);
+      if (vf.category) docs = docs.filter((d) => d.category === vf.category);
+
+      const grouped = {};
+      docs.forEach((d) => {
+        const key = d.visibility === 'family' ? 'Dokumen Bersama Keluarga' : (memberById(d.owner_member_id)?.full_name || 'Anggota Lain');
+        (grouped[key] = grouped[key] || []).push(d);
+      });
+
+      return `
+        <div class="container-max">
+          <div class="section-head">
+            <div>
+              <h2>Berkas Digital Keluarga</h2>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Seluruh berkas disimpan sesuai resolusi asli tanpa penurunan kualitas.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary" data-action="new-doc">${ico('plus', 14)} Unggah Berkas</button>
+              <button class="btn btn-outline" data-action="lock-vault">${ico('lock', 14)} Kunci Brankas</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <select class="select" style="width:auto;min-width:180px" data-filter="vault-owner">
+              <option value="">Semua Pemilik</option>
+              <option value="__family__" ${vf.ownerId === '__family__' ? 'selected' : ''}>Dokumen Bersama Keluarga</option>
+              ${state.members.map((m) => `<option value="${esc(m.id)}" ${vf.ownerId === m.id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}
+            </select>
+            <select class="select" style="width:auto;min-width:160px" data-filter="vault-category">
+              <option value="">Semua Kategori</option>
+              ${DOC_CATEGORIES.map((c) => `<option value="${esc(c)}" ${vf.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+          </div>
+
+          ${docs.length ? Object.entries(grouped).map(([groupTitle, list]) => `
+            <div class="card" style="display:flex;flex-direction:column;gap:14px">
+              <div class="section-head"><h2>${esc(groupTitle)}</h2><span class="badge badge-muted">${list.length} berkas</span></div>
+              <div class="grid-2">
+                ${list.map((d) => {
+                  const expDays = daysUntilExpiry(d.expiry_date);
+                  let expBadge = `<span class="badge badge-success">Aktif</span>`;
+                  if (expDays !== null) {
+                    if (expDays < 0) expBadge = `<span class="badge badge-danger">Kadaluarsa (${formatDate(d.expiry_date)})</span>`;
+                    else if (expDays <= 30) expBadge = `<span class="badge badge-warn">${expDays} hari lagi (${formatDate(d.expiry_date)})</span>`;
+                    else expBadge = `<span class="badge badge-success">s/d ${formatDate(d.expiry_date)}</span>`;
+                  }
+                  const canEdit = canManageItem(d.owner_member_id) || canManageItem(d.uploaded_by);
+                  return `
+                    <div class="card" style="padding:15px;display:flex;flex-direction:column;gap:8px;background:var(--bg)">
+                      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                        <span class="badge badge-primary">${esc(d.category)}</span>
+                        ${expBadge}
+                      </div>
+                      <div style="font-family:var(--font-serif);font-weight:500;font-size:17px">${esc(d.title)}</div>
+                      ${d.document_number ? `<div style="font-size:12px;color:var(--muted)">Nomor: <code>${esc(d.document_number)}</code> <button class="btn btn-sm btn-soft" style="padding:1px 7px;font-size:11px;margin-left:4px" data-action="copy-text" data-text="${esc(d.document_number)}">Salin</button></div>` : ''}
+                      ${d.notes ? `<p style="font-size:12.5px;color:var(--muted);line-height:1.45">${esc(d.notes)}</p>` : ''}
+                      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap">
+                        <span style="font-size:11.5px;color:var(--muted)">${formatBytes(d.file_size_bytes)} · ${d.visibility === 'family' ? 'Bersama' : 'Pribadi'}</span>
+                        <div style="display:flex;gap:6px">
+                          <button class="btn btn-sm btn-outline" data-action="preview-doc" data-id="${esc(d.id)}">${ico('eye', 13)} Lihat</button>
+                          <button class="btn btn-sm btn-soft" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 13)} Unduh</button>
+                          ${canEdit ? `<button class="btn btn-sm btn-danger" data-action="delete-doc" data-id="${esc(d.id)}" title="Hapus">${ico('trash', 13)}</button>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('') : `<div class="empty-state"><div class="empty-icon">${ico('file', 28)}</div><b>Belum ada berkas digital</b><button class="btn btn-primary" data-action="new-doc">${ico('plus', 14)} Unggah Berkas Pertama</button></div>`}
+        </div>
+      `;
+    }
+
+    // ==================== 7. MENU PENCARIAN TERPADU ====================
+    function renderSearch() {
+      const sf = state.searchFilter;
+      const qLower = sf.q.trim().toLowerCase();
+      const matchText = (fields) => !qLower || fields.filter(Boolean).join(' ').toLowerCase().includes(qLower);
+
+      const mediaRes = (sf.entity === 'all' || sf.entity === 'photo' || sf.entity === 'video')
+        ? state.media.filter((m) => {
+            if (sf.entity === 'photo' && m.media_type !== 'photo') return false;
+            if (sf.entity === 'video' && m.media_type !== 'video') return false;
+            if (sf.memberId && !(m.tagged_member_ids || []).includes(sf.memberId)) return false;
+            if (sf.yearFrom && Number(m.taken_year) < Number(sf.yearFrom)) return false;
+            if (sf.yearTo && Number(m.taken_year) > Number(sf.yearTo)) return false;
+            return matchText([m.title, m.caption_story, m.location_name, ...(m.search_tokens || [])]);
+          })
+        : [];
+
+      const albumRes = (sf.entity === 'all' || sf.entity === 'album')
+        ? visibleAlbums().filter((a) => {
+            const yr = Number((a.event_date || '').slice(0, 4));
+            if (sf.yearFrom && yr && yr < Number(sf.yearFrom)) return false;
+            if (sf.yearTo && yr && yr > Number(sf.yearTo)) return false;
+            return matchText([a.title, a.description, a.category]);
+          })
+        : [];
+
+      const docRes = (sf.entity === 'all' || sf.entity === 'document')
+        ? visibleDocuments().filter((d) => {
+            if (sf.memberId && d.owner_member_id !== sf.memberId) return false;
+            if (sf.docCategory && d.category !== sf.docCategory) return false;
+            return matchText([d.title, d.category, d.document_number, d.notes]);
+          })
+        : [];
+
+      return `
+        <div class="container-max">
+          <div class="section-head">
+            <div><h2>Pencarian Arsip</h2><p style="font-size:12.5px;color:var(--muted);margin-top:2px">Telusuri foto, video, album, dan dokumen penting dari satu tempat.</p></div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:12px">
+            <input class="input" id="unified-search-q" placeholder="Cari judul momen, isi cerita, lokasi, atau nomor dokumen..." value="${esc(sf.q)}" />
+            <div class="grid-4">
+              <select class="select" data-filter="search-entity">
+                <option value="all" ${sf.entity === 'all' ? 'selected' : ''}>Semua Jenis Arsip</option>
+                <option value="photo" ${sf.entity === 'photo' ? 'selected' : ''}>Foto</option>
+                <option value="video" ${sf.entity === 'video' ? 'selected' : ''}>Video</option>
+                <option value="album" ${sf.entity === 'album' ? 'selected' : ''}>Album</option>
+                <option value="document" ${sf.entity === 'document' ? 'selected' : ''}>Berkas Digital</option>
+              </select>
+              <select class="select" data-filter="search-member">
+                <option value="">Semua Anggota</option>
+                ${state.members.map((m) => `<option value="${esc(m.id)}" ${sf.memberId === m.id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}
+              </select>
+              <div style="display:flex;gap:6px">
+                <input class="input" type="number" placeholder="Dari Thn" value="${esc(sf.yearFrom)}" data-filter="search-yfrom" />
+                <input class="input" type="number" placeholder="S/d Thn" value="${esc(sf.yearTo)}" data-filter="search-yto" />
+              </div>
+              <select class="select" data-filter="search-doccat">
+                <option value="">Semua Kategori Berkas</option>
+                ${DOC_CATEGORIES.map((c) => `<option value="${esc(c)}" ${sf.docCategory === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head" style="margin-bottom:14px"><h2>Foto &amp; Video (${mediaRes.length})</h2></div>
+            ${mediaRes.length ? `<div class="media-grid">${mediaRes.map((m) => renderMediaCard(m)).join('')}</div>` : `<p style="font-size:13px;color:var(--muted)">Tidak ada dokumentasi media yang cocok.</p>`}
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-head" style="margin-bottom:10px"><h2>Album (${albumRes.length})</h2></div>
+              ${albumRes.length ? albumRes.map((a) => `
+                <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;cursor:pointer" data-action="jump-album" data-id="${esc(a.id)}">
+                  <div><b>${esc(a.title)}</b><div style="font-size:12px;color:var(--muted)">${esc(a.category)} · ${formatDate(a.event_date)}</div></div>
+                  <span class="badge badge-primary">Buka</span>
+                </div>
+              `).join('') : `<p style="font-size:13px;color:var(--muted)">Tidak ada album yang cocok.</p>`}
+            </div>
+
+            <div class="card">
+              <div class="section-head" style="margin-bottom:10px"><h2>Berkas Digital (${docRes.length})</h2></div>
+              ${docRes.length ? docRes.map((d) => `
+                <div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <div>
+                    <b>${esc(d.title)}</b>
+                    <div style="font-size:12px;color:var(--muted)">${esc(d.category)} ${state.vaultUnlocked && d.document_number ? `· No: ${esc(d.document_number)}` : '· Terkunci PIN'}</div>
+                  </div>
+                  ${state.vaultUnlocked
+                    ? `<button class="btn btn-sm btn-outline" data-action="preview-doc" data-id="${esc(d.id)}">${ico('eye', 13)} Lihat</button>`
+                    : `<button class="btn btn-sm btn-soft" data-action="nav" data-menu="vault">${ico('lock', 13)} Buka PIN</button>`}
+                </div>
+              `).join('') : `<p style="font-size:13px;color:var(--muted)">Tidak ada berkas yang cocok.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 8. MENU PENGATURAN & BACKUP ====================
+    function renderSettings() {
+      const photoBytes = state.media.filter((m) => m.media_type === 'photo').reduce((s, x) => s + (Number(x.file_size_bytes) || 0), 0);
+      const videoBytes = state.media.filter((m) => m.media_type === 'video').reduce((s, x) => s + (Number(x.file_size_bytes) || 0), 0);
+      const docBytes = state.documents.reduce((s, x) => s + (Number(x.file_size_bytes) || 0), 0);
+      const usedBytes = photoBytes + videoBytes + docBytes;
+      const quotaBytes = Number(state.systemStats.quota_limit_bytes) || 5 * 1073741824;
+      const usedPct = Math.min(100, (usedBytes / quotaBytes) * 100).toFixed(1);
+
+      return `
+        <div class="container-max">
+          <div class="section-head"><h2>Pengaturan &amp; Cadangan Arsip</h2></div>
+
+          <div class="grid-2">
+            <form id="settings-pin-form" class="card" style="display:flex;flex-direction:column;gap:12px">
+              <h3>PIN Brankas 6 Digit</h3>
+              <p style="font-size:12.5px;color:var(--muted)">Digunakan saat membuka menu Berkas Digital maupun berpindah profil cepat.</p>
+              <div class="field"><label>PIN Lama (6 Digit)</label><input class="input" type="password" name="old_pin" pattern="\\d{6}" maxlength="6" inputmode="numeric" required /></div>
+              <div class="field"><label>PIN Baru (6 Digit)</label><input class="input" type="password" name="new_pin" pattern="\\d{6}" maxlength="6" inputmode="numeric" required /></div>
+              <button type="submit" class="btn btn-primary" style="align-self:flex-start">Perbarui PIN</button>
+            </form>
+
+            <div class="card" style="display:flex;flex-direction:column;gap:12px">
+              <h3>Tampilan &amp; Pengingat</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+                <div><b>Tema Warna</b><div style="font-size:12px;color:var(--muted)">Disimpan mengikuti akun aktif</div></div>
+                <button class="btn btn-outline" data-action="toggle-theme">${state.preferences.theme === 'dark' ? `${ico('sun', 14)} Mode Terang` : `${ico('moon', 14)} Mode Gelap`}</button>
+              </div>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+                <span>Pengingat Ulang Tahun Anggota</span>
+                <input type="checkbox" data-pref="notify_birthday" ${state.preferences.notify_birthday ? 'checked' : ''} />
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+                <span>Pengingat Masa Berlaku Dokumen</span>
+                <input type="checkbox" data-pref="notify_expiry" ${state.preferences.notify_expiry ? 'checked' : ''} />
+              </label>
+              <label style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+                <span>Kabar Unggahan Baru</span>
+                <input type="checkbox" data-pref="notify_uploads" ${state.preferences.notify_uploads ? 'checked' : ''} />
+              </label>
+              <button class="btn btn-sm btn-soft" style="align-self:flex-start" data-action="enable-browser-notif">${ico('bell', 13)} Aktifkan Notifikasi Browser</button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:12px">
+            <div class="section-head">
+              <h3>Pemakaian Ruang Penyimpanan</h3>
+              <span class="badge badge-primary">${formatBytes(usedBytes)} dari ${formatBytes(quotaBytes)} (${usedPct}%)</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${usedPct}%"></div></div>
+            <div class="grid-3" style="font-size:12.5px;color:var(--muted)">
+              <div>Foto (WebP): <b style="color:var(--text)">${formatBytes(photoBytes)}</b></div>
+              <div>Video: <b style="color:var(--text)">${formatBytes(videoBytes)}</b></div>
+              <div>Berkas Asli: <b style="color:var(--text)">${formatBytes(docBytes)}</b></div>
+            </div>
+          </div>
+
+          ${isAdmin() ? `
+            <div class="grid-2">
+              <form id="settings-system-form" class="card" style="display:flex;flex-direction:column;gap:12px">
+                <h3>Pengaturan Keluarga (Admin)</h3>
+                <div class="field"><label>Nama Arsip Keluarga</label><input class="input" name="family_title" value="${esc(state.systemStats.family_title)}" required /></div>
+                <div class="grid-2">
+                  <div class="field"><label>Batas Ukuran Video (MB)</label><input class="input" type="number" name="max_video_mb" min="5" max="500" value="${Number(state.systemStats.max_video_mb) || 50}" required /></div>
+                  <div class="field"><label>Target Kuota Cloud (GB)</label><input class="input" type="number" name="quota_gb" min="1" max="1000" value="${Math.round(quotaBytes / 1073741824)}" required /></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start">Simpan Pengaturan</button>
+              </form>
+
+              <div class="card" style="display:flex;flex-direction:column;gap:12px">
+                <h3>Cadangan Metadata (Admin)</h3>
+                <p style="font-size:12.5px;color:var(--muted);line-height:1.5">Unduh salinan arsip data anggota, silsilah, album, media, dan berkas digital untuk disimpan secara mandiri.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+                  <button class="btn btn-primary" data-action="export-backup-json">${ico('download', 14)} Unduh JSON</button>
+                  <button class="btn btn-outline" data-action="export-backup-csv">${ico('file', 14)} Unduh CSV</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom:12px">Daftar Hak Akses Anggota</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Nama</th><th>Akun Masuk</th><th>Peran</th><th>Status</th><th>Tindakan</th></tr></thead>
+                  <tbody>
+                    ${state.members.map((m) => `
+                      <tr>
+                        <td><b>${esc(m.full_name)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(m.family_role)}</div></td>
+                        <td><code>${esc(m.username || m.email || '-')}</code></td>
+                        <td><span class="badge ${m.role_type === 'admin' ? 'badge-warn' : 'badge-muted'}">${esc(m.role_type)}</span></td>
+                        <td><span class="badge ${m.is_active !== false ? 'badge-success' : 'badge-danger'}">${m.is_active !== false ? 'Aktif' : 'Nonaktif'}</span></td>
+                        <td><button class="btn btn-sm btn-outline" data-action="edit-member" data-id="${esc(m.id)}">Atur Akses / PIN</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==================== LIGHTBOX & MODAL LINTAS HALAMAN ====================
+    function renderLightbox() {
+      if (!state.lightboxMediaId) return '';
+      const m = state.media.find((x) => x.id === state.lightboxMediaId);
+      if (!m) { state.lightboxMediaId = null; return ''; }
+      const itemComments = state.comments.filter((c) => c.media_id === m.id);
+      const canEdit = canManageItem(m.uploaded_by);
+      const uploader = memberById(m.uploaded_by);
+
+      return `
+        <div class="lightbox">
+          <div class="lb-stage">
+            <div class="lb-topbar">
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.1);color:#f5f2eb;border-color:rgba(255,255,255,0.15)" data-action="close-lightbox">${ico('close', 14)} Tutup</button>
+                <button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.1);color:#f5f2eb;border-color:rgba(255,255,255,0.15)" data-action="toggle-slideshow">${state.slideshowTimer ? `${ico('pause', 13)} Jeda` : `${ico('play', 13)} Tayang Slaid`}</button>
+                ${m.media_type === 'photo' ? `<button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.1);color:#f5f2eb;border-color:rgba(255,255,255,0.15)" data-action="zoom-lightbox">${ico('zoom', 13)} Perbesar</button>` : ''}
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-primary" data-action="download-file" data-url="${esc(m.file_url)}" data-name="${esc((m.title || 'media').replace(/\s+/g, '_'))}">${ico('download', 13)} Unduh</button>
+                ${canEdit ? `<button class="btn btn-sm btn-danger" data-action="delete-media" data-id="${esc(m.id)}" title="Hapus">${ico('trash', 13)}</button>` : ''}
+              </div>
+            </div>
+            <div class="lb-media-wrap">
+              <button class="lb-nav lb-prev" data-action="step-lightbox" data-step="-1">${ico('chevLeft', 18)}</button>
+              ${m.media_type === 'video'
+                ? `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`
+                : `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" class="${state.lightboxZoom ? 'zoomed' : ''}" data-action="zoom-lightbox" />`}
+              <button class="lb-nav lb-next" data-action="step-lightbox" data-step="1">${ico('chevRight', 18)}</button>
+            </div>
+          </div>
+
+          <div class="lb-sidebar">
+            <div>
+              <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:500">${esc(m.title)}</h3>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px">${formatDate(m.taken_at)} ${m.location_name ? `· ${esc(m.location_name)}` : ''} · Diunggah ${esc(uploader?.nickname || 'Keluarga')}</p>
+            </div>
+
+            ${canEdit ? `
+              <form id="lb-story-form" data-id="${esc(m.id)}" style="display:flex;flex-direction:column;gap:8px">
+                <input class="input" name="title" value="${esc(m.title)}" placeholder="Judul momen" required />
+                <textarea class="textarea" name="caption_story" placeholder="Tuliskan cerita di balik foto ini...">${esc(m.caption_story || '')}</textarea>
+                <button type="submit" class="btn btn-sm btn-soft" style="align-self:flex-end">Simpan Catatan</button>
+              </form>
+            ` : `<p style="font-size:13.5px;line-height:1.6;background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--border)">${esc(m.caption_story || 'Belum ada catatan cerita untuk momen ini.')}</p>`}
+
+            <div>
+              <div class="kicker" style="margin-bottom:7px">Anggota dalam Foto</div>
+              <div class="chip-wrap">
+                ${state.members.map((mem) => {
+                  const active = (m.tagged_member_ids || []).includes(mem.id);
+                  return `<button type="button" class="chip ${active ? 'selected' : ''}" data-action="toggle-tag" data-media="${esc(m.id)}" data-member="${esc(mem.id)}">${esc(mem.nickname || mem.full_name)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="kicker" style="margin-bottom:7px">Tanggapan</div>
+              <div class="chip-wrap">
+                ${EMOJIS.map((em) => {
+                  const count = state.reactions.filter((r) => r.media_id === m.id && r.emoji_key === em.key).length;
+                  const mine = state.reactions.some((r) => r.media_id === m.id && r.member_id === state.currentUser.id && r.emoji_key === em.key);
+                  return `<button type="button" class="react-btn ${mine ? 'active' : ''}" data-action="toggle-reaction" data-media="${esc(m.id)}" data-emoji="${em.key}"><span>${em.icon}</span><span>${esc(em.label)}</span>${count ? `<b>${count}</b>` : ''}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+              <div class="kicker">Komentar (${itemComments.length})</div>
+              <div style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto">
+                ${itemComments.map((c) => `
+                  <div style="background:var(--bg);border:1px solid var(--border);padding:8px 10px;border-radius:8px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px">
+                    <div><b>${esc(c.author_name)}:</b> ${esc(c.text)}</div>
+                    ${canManageItem(c.author_member_id) ? `<button style="color:var(--danger);font-size:11px" data-action="delete-comment" data-id="${esc(c.id)}">Hapus</button>` : ''}
+                  </div>
+                `).join('') || `<p style="font-size:12px;color:var(--muted)">Belum ada komentar.</p>`}
+              </div>
+              <form id="lb-comment-form" data-id="${esc(m.id)}" style="display:flex;gap:6px;margin-top:auto">
+                <input class="input" name="text" required placeholder="Tambahkan komentar..." />
+                <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModal() {
+      if (!state.activeModal) return '';
+      const p = state.modalPayload || {};
+
+      if (state.activeModal === 'upload') {
+        const albums = visibleAlbums();
+        return `
+          <div class="modal-backdrop">
+            <form id="global-upload-form" class="modal-box modal-lg">
+              <div class="modal-head"><h3>Unggah Foto &amp; Video</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="dropzone" id="upload-dropzone">
+                <div style="color:var(--muted);margin-bottom:6px">${ico('upload', 26)}</div>
+                <b style="font-weight:500">Tarik berkas foto atau video ke area ini, atau klik untuk memilih</b>
+                <p style="font-size:12px;color:var(--muted);margin-top:4px">Foto dioptimasi ke WebP (maks 1920px) beserta pratinjau 400px. Video maks ${Number(state.systemStats.max_video_mb) || 50} MB.</p>
+                <input type="file" id="upload-files-input" multiple accept="image/*,video/*" style="display:none" />
+                <div id="selected-files-info" style="margin-top:10px;font-size:12.5px;font-weight:500;color:var(--primary)"></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Tanggal Momen</label><input class="input" type="date" name="taken_date" value="${todayParts().isoDate}" required /></div>
+                <div class="field"><label>Lokasi (Opsional)</label><input class="input" name="location_name" placeholder="Bandung" /></div>
+                <div class="field">
+                  <label>Masukkan ke Album</label>
+                  <select class="select" name="album_id">
+                    <option value="">Tanpa Album</option>
+                    ${albums.map((a) => `<option value="${esc(a.id)}" ${p.albumId === a.id ? 'selected' : ''}>${esc(a.title)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label>Catatan Cerita (Opsional)</label><textarea class="textarea" name="caption_story" placeholder="Tuliskan kisah singkat mengenai momen ini..."></textarea></div>
+              <div class="field">
+                <label>Tandai Anggota Keluarga</label>
+                <div class="chip-wrap">
+                  ${state.members.map((m) => `<label class="chip"><input type="checkbox" name="tag_members" value="${esc(m.id)}" /> ${esc(m.nickname || m.full_name)}</label>`).join('')}
+                </div>
+              </div>
+              ${state.uploadProgressText ? `
+                <div>
+                  <div style="font-size:12px;font-weight:500;margin-bottom:5px">${esc(state.uploadProgressText)} (${state.uploadPercent}%)</div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${state.uploadPercent}%"></div></div>
+                </div>
+              ` : ''}
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Dokumentasi</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'albumForm') {
+        const a = p.album || {};
+        return `
+          <div class="modal-backdrop">
+            <form id="album-form" class="modal-box" data-id="${esc(a.id || '')}">
+              <div class="modal-head"><h3>${a.id ? 'Sunting Album' : 'Buat Album Baru'}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="field"><label>Judul Album</label><input class="input" name="title" value="${esc(a.title || '')}" required placeholder="Lebaran Keluarga 2026" /></div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Kategori</label>
+                  <select class="select" name="category">
+                    ${['Acara', 'Liburan', 'Tahun', 'Spesial Anggota', 'Lainnya'].map((c) => `<option ${a.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field"><label>Tanggal Peristiwa</label><input class="input" type="date" name="event_date" value="${esc(a.event_date || todayParts().isoDate)}" required /></div>
+              </div>
+              <div class="field"><label>Catatan Pengantar Album</label><textarea class="textarea" name="description">${esc(a.description || '')}</textarea></div>
+              <div class="field">
+                <label>Akses Anggota</label>
+                <select class="select" name="visibility" id="album-vis-select">
+                  <option value="all" ${a.visibility !== 'selected' ? 'selected' : ''}>Seluruh Anggota Keluarga</option>
+                  <option value="selected" ${a.visibility === 'selected' ? 'selected' : ''}>Hanya Anggota Tertentu</option>
+                </select>
+              </div>
+              <div class="chip-wrap">
+                ${state.members.map((m) => `<label class="chip"><input type="checkbox" name="shared_members" value="${esc(m.id)}" ${(a.shared_member_ids || []).includes(m.id) ? 'checked' : ''} /> ${esc(m.nickname || m.full_name)}</label>`).join('')}
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Album</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'memberForm') {
+        const m = p.member || {};
+        const adminMode = isAdmin();
+        return `
+          <div class="modal-backdrop">
+            <form id="member-form" class="modal-box" data-id="${esc(m.id || '')}">
+              <div class="modal-head"><h3>${m.id ? 'Profil Anggota Keluarga' : 'Tambah Anggota Keluarga'}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="grid-2">
+                <div class="field"><label>Nama Lengkap</label><input class="input" name="full_name" value="${esc(m.full_name || '')}" required /></div>
+                <div class="field"><label>Nama Panggilan</label><input class="input" name="nickname" value="${esc(m.nickname || '')}" required /></div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Peran Keluarga</label><select class="select" name="family_role">${FAMILY_ROLES.map((r) => `<option ${m.family_role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+                <div class="field"><label>Tanggal Lahir</label><input class="input" type="date" name="birth_date" value="${esc(m.birth_date || '')}" required /></div>
+                <div class="field"><label>Foto Profil</label><input class="input" type="file" name="avatar_file" accept="image/*" /></div>
+              </div>
+              <div class="field"><label>Biodata Singkat</label><textarea class="textarea" name="bio">${esc(m.bio || '')}</textarea></div>
+              ${adminMode ? `
+                <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:10px">
+                  <div class="kicker">Pengaturan Akun &amp; PIN Brankas</div>
+                  <div class="grid-3">
+                    <div class="field">
+                      <label>Hak Akses</label>
+                      <select class="select" name="role_type">
+                        <option value="member" ${m.role_type !== 'admin' ? 'selected' : ''}>Anggota</option>
+                        <option value="admin" ${m.role_type === 'admin' ? 'selected' : ''}>Admin (Orang Tua)</option>
+                      </select>
+                    </div>
+                    <div class="field"><label>Username Anggota</label><input class="input" name="username" value="${esc(m.username || '')}" placeholder="rina" /></div>
+                    <div class="field">
+                      <label>Status Akun</label>
+                      <select class="select" name="is_active">
+                        <option value="true" ${m.is_active !== false ? 'selected' : ''}>Aktif</option>
+                        <option value="false" ${m.is_active === false ? 'selected' : ''}>Nonaktif</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field"><label>${m.id ? 'Kata Sandi Baru (Opsional)' : 'Kata Sandi Awal'}</label><input class="input" type="password" name="new_password" placeholder="••••••••" /></div>
+                    <div class="field"><label>${m.id ? 'PIN 6 Digit Baru (Opsional)' : 'PIN 6 Digit Awal'}</label><input class="input" type="password" name="new_pin" pattern="\\d{6}" maxlength="6" inputmode="numeric" placeholder="123456" /></div>
+                  </div>
+                </div>
+              ` : ''}
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'relationForm') {
+        return `
+          <div class="modal-backdrop">
+            <div class="modal-box">
+              <div class="modal-head"><h3>Hubungan Silsilah Keluarga</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <form id="relation-form" style="display:flex;flex-direction:column;gap:12px">
+                <div class="grid-3">
+                  <div class="field">
+                    <label>Anggota Pertama</label>
+                    <select class="select" name="from_id" required>${state.members.map((m) => `<option value="${esc(m.id)}">${esc(m.full_name)}</option>`).join('')}</select>
+                  </div>
+                  <div class="field">
+                    <label>Jenis Hubungan</label>
+                    <select class="select" name="relation_type">
+                      <option value="parent">Orang Tua dari</option>
+                      <option value="spouse">Pasangan dari</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Anggota Kedua</label>
+                    <select class="select" name="to_id" required>${state.members.map((m, idx) => `<option value="${esc(m.id)}" ${idx === 1 ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}</select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start">${ico('plus', 14)} Tambah Hubungan</button>
+              </form>
+              <div style="border-top:1px solid var(--border);padding-top:12px">
+                <div class="kicker" style="margin-bottom:8px">Hubungan Terdaftar</div>
+                <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
+                  ${state.relations.map((r) => {
+                    const a = memberById(r.from_member_id)?.full_name || '?';
+                    const b = memberById(r.to_member_id)?.full_name || '?';
+                    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px">
+                      <span><b>${esc(a)}</b> ${r.relation_type === 'parent' ? '→ orang tua dari →' : '— pasangan —'} <b>${esc(b)}</b></span>
+                      <button class="btn btn-sm btn-danger" data-action="delete-relation" data-id="${esc(r.id)}">Hapus</button>
+                    </div>`;
+                  }).join('') || `<p style="font-size:12.5px;color:var(--muted)">Belum ada hubungan silsilah.</p>`}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'docForm') {
+        return `
+          <div class="modal-backdrop">
+            <form id="doc-upload-form" class="modal-box">
+              <div class="modal-head"><h3>Simpan Berkas Digital</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="field"><label>Berkas Dokumen (PDF, DOCX, JPG, PNG — Maks 20 MB)</label><input class="input" type="file" name="doc_file" accept=".pdf,.doc,.docx,image/*" required /></div>
+              <div class="grid-2">
+                <div class="field"><label>Judul Dokumen</label><input class="input" name="title" required placeholder="Paspor RI - Rina" /></div>
+                <div class="field"><label>Kategori</label><select class="select" name="category">${DOC_CATEGORIES.map((c) => `<option>${c}</option>`).join('')}</select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Pemilik Dokumen</label>
+                  <select class="select" name="owner_member_id" ${!isAdmin() ? 'disabled' : ''}>
+                    ${state.members.map((m) => `<option value="${esc(m.id)}" ${state.currentUser.id === m.id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Lingkup Akses</label>
+                  <select class="select" name="visibility">
+                    <option value="private">Pribadi (Pemilik &amp; Admin)</option>
+                    <option value="family">Bersama Seluruh Keluarga</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Nomor Dokumen</label><input class="input" name="document_number" placeholder="NIK / Nomor Seri" /></div>
+                <div class="field"><label>Tanggal Terbit</label><input class="input" type="date" name="issue_date" /></div>
+                <div class="field"><label>Berlaku Sampai</label><input class="input" type="date" name="expiry_date" /></div>
+              </div>
+              <div class="field"><label>Catatan Lokasi Fisik</label><textarea class="textarea" name="notes" placeholder="Map arsip laci ruang kerja"></textarea></div>
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan ke Brankas</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'docPreview') {
+        const d = visibleDocuments().find((x) => x.id === p.docId);
+        if (!d) return '';
+        const isImg = (d.mime_type || '').startsWith('image/');
+        const isPdf = (d.mime_type || '').includes('pdf');
+        return `
+          <div class="modal-backdrop">
+            <div class="modal-box modal-lg">
+              <div class="modal-head"><h3>${esc(d.title)}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div style="background:#1c1a17;border-radius:8px;min-height:360px;display:grid;place-items:center;overflow:hidden;padding:12px">
+                ${isImg ? `<img src="${esc(d.file_url)}" alt="${esc(d.title)}" style="max-height:65vh;object-fit:contain" />`
+                  : isPdf ? `<iframe src="${esc(d.file_url)}" style="width:100%;height:65vh;border:none;border-radius:6px;background:#fff"></iframe>`
+                  : `<div style="color:#f3efe6;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">${esc(d.file_name)} (${formatBytes(d.file_size_bytes)})</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Berkas siap diunduh dalam format aslinya.</p></div>`}
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:12.5px;color:var(--muted)">Kategori: <b>${esc(d.category)}</b> ${d.document_number ? `· Nomor: ${esc(d.document_number)}` : ''}</span>
+                <button type="button" class="btn btn-primary" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 14)} Unduh Berkas Asli</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'switchProfile') {
+        const candidates = state.members.filter((m) => m.is_active !== false && m.is_login_enabled !== false && (m.role_type !== 'admin' || state.firebaseAdminAuth || IS_PREVIEW));
+        return `
+          <div class="modal-backdrop">
+            <form id="quick-switch-form" class="modal-box">
+              <div class="modal-head"><h3>Pindah Profil Anggota</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <p style="font-size:12.5px;color:var(--muted)">Pilih profil anggota dan masukkan 6 digit PIN tujuan.</p>
+              <div class="field">
+                <label>Profil Anggota</label>
+                <select class="select" name="target_id" required>
+                  ${candidates.map((m) => `<option value="${esc(m.id)}" ${m.id === state.currentUser.id ? 'selected' : ''}>${esc(m.full_name)} (${esc(m.family_role)})</option>`).join('')}
+                </select>
+              </div>
+              <div class="field"><label>PIN 6 Digit</label><input class="input" type="password" name="pin" pattern="\\d{6}" maxlength="6" inputmode="numeric" required placeholder="••••••" /></div>
+              <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Beralih Profil</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'notifications') {
+        const notes = getNotificationItems();
+        return `
+          <div class="modal-backdrop">
+            <div class="modal-box">
+              <div class="modal-head"><h3>Pengingat Keluarga</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              ${notes.length ? notes.map((n) => `
+                <div style="display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--border);cursor:pointer" data-action="notif-goto" data-menu="${esc(n.menu)}">
+                  <span style="color:var(--primary)">${ico(n.icon, 17)}</span>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:500">${esc(n.title)}</div><div style="font-size:11.5px;color:var(--muted)">${esc(n.sub)}</div></div>
+                </div>
+              `).join('') : `<p style="font-size:13px;color:var(--muted);text-align:center;padding:20px">Belum ada pengingat aktif.</p>`}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.activeModal === 'mobileMore') {
+        return `
+          <div class="modal-backdrop">
+            <div class="modal-box">
+              <div class="modal-head"><h3>Menu Arsip</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="grid-2">
+                ${MENUS.map((m) => `<button class="btn ${state.activeMenu === m.id ? 'btn-primary' : 'btn-outline'}" style="justify-content:flex-start;padding:11px 12px" data-action="nav" data-menu="${m.id}">${ico(m.icon, 15)} ${esc(m.label)}</button>`).join('')}
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-sm btn-soft" data-action="open-switch-profile">${ico('switch', 13)} Pindah Profil</button>
+                <button class="btn btn-sm btn-outline" data-action="toggle-theme">${state.preferences.theme === 'dark' ? `${ico('sun', 13)} Terang` : `${ico('moon', 13)} Gelap`}</button>
+                <button class="btn btn-sm btn-danger" data-action="logout">${ico('logout', 13)} Keluar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function renderApp() {
+      if (!state.ready) {
+        rootEl.innerHTML = `<div class="login-screen"><div class="card" style="text-align:center;padding:28px;font-family:var(--font-serif);font-size:17px">Menyiapkan arsip keluarga...</div></div>`;
+        return;
+      }
+      if (!state.currentUser || state.needsAdminSetup) {
+        rootEl.innerHTML = renderLoginScreen();
+        renderToasts();
+        return;
+      }
+
+      const activeMenuObj = MENUS.find((m) => m.id === state.activeMenu) || MENUS[0];
+      const notifCount = getNotificationItems().length;
+      let pageHtml = '';
+      if (state.activeMenu === 'dashboard') pageHtml = renderDashboard();
+      else if (state.activeMenu === 'gallery') pageHtml = renderGallery();
+      else if (state.activeMenu === 'albums') pageHtml = renderAlbums();
+      else if (state.activeMenu === 'members') pageHtml = renderMembers();
+      else if (state.activeMenu === 'tree') pageHtml = renderFamilyTree();
+      else if (state.activeMenu === 'vault') pageHtml = renderVault();
+      else if (state.activeMenu === 'search') pageHtml = renderSearch();
+      else if (state.activeMenu === 'settings') pageHtml = renderSettings();
+
+      rootEl.innerHTML = `
+        ${renderPreviewBanner()}
+        <div class="app-body">
+          <aside class="sidebar">
+            <div class="brand-box">
+              <div class="brand-logo">${ico('brand', 17)}</div>
+              <div style="min-width:0">
+                <div class="brand-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(state.systemStats.family_title)}</div>
+                <div class="brand-sub">${isAdmin() ? 'Pengelola Keluarga' : 'Anggota Keluarga'}</div>
+              </div>
+            </div>
+            <nav class="nav-list">
+              ${MENUS.map((m) => {
+                let badge = '';
+                if (m.id === 'gallery') badge = `<span class="nav-badge">${state.media.length}</span>`;
+                if (m.id === 'vault') badge = `<span class="nav-badge">${ico(state.vaultUnlocked ? 'unlock' : 'lock', 11)}</span>`;
+                return `<button class="nav-btn ${state.activeMenu === m.id ? 'active' : ''}" data-action="nav" data-menu="${m.id}"><span class="nav-icon">${ico(m.icon, 16)}</span><span>${esc(m.label)}</span>${badge}</button>`;
+              }).join('')}
+            </nav>
+            <div class="sidebar-footer">
+              <div class="user-chip">
+                ${renderAvatar(state.currentUser)}
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(state.currentUser.nickname || state.currentUser.full_name)}</div>
+                  <div style="font-size:11px;color:var(--muted)">${esc(state.currentUser.family_role)}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm btn-outline" style="flex:1" data-action="open-switch-profile">${ico('switch', 13)} Ganti Profil</button>
+                <button class="btn btn-sm btn-danger" data-action="logout" title="Keluar">${ico('logout', 13)}</button>
+              </div>
+            </div>
+          </aside>
+
+          <main class="main-area">
+            <header class="topbar">
+              <div class="topbar-title"><span>${esc(activeMenuObj.label)}</span></div>
+              <div class="topbar-actions">
+                <button class="btn btn-sm btn-primary" data-action="open-upload">${ico('upload', 14)} <span class="hide-mobile">Unggah Media</span></button>
+                <button class="icon-btn" data-action="toggle-theme" title="Ubah Tema">${ico(state.preferences.theme === 'dark' ? 'sun' : 'moon', 15)}</button>
+                <button class="icon-btn" data-action="open-notifications" title="Pengingat">
+                  ${ico('bell', 15)} ${notifCount ? `<span class="notif-dot">${notifCount}</span>` : ''}
+                </button>
+              </div>
+            </header>
+            <div class="content-scroll" id="main-scroll">${pageHtml}</div>
+          </main>
+
+          <nav class="mobile-bottom-nav">
+            <button class="mob-nav-btn ${state.activeMenu === 'dashboard' ? 'active' : ''}" data-action="nav" data-menu="dashboard">${ico('home', 17)}<span>Beranda</span></button>
+            <button class="mob-nav-btn ${state.activeMenu === 'gallery' ? 'active' : ''}" data-action="nav" data-menu="gallery">${ico('image', 17)}<span>Galeri</span></button>
+            <button class="mob-nav-btn ${state.activeMenu === 'albums' ? 'active' : ''}" data-action="nav" data-menu="albums">${ico('book', 17)}<span>Album</span></button>
+            <button class="mob-nav-btn ${state.activeMenu === 'vault' ? 'active' : ''}" data-action="nav" data-menu="vault">${ico('lock', 17)}<span>Berkas</span></button>
+            <button class="mob-nav-btn ${['members', 'tree', 'search', 'settings'].includes(state.activeMenu) ? 'active' : ''}" data-action="open-mobile-more">${ico('menu', 17)}<span>Lainnya</span></button>
+          </nav>
+        </div>
+        ${renderLightbox()}
+        ${renderModal()}
+      `;
+      renderToasts();
+      bindDynamicWidgets();
+    }
+
+    // ==================== INTERAKSI DRAG-AND-DROP, UPLOAD & POHON KELUARGA ====================
+    let pendingUploadFiles = [];
+
+    function bindDynamicWidgets() {
+      // Dropzone Multi-Upload
+      const dz = document.getElementById('upload-dropzone');
+      const fileInput = document.getElementById('upload-files-input');
+      const infoEl = document.getElementById('selected-files-info');
+      if (dz && fileInput) {
+        const updateInfo = () => {
+          infoEl.textContent = pendingUploadFiles.length
+            ? `${pendingUploadFiles.length} file dipilih (${formatBytes(pendingUploadFiles.reduce((s, f) => s + f.size, 0))})`
+            : '';
+        };
+        updateInfo();
+        dz.onclick = () => fileInput.click();
+        fileInput.onchange = () => { pendingUploadFiles = Array.from(fileInput.files || []); updateInfo(); };
+        dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('dragover'); };
+        dz.ondragleave = () => dz.classList.remove('dragover');
+        dz.ondrop = (e) => {
+          e.preventDefault();
+          dz.classList.remove('dragover');
+          pendingUploadFiles = Array.from(e.dataTransfer?.files || []);
+          updateInfo();
+        };
+      }
+
+      // Drag-to-Reorder Album
+      const sortGrid = document.getElementById('album-sortable-grid');
+      if (sortGrid) {
+        let draggedId = null;
+        sortGrid.querySelectorAll('[data-drag-id]').forEach((card) => {
+          card.ondragstart = () => { draggedId = card.dataset.dragId; };
+          card.ondragover = (e) => { e.preventDefault(); card.classList.add('drag-target'); };
+          card.ondragleave = () => card.classList.remove('drag-target');
+          card.ondrop = async (e) => {
+            e.preventDefault();
+            card.classList.remove('drag-target');
+            const targetId = card.dataset.dragId;
+            if (!draggedId || draggedId === targetId) return;
+            await reorderAlbumMedia(state.selectedAlbumId, draggedId, targetId);
+          };
+        });
+      }
+
+      // Pan & Klik Node SVG Pohon Keluarga
+      const treeVp = document.getElementById('tree-viewport');
+      const panGroup = document.getElementById('tree-pan-group');
+      if (treeVp && panGroup) {
+        let dragging = false, sx = 0, sy = 0;
+        treeVp.onpointerdown = (e) => {
+          const nodeEl = e.target.closest('.tree-node');
+          if (nodeEl) {
+            state.treeNodeModalId = nodeEl.getAttribute('data-node-id');
+            renderApp();
+            return;
+          }
+          if (e.target.closest('button')) return;
+          dragging = true;
+          sx = e.clientX - state.treeTransform.x;
+          sy = e.clientY - state.treeTransform.y;
+        };
+        treeVp.onpointermove = (e) => {
+          if (!dragging) return;
+          state.treeTransform.x = e.clientX - sx;
+          state.treeTransform.y = e.clientY - sy;
+          panGroup.setAttribute('transform', `translate(${state.treeTransform.x},${state.treeTransform.y}) scale(${state.treeTransform.scale})`);
+        };
+        treeVp.onpointerup = treeVp.onpointerleave = () => { dragging = false; };
+        treeVp.onwheel = (e) => {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.1 : -0.1;
+          state.treeTransform.scale = Math.min(2.2, Math.max(0.4, +(state.treeTransform.scale + delta).toFixed(2)));
+          panGroup.setAttribute('transform', `translate(${state.treeTransform.x},${state.treeTransform.y}) scale(${state.treeTransform.scale})`);
+        };
+      }
+    }
+
+    async function reorderAlbumMedia(albumId, fromId, toId) {
+      const items = state.media.filter((m) => m.album_id === albumId).sort((a, b) => (a.sort_order ?? 9999) - (b.sort_order ?? 9999));
+      const fromIdx = items.findIndex((x) => x.id === fromId);
+      const toIdx = items.findIndex((x) => x.id === toId);
+      if (fromIdx < 0 || toIdx < 0) return;
+      const [moved] = items.splice(fromIdx, 1);
+      items.splice(toIdx, 0, moved);
+      await Promise.all(items.map((item, idx) => saveRecord('media_items', item.id, { sort_order: idx + 1 })));
+      renderApp();
+      notify('Urutan foto album diperbarui.', 'ok');
+    }
+
+    // ==================== EKSPOR ZIP, PNG, PDF, JSON & CSV ====================
+    async function downloadAlbumAsZip(albumId) {
+      const album = state.albums.find((a) => a.id === albumId);
+      const items = state.media.filter((m) => m.album_id === albumId).sort((a, b) => (a.sort_order ?? 9999) - (b.sort_order ?? 9999));
+      if (!album || !items.length) return;
+      notify('Menyiapkan paket ZIP album...', 'info');
+      try {
+        const { default: JSZip } = await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');
+        const zip = new JSZip();
+        zip.file('cerita-album.txt', `Judul: ${album.title}\nKategori: ${album.category}\nTanggal: ${album.event_date}\nDeskripsi:\n${album.description || '-'}\n`);
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const res = await fetch(it.file_url);
+          const blob = await res.blob();
+          const ext = it.media_type === 'video' ? 'mp4' : (it.mime_type?.includes('svg') ? 'svg' : 'webp');
+          const safeName = (it.title || `media_${i + 1}`).replace(/[^a-zA-Z0-9_-]/g, '_');
+          zip.file(`${String(i + 1).padStart(2, '0')}_${safeName}.${ext}`, blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        triggerBlobDownload(zipBlob, `${album.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.zip`);
+        notify('Album berhasil diunduh sebagai ZIP!', 'ok');
+      } catch (err) {
+        notify('Gagal membuat ZIP (periksa koneksi/CORS Storage): ' + err.message, 'err');
+      }
+    }
+
+    async function renderTreeToCanvas() {
+      const svgMarkup = buildTreeSvgMarkup(true);
+      const { totalWidth, totalHeight } = computeTreeLayout();
+      const svgDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+      const img = await loadImg(svgDataUrl);
+      const canvas = document.createElement('canvas');
+      canvas.width = totalWidth * 2;
+      canvas.height = (totalHeight + 48) * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0);
+      return { canvas, w: totalWidth, h: totalHeight + 48 };
+    }
+
+    async function exportTreePng() {
+      try {
+        const { canvas } = await renderTreeToCanvas();
+        const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+        if (!blob) throw new Error('Kanvas kosong');
+        triggerBlobDownload(blob, 'Pohon_Keluarga.png');
+        notify('Diagram Pohon Keluarga berhasil diekspor ke PNG.', 'ok');
+      } catch (err) { notify('Gagal ekspor PNG: ' + err.message, 'err'); }
+    }
+
+    async function exportTreePdf() {
+      try {
+        const { canvas, w, h } = await renderTreeToCanvas();
+        const mod = await import('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/+esm');
+        const JsPdfCtor = mod.jsPDF || mod.default?.jsPDF || mod.default;
+        const pdf = new JsPdfCtor({ orientation: w >= h ? 'landscape' : 'portrait', unit: 'pt', format: [w, h] });
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, w, h);
+        pdf.save('Pohon_Keluarga.pdf');
+        notify('Diagram Pohon Keluarga berhasil diekspor ke PDF.', 'ok');
+      } catch (err) { notify('Gagal ekspor PDF: ' + err.message, 'err'); }
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+    async function downloadFileUrl(url, filename) {
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const hasExt = /\.[a-z0-9]{2,5}$/i.test(filename);
+        const ext = blob.type.includes('webp') ? '.webp' : blob.type.includes('pdf') ? '.pdf' : blob.type.includes('mp4') ? '.mp4' : blob.type.includes('svg') ? '.svg' : '.png';
+        triggerBlobDownload(blob, hasExt ? filename : `${filename}${ext}`);
+        notify('Berkas berhasil diunduh.', 'ok');
+      } catch (_) {
+        window.open(url, '_blank', 'noopener');
+      }
+    }
+
+    function exportBackupJson() {
+      const safeMembers = state.members.map(({ password_hash, password_salt, vault_pin_hash, vault_pin_salt, ...rest }) => rest);
+      const payload = {
+        exported_at: new Date().toISOString(),
+        system_stats: state.systemStats,
+        family_members: safeMembers,
+        family_relations: state.relations,
+        albums: state.albums,
+        media_items: state.media,
+        documents: state.documents
+      };
+      triggerBlobDownload(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `backup_arsip_keluarga_${todayParts().isoDate}.json`);
+      notify('Backup JSON berhasil diunduh.', 'ok');
+    }
+
+    function exportBackupCsv() {
+      const rows = [['Tipe', 'Judul', 'Kategori/Media', 'Tanggal/Kadaluarsa', 'Ukuran (Bytes)', 'URL']];
+      state.media.forEach((m) => rows.push(['Media', m.title, m.media_type, m.taken_at, m.file_size_bytes, m.file_url]));
+      state.documents.forEach((d) => rows.push(['Dokumen', d.title, d.category, d.expiry_date || '-', d.file_size_bytes, d.file_url]));
+      const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `rekap_arsip_keluarga_${todayParts().isoDate}.csv`);
+      notify('Rekap CSV berhasil diunduh.', 'ok');
+    }
+
+    // ==================== EVENT DELEGATION (KLIK, INPUT, SUBMIT, KEYBOARD) ====================
+    rootEl.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
+      if (act !== 'open-member-profile') e.stopPropagation();
+
+      if (act === 'login-tab') { state.loginTab = btn.dataset.tab; renderApp(); }
+      else if (act === 'nav') {
+        if (state.activeMenu === 'vault' && btn.dataset.menu !== 'vault') state.pinBuffer = '';
+        state.activeMenu = btn.dataset.menu;
+        state.selectedAlbumId = null;
+        state.selectedMemberProfileId = null;
+        state.activeModal = null;
+        resetVaultIdleTimer();
+        renderApp();
+      }
+      else if (act === 'open-mobile-more') { state.activeModal = 'mobileMore'; renderApp(); }
+      else if (act === 'open-notifications') { state.activeModal = 'notifications'; renderApp(); }
+      else if (act === 'notif-goto') { state.activeModal = null; state.activeMenu = btn.dataset.menu; renderApp(); }
+      else if (act === 'close-modal') { state.activeModal = null; state.modalPayload = null; state.uploadProgressText = ''; renderApp(); }
+      else if (act === 'open-upload') { pendingUploadFiles = []; state.activeModal = 'upload'; state.modalPayload = { albumId: btn.dataset.album || state.selectedAlbumId || '' }; renderApp(); }
+      else if (act === 'toggle-theme') {
+        const next = state.preferences.theme === 'dark' ? 'light' : 'dark';
+        state.preferences.theme = next;
+        document.documentElement.setAttribute('data-theme', next);
+        if (!IS_PREVIEW && fb && state.currentUser) {
+          await fb.setDoc(fb.doc(fb.db, 'user_preferences', state.currentUser.id), { ...state.preferences, updated_at: new Date().toISOString() }, { merge: true });
+        }
+        renderApp();
+      }
+      else if (act === 'logout') {
+        if (state.slideshowTimer) { clearInterval(state.slideshowTimer); state.slideshowTimer = null; }
+        state.vaultUnlocked = false;
+        state.pinBuffer = '';
+        state.currentUser = null;
+        if (!IS_PREVIEW && fb && state.firebaseAdminAuth) await fb.signOut(fb.auth);
+        clearRealtimeListeners();
+        renderApp();
+      }
+      else if (act === 'open-switch-profile') { state.activeModal = 'switchProfile'; renderApp(); }
+      // Galeri & Lightbox
+      else if (act === 'gallery-view') { state.galleryView = btn.dataset.view; renderApp(); }
+      else if (act === 'reset-gallery-filter') { state.galleryFilter = { memberId: '', year: '', albumId: '', mediaType: '', sort: 'newest', limit: 24 }; renderApp(); }
+      else if (act === 'gallery-load-more') { state.galleryFilter.limit += 24; renderApp(); }
+      else if (act === 'open-lightbox') { state.lightboxMediaId = btn.dataset.id; state.lightboxZoom = false; renderApp(); }
+      else if (act === 'close-lightbox') {
+        if (state.slideshowTimer) { clearInterval(state.slideshowTimer); state.slideshowTimer = null; }
+        state.lightboxMediaId = null;
+        renderApp();
+      }
+      else if (act === 'zoom-lightbox') { state.lightboxZoom = !state.lightboxZoom; renderApp(); }
+      else if (act === 'step-lightbox') {
+        const list = state.activeMenu === 'albums' && state.selectedAlbumId
+          ? state.media.filter((m) => m.album_id === state.selectedAlbumId)
+          : getFilteredGalleryMedia();
+        if (!list.length) return;
+        const idx = list.findIndex((x) => x.id === state.lightboxMediaId);
+        const nextIdx = (idx + Number(btn.dataset.step) + list.length) % list.length;
+        state.lightboxMediaId = list[nextIdx].id;
+        state.lightboxZoom = false;
+        renderApp();
+      }
+      else if (act === 'start-slideshow' || act === 'toggle-slideshow') {
+        if (state.slideshowTimer) {
+          clearInterval(state.slideshowTimer);
+          state.slideshowTimer = null;
+          renderApp();
+          return;
+        }
+        const list = getFilteredGalleryMedia();
+        if (!list.length) return;
+        if (!state.lightboxMediaId) state.lightboxMediaId = list[0].id;
+        state.slideshowTimer = setInterval(() => {
+          const cur = getFilteredGalleryMedia();
+          if (!cur.length) return;
+          const idx = cur.findIndex((x) => x.id === state.lightboxMediaId);
+          state.lightboxMediaId = cur[(idx + 1) % cur.length].id;
+          renderApp();
+        }, 3500);
+        renderApp();
+      }
+      else if (act === 'toggle-tag') {
+        const m = state.media.find((x) => x.id === btn.dataset.media);
+        if (!m) return;
+        const set = new Set(m.tagged_member_ids || []);
+        if (set.has(btn.dataset.member)) set.delete(btn.dataset.member); else set.add(btn.dataset.member);
+        await saveRecord('media_items', m.id, { tagged_member_ids: [...set] });
+        renderApp();
+      }
+      else if (act === 'toggle-reaction') {
+        const mediaId = btn.dataset.media;
+        const emojiKey = btn.dataset.emoji;
+        const recId = `${mediaId}_${state.currentUser.id}`;
+        const existing = state.reactions.find((r) => r.id === recId);
+        if (existing && existing.emoji_key === emojiKey) await removeRecord('media_reactions', recId);
+        else await saveRecord('media_reactions', recId, { id: recId, media_id: mediaId, member_id: state.currentUser.id, emoji_key: emojiKey, created_at: new Date().toISOString() });
+        renderApp();
+      }
+      else if (act === 'delete-comment') { await removeRecord('media_comments', btn.dataset.id); renderApp(); }
+      else if (act === 'delete-media') {
+        const m = state.media.find((x) => x.id === btn.dataset.id);
+        if (!m || !canManageItem(m.uploaded_by)) return;
+        await deleteStoragePath(m.storage_path);
+        await deleteStoragePath(m.thumbnail_path);
+        await removeRecord('media_items', m.id);
+        state.lightboxMediaId = null;
+        renderApp();
+        notify('Media berhasil dihapus.', 'ok');
+      }
+      // Album
+      else if (act === 'new-album') { state.activeModal = 'albumForm'; state.modalPayload = {}; renderApp(); }
+      else if (act === 'open-album') { state.selectedAlbumId = btn.dataset.id; renderApp(); }
+      else if (act === 'jump-album') { state.activeMenu = 'albums'; state.selectedAlbumId = btn.dataset.id; renderApp(); }
+      else if (act === 'close-album') { state.selectedAlbumId = null; renderApp(); }
+      else if (act === 'edit-album') { state.activeModal = 'albumForm'; state.modalPayload = { album: state.albums.find((a) => a.id === btn.dataset.id) }; renderApp(); }
+      else if (act === 'delete-album') {
+        const id = btn.dataset.id;
+        await removeRecord('albums', id);
+        await Promise.all(state.media.filter((m) => m.album_id === id).map((m) => saveRecord('media_items', m.id, { album_id: '' })));
+        state.selectedAlbumId = null;
+        renderApp();
+        notify('Album dihapus (foto tetap tersimpan di Galeri).', 'ok');
+      }
+      else if (act === 'move-album-item') {
+        const items = state.media.filter((m) => m.album_id === state.selectedAlbumId).sort((a, b) => (a.sort_order ?? 9999) - (b.sort_order ?? 9999));
+        const idx = items.findIndex((x) => x.id === btn.dataset.id);
+        const targetIdx = idx + Number(btn.dataset.dir);
+        if (idx >= 0 && targetIdx >= 0 && targetIdx < items.length) {
+          await reorderAlbumMedia(state.selectedAlbumId, items[idx].id, items[targetIdx].id);
+        }
+      }
+      else if (act === 'set-album-cover') {
+        await saveRecord('albums', btn.dataset.album, { cover_url: btn.dataset.url });
+        renderApp();
+        notify('Foto sampul album diperbarui.', 'ok');
+      }
+      else if (act === 'download-album-zip') { await downloadAlbumAsZip(btn.dataset.id); }
+      // Anggota
+      else if (act === 'new-member') { state.activeModal = 'memberForm'; state.modalPayload = {}; renderApp(); }
+      else if (act === 'edit-member') { state.activeModal = 'memberForm'; state.modalPayload = { member: memberById(btn.dataset.id) }; renderApp(); }
+      else if (act === 'open-member-profile') { state.activeMenu = 'members'; state.selectedMemberProfileId = btn.dataset.id; renderApp(); }
+      else if (act === 'close-member-profile') { state.selectedMemberProfileId = null; renderApp(); }
+      // Pohon Keluarga
+      else if (act === 'open-relation-modal') { state.activeModal = 'relationForm'; renderApp(); }
+      else if (act === 'delete-relation') { await removeRecord('family_relations', btn.dataset.id); renderApp(); }
+      else if (act === 'tree-zoom') { state.treeTransform.scale = Math.min(2.2, Math.max(0.4, +(state.treeTransform.scale + Number(btn.dataset.delta)).toFixed(2))); renderApp(); }
+      else if (act === 'tree-reset') { state.treeTransform = { x: 40, y: 36, scale: 1 }; renderApp(); }
+      else if (act === 'close-tree-node') { state.treeNodeModalId = null; renderApp(); }
+      else if (act === 'export-tree-png') { await exportTreePng(); }
+      else if (act === 'export-tree-pdf') { await exportTreePdf(); }
+      // Vault PIN & Dokumen
+      else if (act === 'pin-digit') {
+        if (Date.now() < state.vaultLockoutUntil) { renderApp(); return; }
+        if (state.pinBuffer.length < 6) state.pinBuffer += btn.dataset.digit;
+        renderApp();
+        if (state.pinBuffer.length === 6) {
+          const ok = await verifySecret(state.pinBuffer, state.currentUser.vault_pin_salt, state.currentUser.vault_pin_hash);
+          if (ok) {
+            state.vaultUnlocked = true;
+            state.vaultFailedAttempts = 0;
+            state.pinBuffer = '';
+            resetVaultIdleTimer();
+            renderApp();
+            notify('Vault PIN terverifikasi. Brankas terbuka.', 'ok');
+          } else {
+            state.vaultFailedAttempts += 1;
+            state.pinBuffer = '';
+            if (state.vaultFailedAttempts >= 5) {
+              state.vaultLockoutUntil = Date.now() + 60000;
+              state.vaultFailedAttempts = 0;
+            }
+            renderApp();
+            notify('Vault PIN tidak sesuai.', 'err');
+          }
+        }
+      }
+      else if (act === 'pin-back') { state.pinBuffer = state.pinBuffer.slice(0, -1); renderApp(); }
+      else if (act === 'pin-clear') { state.pinBuffer = ''; renderApp(); }
+      else if (act === 'lock-vault') { state.vaultUnlocked = false; state.pinBuffer = ''; renderApp(); notify('Brankas dikunci kembali.', 'info'); }
+      else if (act === 'new-doc') { state.activeModal = 'docForm'; renderApp(); }
+      else if (act === 'preview-doc') { state.activeModal = 'docPreview'; state.modalPayload = { docId: btn.dataset.id }; resetVaultIdleTimer(); renderApp(); }
+      else if (act === 'delete-doc') {
+        const d = state.documents.find((x) => x.id === btn.dataset.id);
+        if (!d || !(canManageItem(d.owner_member_id) || canManageItem(d.uploaded_by))) return;
+        await deleteStoragePath(d.storage_path);
+        await removeRecord('documents', d.id);
+        renderApp();
+        notify('Dokumen dihapus dari brankas.', 'ok');
+      }
+      else if (act === 'copy-text') {
+        try { await navigator.clipboard.writeText(btn.dataset.text || ''); notify('Nomor dokumen disalin.', 'ok'); } catch (_) {}
+      }
+      else if (act === 'download-file') {
+        await downloadFileUrl(btn.dataset.url, btn.dataset.name || 'berkas');
+      }
+      // Pengaturan & Backup
+      else if (act === 'enable-browser-notif') {
+        if (!('Notification' in window)) { notify('Browser ini tidak mendukung Web Notification.', 'err'); return; }
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          const items = getNotificationItems();
+          new Notification(state.systemStats.family_title, { body: items[0]?.title || 'Pengingat keluarga aktif!' });
+          notify('Notifikasi browser berhasil diaktifkan.', 'ok');
+        } else { notify('Izin notifikasi ditolak browser.', 'err'); }
+      }
+      else if (act === 'export-backup-json') { exportBackupJson(); }
+      else if (act === 'export-backup-csv') { exportBackupCsv(); }
+    });
+
+    rootEl.addEventListener('change', async (e) => {
+      const el = e.target;
+      if (el.dataset.filter === 'gallery-member') { state.galleryFilter.memberId = el.value; renderApp(); }
+      else if (el.dataset.filter === 'gallery-year') { state.galleryFilter.year = el.value; renderApp(); }
+      else if (el.dataset.filter === 'gallery-album') { state.galleryFilter.albumId = el.value; renderApp(); }
+      else if (el.dataset.filter === 'gallery-type') { state.galleryFilter.mediaType = el.value; renderApp(); }
+      else if (el.dataset.filter === 'gallery-sort') { state.galleryFilter.sort = el.value; renderApp(); }
+      else if (el.dataset.filter === 'vault-owner') { state.vaultFilter.ownerId = el.value; renderApp(); }
+      else if (el.dataset.filter === 'vault-category') { state.vaultFilter.category = el.value; renderApp(); }
+      else if (el.dataset.filter === 'search-entity') { state.searchFilter.entity = el.value; renderApp(); }
+      else if (el.dataset.filter === 'search-member') { state.searchFilter.memberId = el.value; renderApp(); }
+      else if (el.dataset.filter === 'search-yfrom') { state.searchFilter.yearFrom = el.value; renderApp(); }
+      else if (el.dataset.filter === 'search-yto') { state.searchFilter.yearTo = el.value; renderApp(); }
+      else if (el.dataset.filter === 'search-doccat') { state.searchFilter.docCategory = el.value; renderApp(); }
+      else if (el.dataset.pref) {
+        state.preferences[el.dataset.pref] = el.checked;
+        if (!IS_PREVIEW && fb && state.currentUser) {
+          await fb.setDoc(fb.doc(fb.db, 'user_preferences', state.currentUser.id), { ...state.preferences, updated_at: new Date().toISOString() }, { merge: true });
+        }
+        renderApp();
+      }
+    });
+
+    rootEl.addEventListener('input', (e) => {
+      if (e.target.id === 'unified-search-q') {
+        const pos = e.target.selectionStart;
+        state.searchFilter.q = e.target.value;
+        renderApp();
+        const nextEl = document.getElementById('unified-search-q');
+        if (nextEl) { nextEl.focus(); nextEl.setSelectionRange(pos, pos); }
+      }
+    });
+
+    rootEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+
+      // 1. Login Admin
+      if (form.id === 'login-admin-form') {
+        const email = String(fd.get('email') || '').trim().toLowerCase();
+        const pass = String(fd.get('password') || '');
+        if (IS_PREVIEW) {
+          const adm = state.members.find((m) => m.role_type === 'admin' && (m.email || '').toLowerCase() === email);
+          if (adm && await verifySecret(pass, adm.password_salt, adm.password_hash)) {
+            state.currentUser = adm;
+            renderApp();
+            notify(`Selamat datang, ${adm.nickname}!`, 'ok');
+          } else notify('Email atau password Admin tidak sesuai.', 'err');
+          return;
+        }
+        if (!fb) { notify('Firebase belum terhubung.', 'err'); return; }
+        try {
+          await fb.signInWithEmailAndPassword(fb.auth, email, pass);
+        } catch (err) { notify('Autentikasi Firebase gagal: ' + err.message, 'err'); }
+      }
+
+      // 1b. Onboarding Admin Pertama di Produksi
+      else if (form.id === 'first-admin-form') {
+        const pin = String(fd.get('pin') || '');
+        if (!/^\d{6}$/.test(pin)) { notify('Vault PIN wajib 6 digit angka.', 'err'); return; }
+        const salt = randomSalt();
+        const pinHash = await hashSecret(pin, salt);
+        const bdate = String(fd.get('birth_date') || '');
+        const newAdmin = {
+          id: uid('mem'),
+          full_name: String(fd.get('full_name') || '').trim(),
+          nickname: String(fd.get('nickname') || '').trim(),
+          role_type: 'admin',
+          family_role: String(fd.get('family_role') || 'Ayah'),
+          auth_uid: state.firebaseAdminAuth.uid,
+          email: state.firebaseAdminAuth.email || '',
+          username: (state.firebaseAdminAuth.email || 'admin').split('@')[0],
+          vault_pin_hash: pinHash,
+          vault_pin_salt: salt,
+          birth_date: bdate,
+          birth_mmdd: bdate.slice(5, 10),
+          bio: 'Administrator Arsip Keluarga',
+          is_login_enabled: true,
+          is_active: true,
+          created_at: new Date().toISOString()
+        };
+        await saveRecord('family_members', newAdmin.id, newAdmin);
+        state.currentUser = newAdmin;
+        state.needsAdminSetup = false;
+        renderApp();
+        notify('Profil Admin berhasil dibuat!', 'ok');
+      }
+
+      // 2. Login Member (Validasi Koleksi Firestore)
+      else if (form.id === 'login-member-form') {
+        const username = String(fd.get('username') || '').trim().toLowerCase();
+        const pass = String(fd.get('password') || '');
+        if (!IS_PREVIEW && fb) {
+          await bindRealtimeCollections();
+        }
+        const mem = state.members.find((m) => (m.username || '').toLowerCase() === username && m.is_active !== false && m.is_login_enabled !== false);
+        if (mem && await verifySecret(pass, mem.password_salt, mem.password_hash)) {
+          state.currentUser = mem;
+          await loadUserPreferences(mem.id);
+          renderApp();
+          notify(`Halo ${mem.nickname || mem.full_name}!`, 'ok');
+        } else {
+          notify('Username atau password Anggota tidak valid / akun nonaktif.', 'err');
+        }
+      }
+
+      // 3. Multi-Upload Foto & Video
+      else if (form.id === 'global-upload-form') {
+        if (!pendingUploadFiles.length) { notify('Pilih minimal 1 file foto atau video terlebih dahulu.', 'err'); return; }
+        const takenDate = String(fd.get('taken_date') || todayParts().isoDate);
+        const locationName = String(fd.get('location_name') || '').trim();
+        const albumId = String(fd.get('album_id') || '');
+        const captionStory = String(fd.get('caption_story') || '').trim();
+        const taggedIds = fd.getAll('tag_members').map(String);
+        const maxVideoMb = Number(state.systemStats.max_video_mb) || 50;
+
+        try {
+          for (let i = 0; i < pendingUploadFiles.length; i++) {
+            const file = pendingUploadFiles[i];
+            const isVideo = file.type.startsWith('video/');
+            state.uploadProgressText = `Memproses ${i + 1}/${pendingUploadFiles.length}: ${file.name}`;
+            state.uploadPercent = 15;
+            renderApp();
+
+            const processed = isVideo ? await processVideoFile(file, maxVideoMb) : await processPhotoFile(file);
+            const id = uid('med');
+            const yr = Number(takenDate.slice(0, 4)) || todayParts().year;
+            const ext = isVideo ? (file.name.split('.').pop() || 'mp4') : 'webp';
+
+            const mainRes = await uploadBlobToStorage(`family-media/originals/${yr}/${id}.${ext}`, processed.mainBlob, (pct) => {
+              state.uploadPercent = Math.round(20 + pct * 0.6);
+            });
+            const thumbRes = await uploadBlobToStorage(`family-media/thumbnails/${yr}/${id}_thumb.webp`, processed.thumbBlob);
+
+            const cleanTitle = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+            const mediaDoc = {
+              id,
+              media_type: isVideo ? 'video' : 'photo',
+              title: cleanTitle,
+              caption_story: captionStory,
+              location_name: locationName,
+              file_url: mainRes.url,
+              storage_path: mainRes.path,
+              thumbnail_url: thumbRes.url,
+              thumbnail_path: thumbRes.path,
+              mime_type: isVideo ? file.type : 'image/webp',
+              file_size_bytes: processed.mainBlob.size,
+              width: processed.width,
+              height: processed.height,
+              duration_seconds: processed.duration,
+              taken_at: `${takenDate}T12:00:00Z`,
+              taken_year: yr,
+              taken_year_month: takenDate.slice(0, 7),
+              taken_mmdd: takenDate.slice(5, 10),
+              album_id: albumId,
+              sort_order: state.media.filter((x) => x.album_id === albumId).length + i + 1,
+              tagged_member_ids: taggedIds,
+              search_tokens: tokenize([cleanTitle, captionStory, locationName]),
+              uploaded_by: state.currentUser.id,
+              created_at: new Date().toISOString()
+            };
+            await saveRecord('media_items', id, mediaDoc);
+            await logActivity('upload', cleanTitle);
+          }
+          pendingUploadFiles = [];
+          state.activeModal = null;
+          state.uploadProgressText = '';
+          renderApp();
+          notify('Seluruh media berhasil dikompresi & disimpan!', 'ok');
+        } catch (err) {
+          state.uploadProgressText = '';
+          renderApp();
+          notify(err.message, 'err');
+        }
+      }
+
+      // 4. Simpan Cerita & Komentar di Lightbox
+      else if (form.id === 'lb-story-form') {
+        const id = form.dataset.id;
+        const m = state.media.find((x) => x.id === id);
+        if (!m) return;
+        const title = String(fd.get('title') || '').trim();
+        const caption_story = String(fd.get('caption_story') || '').trim();
+        await saveRecord('media_items', id, { title, caption_story, search_tokens: tokenize([title, caption_story, m.location_name]) });
+        renderApp();
+        notify('Judul & cerita momen tersimpan.', 'ok');
+      }
+      else if (form.id === 'lb-comment-form') {
+        const mediaId = form.dataset.id;
+        const text = String(fd.get('text') || '').trim();
+        if (!text) return;
+        const c = { id: uid('com'), media_id: mediaId, author_member_id: state.currentUser.id, author_name: state.currentUser.nickname || state.currentUser.full_name, text, created_at: new Date().toISOString() };
+        await saveRecord('media_comments', c.id, c);
+        renderApp();
+      }
+
+      // 5. Form Album
+      else if (form.id === 'album-form') {
+        const id = form.dataset.id || uid('alb');
+        const existing = state.albums.find((a) => a.id === id) || {};
+        const title = String(fd.get('title') || '').trim();
+        const description = String(fd.get('description') || '').trim();
+        const category = String(fd.get('category') || 'Acara');
+        const albumData = {
+          ...existing,
+          id,
+          title,
+          category,
+          event_date: String(fd.get('event_date') || ''),
+          description,
+          visibility: String(fd.get('visibility') || 'all'),
+          shared_member_ids: fd.getAll('shared_members').map(String),
+          search_tokens: tokenize([title, description, category]),
+          created_by: existing.created_by || state.currentUser.id,
+          created_at: existing.created_at || new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        };
+        await saveRecord('albums', id, albumData);
+        await logActivity('album', title);
+        state.activeModal = null;
+        renderApp();
+        notify('Album berhasil disimpan.', 'ok');
+      }
+
+      // 6. Form Anggota Keluarga
+      else if (form.id === 'member-form') {
+        const id = form.dataset.id || uid('mem');
+        const existing = memberById(id) || {};
+        const bdate = String(fd.get('birth_date') || '');
+        let avatarUrl = existing.avatar_url || '';
+        const avatarFile = fd.get('avatar_file');
+        if (avatarFile && avatarFile.size > 0) {
+          const img = await loadImg(avatarFile);
+          const av = await renderImageToWebp(img, 256, 0.8);
+          const up = await uploadBlobToStorage(`family-avatars/${id}_${Date.now()}.webp`, av.blob);
+          avatarUrl = up.url;
+        }
+
+        const patch = {
+          ...existing,
+          id,
+          full_name: String(fd.get('full_name') || '').trim(),
+          nickname: String(fd.get('nickname') || '').trim(),
+          family_role: String(fd.get('family_role') || 'Anak'),
+          birth_date: bdate,
+          birth_mmdd: bdate.slice(5, 10),
+          bio: String(fd.get('bio') || '').trim(),
+          avatar_url: avatarUrl,
+          created_at: existing.created_at || new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        };
+
+        if (isAdmin()) {
+          patch.role_type = String(fd.get('role_type') || existing.role_type || 'member');
+          patch.username = String(fd.get('username') || existing.username || '').trim().toLowerCase();
+          patch.is_active = fd.get('is_active') !== 'false';
+          const newPass = String(fd.get('new_password') || '');
+          const newPin = String(fd.get('new_pin') || '');
+          if (newPass) {
+            const pSalt = randomSalt();
+            patch.password_salt = pSalt;
+            patch.password_hash = await hashSecret(newPass, pSalt);
+            patch.is_login_enabled = true;
+          }
+          if (newPin) {
+            if (!/^\d{6}$/.test(newPin)) { notify('Vault PIN harus 6 digit angka.', 'err'); return; }
+            const pinSalt = randomSalt();
+            patch.vault_pin_salt = pinSalt;
+            patch.vault_pin_hash = await hashSecret(newPin, pinSalt);
+          }
+        }
+        await saveRecord('family_members', id, patch);
+        if (state.currentUser.id === id) state.currentUser = patch;
+        state.activeModal = null;
+        renderApp();
+        notify('Data anggota keluarga disimpan.', 'ok');
+      }
+
+      // 7. Form Relasi Pohon Keluarga
+      else if (form.id === 'relation-form') {
+        const fromId = String(fd.get('from_id') || '');
+        const toId = String(fd.get('to_id') || '');
+        const relType = String(fd.get('relation_type') || 'parent');
+        if (!fromId || !toId || fromId === toId) { notify('Pilih dua anggota keluarga yang berbeda.', 'err'); return; }
+        const dup = state.relations.some((r) => r.from_member_id === fromId && r.to_member_id === toId && r.relation_type === relType);
+        if (dup) { notify('Relasi tersebut sudah terdaftar.', 'err'); return; }
+        if (relType === 'parent') {
+          const isDescendant = (cur, target, seen = new Set()) => {
+            if (cur === target) return true;
+            if (seen.has(cur)) return false;
+            seen.add(cur);
+            return state.relations.filter((r) => r.relation_type === 'parent' && r.from_member_id === cur).some((r) => isDescendant(r.to_member_id, target, seen));
+          };
+          if (isDescendant(toId, fromId)) { notify('Relasi orang tua melingkar tidak diizinkan.', 'err'); return; }
+        }
+        const id = uid('rel');
+        await saveRecord('family_relations', id, { id, from_member_id: fromId, to_member_id: toId, relation_type: relType, created_by: state.currentUser.id, created_at: new Date().toISOString() });
+        renderApp();
+        notify('Relasi silsilah ditambahkan.', 'ok');
+      }
+
+      // 8. Form Unggah Berkas Digital (Tanpa Kompresi Destruktif)
+      else if (form.id === 'doc-upload-form') {
+        const file = fd.get('doc_file');
+        if (!file || !file.size) { notify('Pilih file berkas terlebih dahulu.', 'err'); return; }
+        if (file.size > 20 * 1048576) { notify('Ukuran berkas melebihi batas 20 MB.', 'err'); return; }
+        const id = uid('doc');
+        const ownerId = isAdmin() ? String(fd.get('owner_member_id') || state.currentUser.id) : state.currentUser.id;
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const uploaded = await uploadBlobToStorage(`family-documents/${ownerId}/${id}_${safeName}`, file);
+        const title = String(fd.get('title') || '').trim();
+        const category = String(fd.get('category') || 'Lainnya');
+        const docNumber = String(fd.get('document_number') || '').trim();
+        const notes = String(fd.get('notes') || '').trim();
+        const docData = {
+          id,
+          title,
+          category,
+          document_number: docNumber,
+          owner_member_id: ownerId,
+          visibility: String(fd.get('visibility') || 'private'),
+          file_url: uploaded.url,
+          storage_path: uploaded.path,
+          file_name: file.name,
+          mime_type: file.type || 'application/octet-stream',
+          file_size_bytes: file.size,
+          issue_date: String(fd.get('issue_date') || ''),
+          expiry_date: String(fd.get('expiry_date') || ''),
+          notes,
+          search_tokens: tokenize([title, category, docNumber, notes]),
+          uploaded_by: state.currentUser.id,
+          created_at: new Date().toISOString()
+        };
+        await saveRecord('documents', id, docData);
+        await logActivity('vault', title);
+        state.activeModal = null;
+        resetVaultIdleTimer();
+        renderApp();
+        notify('Berkas asli berhasil diamankan ke Vault!', 'ok');
+      }
+
+      // 9. Quick Switch Profile
+      else if (form.id === 'quick-switch-form') {
+        const target = memberById(String(fd.get('target_id') || ''));
+        const pin = String(fd.get('pin') || '');
+        if (!target) return;
+        if (await verifySecret(pin, target.vault_pin_salt, target.vault_pin_hash)) {
+          state.currentUser = target;
+          state.vaultUnlocked = false;
+          state.pinBuffer = '';
+          state.activeModal = null;
+          await loadUserPreferences(target.id);
+          renderApp();
+          notify(`Berpindah ke profil ${target.nickname || target.full_name}.`, 'ok');
+        } else notify('Vault PIN profil tujuan salah.', 'err');
+      }
+
+      // 10. Ubah Vault PIN & Pengaturan Sistem
+      else if (form.id === 'settings-pin-form') {
+        const oldPin = String(fd.get('old_pin') || '');
+        const newPin = String(fd.get('new_pin') || '');
+        if (!(await verifySecret(oldPin, state.currentUser.vault_pin_salt, state.currentUser.vault_pin_hash))) {
+          notify('Vault PIN lama salah.', 'err');
+          return;
+        }
+        const salt = randomSalt();
+        const hash = await hashSecret(newPin, salt);
+        await saveRecord('family_members', state.currentUser.id, { vault_pin_salt: salt, vault_pin_hash: hash });
+        state.currentUser = { ...state.currentUser, vault_pin_salt: salt, vault_pin_hash: hash };
+        form.reset();
+        notify('Vault PIN 6 digit berhasil diperbarui.', 'ok');
+      }
+      else if (form.id === 'settings-system-form' && isAdmin()) {
+        const nextStats = {
+          ...state.systemStats,
+          family_title: String(fd.get('family_title') || 'Arsip Keluarga').trim(),
+          max_video_mb: Number(fd.get('max_video_mb')) || 50,
+          quota_limit_bytes: (Number(fd.get('quota_gb')) || 5) * 1073741824
+        };
+        state.systemStats = nextStats;
+        if (!IS_PREVIEW && fb) await fb.setDoc(fb.doc(fb.db, 'system_stats', 'summary'), nextStats, { merge: true });
+        renderApp();
+        notify('Konfigurasi sistem berhasil disimpan.', 'ok');
+      }
+    });
+
+    // Navigasi Keyboard untuk Lightbox & Vault Keypad
+    window.addEventListener('keydown', (e) => {
+      if (state.lightboxMediaId) {
+        if (e.key === 'Escape') { state.lightboxMediaId = null; if (state.slideshowTimer) { clearInterval(state.slideshowTimer); state.slideshowTimer = null; } renderApp(); }
+        else if (e.key === 'ArrowLeft') rootEl.querySelector('[data-action="step-lightbox"][data-step="-1"]')?.click();
+        else if (e.key === 'ArrowRight') rootEl.querySelector('[data-action="step-lightbox"][data-step="1"]')?.click();
+      } else if (state.currentUser && state.activeMenu === 'vault' && !state.vaultUnlocked && !state.activeModal) {
+        if (/^\d$/.test(e.key)) rootEl.querySelector(`[data-action="pin-digit"][data-digit="${e.key}"]`)?.click();
+        else if (e.key === 'Backspace') rootEl.querySelector('[data-action="pin-back"]')?.click();
+      }
+    });
+
+    // Self-check kriptografi & sanitasi dasar saat inisialisasi
+    (async () => {
+      console.assert(esc('<img onerror=1>') === '&lt;img onerror=1&gt;', 'XSS sanitizer check');
+      const testHash = await hashSecret('123456', 'testsalt');
+      console.assert(await verifySecret('123456', 'testsalt', testHash) === true, 'PIN crypto check');
+      await initBackend();
+    })();
+  </script>
+</body>
+</html>
