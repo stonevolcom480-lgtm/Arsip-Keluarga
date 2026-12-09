@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2f473c" />
   <title>Arsip Keluarga</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f473c'/%3E%3Cpath d='M18 46V18h24a4 4 0 0 1 4 4v24H22a4 4 0 0 1-4-4zm6-20h14m-14 7h10' stroke='%23f6f3ec' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Arsip%20Keluarga%22%2C%22short_name%22%3A%22ArsipKeluarga%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f6f3ec%22%2C%22theme_color%22%3A%22%232f473c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%3D%2527192%2527%2520height%3D%2527192%2527%2520rx%3D%252736%2527%2520fill%3D%2527%25232f473c%2527%2F%253E%253Cpath%2520d%3D%2527M54%2520138V54h72a12%252012%25200%25200%25201%252012%252012v72H66a12%252012%25200%25200%25201-12-12z%2527%2520stroke%3D%2527%2523f6f3ec%2527%2520stroke-width%3D%25279%2527%2520fill%3D%2527none%2527%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232f473c'/%3E%3Cpath d='M18 46V18h24a4 4 0 0 1 4 4v24H22a4 4 0 0 1-4-4zm6-20h14m-14 7h10' stroke='%23f6f3ec' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest"
+    href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Arsip%20Keluarga%22%2C%22short_name%22%3A%22ArsipKeluarga%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f6f3ec%22%2C%22theme_color%22%3A%22%232f473c%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%3D%2527192%2527%2520height%3D%2527192%2527%2520rx%3D%252736%2527%2520fill%3D%2527%25232f473c%2527%2F%253E%253Cpath%2520d%3D%2527M54%2520138V54h72a12%252012%25200%25200%25201%252012%252012v72H66a12%252012%25200%25200%25201-12-12z%2527%2520stroke%3D%2527%2523f6f3ec%2527%2520stroke-width%3D%25279%2527%2520fill%3D%2527none%2527%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -34,6 +39,7 @@
       --shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
       --radius: 10px;
     }
+
     [data-theme="dark"] {
       --bg: #151412;
       --surface: #1e1c19;
@@ -54,206 +60,1238 @@
       --danger-soft: rgba(217, 119, 114, 0.16);
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; overflow: hidden; font-family: var(--font-sans); font-weight: 400; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; font-feature-settings: "cv02", "cv03", "cv04"; }
-    #family-app-root { position: fixed; inset: 0; z-index: 2147483000; background: var(--bg); color: var(--text); display: flex; flex-direction: column; overflow: hidden; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    button { cursor: pointer; border: none; background: none; }
-    a { color: var(--primary); text-decoration: none; }
-    img, video { max-width: 100%; display: block; }
-    b, strong { font-weight: 600; }
-    svg.ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04";
+    }
+
+    #family-app-root {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483000;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+
+    b,
+    strong {
+      font-weight: 600;
+    }
+
+    svg.ico {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
 
     /* Banner Pratinjau Tenang */
-    .preview-banner { background: #23201d; color: #dfd9ce; font-size: 12px; padding: 6px 16px; display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; flex-wrap: wrap; z-index: 40; border-bottom: 1px solid #36322d; }
-    .preview-pill { background: rgba(255,255,255,0.1); color: #f6f3ec; padding: 2px 8px; border-radius: 4px; font-weight: 500; font-size: 11px; letter-spacing: 0.03em; }
+    .preview-banner {
+      background: #23201d;
+      color: #dfd9ce;
+      font-size: 12px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      flex-wrap: wrap;
+      z-index: 40;
+      border-bottom: 1px solid #36322d;
+    }
+
+    .preview-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f6f3ec;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
 
     /* Layout Utama */
-    .app-body { flex: 1; display: flex; min-height: 0; overflow: hidden; position: relative; }
-    .sidebar { width: 248px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-right: 1px solid var(--glass-border); display: flex; flex-direction: column; padding: 20px 14px; gap: 18px; flex-shrink: 0; z-index: 20; }
-    .brand-box { display: flex; align-items: center; gap: 11px; padding: 4px 8px; }
-    .brand-logo { width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: #f6f3ec; display: grid; place-items: center; flex-shrink: 0; }
-    .brand-title { font-family: var(--font-serif); font-weight: 500; font-size: 18px; line-height: 1.15; letter-spacing: -0.015em; }
-    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
-    .nav-list { display: flex; flex-direction: column; gap: 2px; flex: 1; overflow-y: auto; }
-    .nav-btn { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; font-size: 13.5px; font-weight: 400; color: var(--muted); transition: background 0.14s ease, color 0.14s ease; text-align: left; width: 100%; }
-    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
-    .nav-btn.active { background: var(--surface-2); color: var(--text); font-weight: 500; }
-    .nav-btn.active .nav-icon { color: var(--primary); }
-    .nav-icon { width: 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
-    .nav-badge { margin-left: auto; font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; }
-    .sidebar-footer { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .user-chip { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
-    .avatar-sm { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); display: grid; place-items: center; font-family: var(--font-serif); font-weight: 500; font-size: 13px; flex-shrink: 0; overflow: hidden; }
-    .avatar-lg { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--surface-2); color: var(--text); display: grid; place-items: center; font-family: var(--font-serif); font-weight: 500; font-size: 23px; flex-shrink: 0; overflow: hidden; border: 1px solid var(--border); }
+    .app-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
 
-    .main-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-    .topbar { height: 60px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--glass-border); padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; z-index: 15; }
-    .topbar-title { font-family: var(--font-serif); font-size: 20px; font-weight: 500; letter-spacing: -0.015em; display: flex; align-items: center; gap: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; }
-    .content-scroll { flex: 1; overflow-y: auto; padding: 28px; padding-bottom: 52px; }
-    .container-max { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .sidebar {
+      width: 248px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-right: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      gap: 18px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 8px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #f6f3ec;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--muted);
+      transition: background 0.14s ease, color 0.14s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-btn.active .nav-icon {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      width: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .avatar-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 13px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 23px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 60px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    .topbar-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px;
+      padding-bottom: 52px;
+    }
+
+    .container-max {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
 
     /* Bottom Nav Mobile */
-    .mobile-bottom-nav { display: none; position: fixed; left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom)); background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 14px; box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12); padding: 5px 6px; z-index: 35; justify-content: space-around; align-items: center; }
-    .mob-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 8px; border-radius: 9px; font-size: 10.5px; font-weight: 500; color: var(--muted); flex: 1; }
-    .mob-nav-btn.active { color: var(--primary); background: var(--surface-2); }
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+      padding: 5px 6px;
+      z-index: 35;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .mob-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .mob-nav-btn.active {
+      color: var(--primary);
+      background: var(--surface-2);
+    }
 
     @media (max-width: 1023px) {
-      .sidebar { display: none; }
-      .mobile-bottom-nav { display: flex; }
-      .topbar { padding: 0 16px; height: 56px; }
-      .content-scroll { padding: 16px; padding-bottom: 96px; }
-      .hide-mobile { display: none !important; }
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: flex;
+      }
+
+      .topbar {
+        padding: 0 16px;
+        height: 56px;
+      }
+
+      .content-scroll {
+        padding: 16px;
+        padding-bottom: 96px;
+      }
+
+      .hide-mobile {
+        display: none !important;
+      }
     }
 
     /* Komponen UI Editorial */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
-    .glass-card { background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-    @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500; transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease; white-space: nowrap; }
-    .btn-primary { background: var(--primary); color: #f8f6f1; border: 1px solid var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-    .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-soft:hover { border-color: var(--muted); }
-    .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-2); }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid transparent; }
-    .btn-danger:hover { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
-    .icon-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; position: relative; }
-    .icon-btn:hover { background: var(--surface-2); }
-    .notif-dot { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 600; display: grid; place-items: center; }
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
 
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 500; }
-    .badge-primary { background: var(--primary-soft); color: var(--primary); }
-    .badge-success { background: var(--success-soft); color: var(--success); }
-    .badge-warn { background: var(--warn-soft); color: var(--warn); }
-    .badge-danger { background: var(--danger-soft); color: var(--danger); }
-    .badge-muted { background: var(--surface-2); color: var(--muted); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
 
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; font-weight: 500; color: var(--muted); }
-    .input, .select, .textarea { width: 100%; padding: 8.5px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13.5px; outline: none; transition: border-color 0.14s; }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
-    .textarea { min-height: 84px; resize: vertical; line-height: 1.55; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--border); padding: 11px 14px; border-radius: var(--radius); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #f8f6f1;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid transparent;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-muted {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: 8.5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.14s;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: var(--radius);
+    }
 
     /* Media Card Bergaya Album Cetak */
-    .media-card { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.16s ease; display: flex; flex-direction: column; }
-    .media-card:hover { border-color: var(--muted); }
-    .media-thumb-wrap { aspect-ratio: 4/3; width: 100%; background: var(--surface-2); position: relative; overflow: hidden; }
-    .media-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .media-card:hover .media-thumb-wrap img { transform: scale(1.02); }
-    .media-type-pill { position: absolute; top: 8px; right: 8px; background: rgba(24, 22, 19, 0.72); color: #f6f3ec; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; backdrop-filter: blur(4px); }
-    .media-card-body { padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
-    .media-card-title { font-family: var(--font-serif); font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .media-card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .media-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card:hover {
+      border-color: var(--muted);
+    }
+
+    .media-thumb-wrap {
+      aspect-ratio: 4/3;
+      width: 100%;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .media-card:hover .media-thumb-wrap img {
+      transform: scale(1.02);
+    }
+
+    .media-type-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(24, 22, 19, 0.72);
+      color: #f6f3ec;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .media-card-body {
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .media-card-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
 
     /* Ledger Statistik Editorial */
-    .ledger-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .ledger-item { padding: 18px 20px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
-    .ledger-item:last-child { border-right: none; }
-    .stat-val { font-family: var(--font-serif); font-size: 28px; font-weight: 400; line-height: 1.05; font-variant-numeric: tabular-nums; }
-    .stat-lbl { font-size: 12px; color: var(--muted); }
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .ledger-item {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ledger-item:last-child {
+      border-right: none;
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     @media (max-width: 760px) {
-      .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ledger-item:nth-child(2) { border-right: none; }
-      .ledger-item:nth-child(1), .ledger-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .ledger-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ledger-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .ledger-item:nth-child(1),
+      .ledger-item:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
     }
 
     /* Empty State */
-    .empty-state { text-align: center; padding: 38px 20px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--surface); }
-    .empty-icon { color: var(--muted); opacity: 0.7; }
+    .empty-state {
+      text-align: center;
+      padding: 38px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    .empty-icon {
+      color: var(--muted);
+      opacity: 0.7;
+    }
 
     /* Login Screen */
-    .login-screen { flex: 1; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: var(--bg); }
-    .login-card { width: 100%; max-width: 410px; display: flex; flex-direction: column; gap: 16px; padding: 30px; }
-    .tab-switch { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
-    .tab-switch button { padding: 7px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .tab-switch button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+    .login-screen {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 30px;
+    }
+
+    .tab-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-switch button {
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-switch button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
 
     /* Modal & Lightbox */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 18, 15, 0.52); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 60; display: grid; place-items: center; padding: 16px; overflow-y: auto; }
-    .modal-box { width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; box-shadow: 0 20px 44px rgba(20, 18, 15, 0.18); display: flex; flex-direction: column; gap: 16px; }
-    .modal-lg { max-width: 840px; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .modal-head h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 15, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
 
-    .lightbox { position: fixed; inset: 0; background: #12110f; z-index: 70; display: flex; overflow: hidden; color: #f5f2eb; }
-    .lb-stage { flex: 1; display: flex; flex-direction: column; position: relative; min-width: 0; }
-    .lb-topbar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .lb-media-wrap { flex: 1; display: grid; place-items: center; overflow: auto; padding: 20px; position: relative; }
-    .lb-media-wrap img { max-height: 80vh; max-width: 100%; object-fit: contain; border-radius: 4px; transition: transform 0.2s ease; }
-    .lb-media-wrap img.zoomed { transform: scale(1.75); cursor: zoom-out; }
-    .lb-media-wrap video { max-height: 80vh; max-width: 100%; border-radius: 4px; background: #000; }
-    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); color: #fff; display: grid; place-items: center; }
-    .lb-nav:hover { background: rgba(255,255,255,0.2); }
-    .lb-prev { left: 16px; }
-    .lb-next { right: 16px; }
-    .lb-sidebar { width: 370px; background: var(--surface); color: var(--text); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; padding: 20px; gap: 15px; }
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 44px rgba(20, 18, 15, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-lg {
+      max-width: 840px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: #12110f;
+      z-index: 70;
+      display: flex;
+      overflow: hidden;
+      color: #f5f2eb;
+    }
+
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-width: 0;
+    }
+
+    .lb-topbar {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lb-media-wrap {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      padding: 20px;
+      position: relative;
+    }
+
+    .lb-media-wrap img {
+      max-height: 80vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      transition: transform 0.2s ease;
+    }
+
+    .lb-media-wrap img.zoomed {
+      transform: scale(1.75);
+      cursor: zoom-out;
+    }
+
+    .lb-media-wrap video {
+      max-height: 80vh;
+      max-width: 100%;
+      border-radius: 4px;
+      background: #000;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-nav:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lb-prev {
+      left: 16px;
+    }
+
+    .lb-next {
+      right: 16px;
+    }
+
+    .lb-sidebar {
+      width: 370px;
+      background: var(--surface);
+      color: var(--text);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 20px;
+      gap: 15px;
+    }
+
     @media (max-width: 900px) {
-      .lightbox { flex-direction: column; overflow-y: auto; }
-      .lb-stage { min-height: 52vh; flex: none; }
-      .lb-sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); flex: 1; overflow-y: visible; }
+      .lightbox {
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .lb-stage {
+        min-height: 52vh;
+        flex: none;
+      }
+
+      .lb-sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        flex: 1;
+        overflow-y: visible;
+      }
     }
 
     /* Vault PIN Keypad */
-    .vault-gate { max-width: 380px; margin: 28px auto; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 28px; }
-    .pin-dots { display: flex; gap: 10px; justify-content: center; margin: 4px 0; }
-    .pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; transition: all 0.12s; }
-    .pin-dot.filled { background: var(--primary); border-color: var(--primary); }
-    .pin-pad { display: grid; grid-template-columns: repeat(3, 66px); gap: 8px; justify-content: center; }
-    .pin-key { height: 50px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 16px; font-weight: 500; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
-    .pin-key:hover { background: var(--surface-2); border-color: var(--muted); }
+    .vault-gate {
+      max-width: 380px;
+      margin: 28px auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      padding: 28px;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+      transition: all 0.12s;
+    }
+
+    .pin-dot.filled {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 66px);
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .pin-key {
+      height: 50px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 16px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pin-key:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
 
     /* Dropzone */
-    .dropzone { border: 1.5px dashed var(--muted); background: var(--bg); border-radius: var(--radius); padding: 26px; text-align: center; cursor: pointer; transition: background 0.15s; }
-    .dropzone.dragover { background: var(--surface-2); border-color: var(--primary); }
-    .progress-track { width: 100%; height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .dropzone {
+      border: 1.5px dashed var(--muted);
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 26px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .dropzone.dragover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
 
     /* Family Tree Canvas */
-    .tree-viewport { width: 100%; height: 500px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: relative; cursor: grab; user-select: none; }
-    .tree-viewport:active { cursor: grabbing; }
-    .tree-controls { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+    .tree-viewport {
+      width: 100%;
+      height: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .tree-viewport:active {
+      cursor: grabbing;
+    }
+
+    .tree-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
 
     /* Chips & Reactions */
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--bg); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-    .chip.selected, .chip:has(input:checked) { background: var(--primary); color: #f8f6f1; border-color: var(--primary); }
-    .react-btn { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); font-size: 12.5px; display: inline-flex; align-items: center; gap: 4px; }
-    .react-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 500; }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip.selected,
+    .chip:has(input:checked) {
+      background: var(--primary);
+      color: #f8f6f1;
+      border-color: var(--primary);
+    }
+
+    .react-btn {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .react-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 500;
+    }
 
     /* Toast & Section Header */
-    .toast-stack { position: fixed; right: 18px; bottom: 82px; z-index: 95; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
-    .toast { background: #23201d; color: #f6f3ec; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 400; box-shadow: 0 10px 24px rgba(0,0,0,0.22); border-left: 3px solid var(--primary); }
-    .toast.err { border-left-color: #d97772; }
-    .toast.ok { border-left-color: #68a384; }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .section-head h2 { font-family: var(--font-serif); font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
-    .section-head h3, .card h3 { font-family: var(--font-serif); font-size: 17.5px; font-weight: 500; letter-spacing: -0.01em; }
-    .kicker { font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
-    .draggable-item[draggable="true"] { cursor: move; }
-    .draggable-item.drag-target { outline: 1.5px dashed var(--primary); }
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 82px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #23201d;
+      color: #f6f3ec;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 400;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      border-left: 3px solid var(--primary);
+    }
+
+    .toast.err {
+      border-left-color: #d97772;
+    }
+
+    .toast.ok {
+      border-left-color: #68a384;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head h3,
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .kicker {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .draggable-item[draggable="true"] {
+      cursor: move;
+    }
+
+    .draggable-item.drag-target {
+      outline: 1.5px dashed var(--primary);
+    }
   </style>
 </head>
+
 <body>
   <div id="family-app-root"></div>
 
   <script type="module">
     // KONFIGURASI APLIKASI
-    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+    const IS_PREVIEW = true; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
 
     // PASTE FIREBASE CONFIG ANDA DI SINI
     const firebaseConfig = {
@@ -274,8 +1312,8 @@
       `;
       try {
         const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      } catch (_) {}
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => { });
+      } catch (_) { }
     }
 
     // ==================== UTILITAS & KRIPTOGRAFI (WEB CRYPTO API) ====================
@@ -371,7 +1409,8 @@
       canvas.width = Math.max(1, w);
       canvas.height = Math.max(1, h);
       canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((res) => canvas.toBlob(res, 'image/webp', quality));
+      let blob = await new Promise((res) => canvas.toBlob(res, 'image/webp', quality));
+      if (!blob) blob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', quality));
       return { blob, width: canvas.width, height: canvas.height };
     }
 
@@ -733,7 +1772,7 @@
       const sysUnsub = fb.onSnapshot(fb.doc(fb.db, 'system_stats', 'summary'), (snap) => {
         if (snap.exists()) state.systemStats = { ...state.systemStats, ...snap.data() };
         renderApp();
-      }, () => {});
+      }, () => { });
       unsubListeners.push(sysUnsub);
 
       await Promise.all([
@@ -749,7 +1788,7 @@
     }
 
     function clearRealtimeListeners() {
-      unsubListeners.forEach((u) => { try { u(); } catch (_) {} });
+      unsubListeners.forEach((u) => { try { u(); } catch (_) { } });
       unsubListeners = [];
     }
 
@@ -761,7 +1800,7 @@
           state.preferences = { ...state.preferences, ...snap.data() };
           document.documentElement.setAttribute('data-theme', state.preferences.theme || 'light');
         }
-      } catch (_) {}
+      } catch (_) { }
     }
 
     async function saveRecord(colName, id, data) {
@@ -797,24 +1836,45 @@
     }
 
     async function uploadBlobToStorage(path, blob, onProgress) {
+      if (!blob) throw new Error('Data file kosong dan tidak dapat diunggah.');
       if (IS_PREVIEW) {
         if (onProgress) onProgress(100);
         return { url: URL.createObjectURL(blob), path: '' };
       }
       const storageRef = fb.ref(fb.storage, path);
-      const task = fb.uploadBytesResumable(storageRef, blob);
-      await new Promise((resolve, reject) => {
-        task.on('state_changed', (snap) => {
-          if (onProgress && snap.totalBytes) onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
-        }, reject, resolve);
-      });
-      const url = await fb.getDownloadURL(task.snapshot.ref);
-      return { url, path };
+      const metadata = { contentType: blob.type || 'application/octet-stream' };
+      try {
+        const task = fb.uploadBytesResumable(storageRef, blob, metadata);
+        await new Promise((resolve, reject) => {
+          task.on('state_changed', (snap) => {
+            if (onProgress && snap.totalBytes) onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+          }, reject, resolve);
+        });
+        const url = await fb.getDownloadURL(task.snapshot.ref);
+        return { url, path };
+      } catch (err) {
+        // Beberapa proxy/CORS memblokir protokol resumable PUT; coba simple upload sekali sebelum gagal.
+        if (err?.code === 'storage/unknown' && fb.uploadBytes) {
+          try {
+            const snap = await fb.uploadBytes(storageRef, blob, metadata);
+            if (onProgress) onProgress(100);
+            const url = await fb.getDownloadURL(snap.ref);
+            return { url, path };
+          } catch (retryErr) {
+            err = retryErr;
+          }
+        }
+        if (err?.code === 'storage/unknown') {
+          const detail = err?.customData?.serverResponse ? ` (${err.customData.serverResponse})` : '';
+          throw new Error(`Upload ke Firebase Storage ditolak/gagal (storage/unknown)${detail}. Pastikan Storage sudah aktif di Firebase Console, storageBucket di firebaseConfig benar (.firebasestorage.app / .appspot.com), dan Storage Rules sudah di-publish.`);
+        }
+        throw err;
+      }
     }
 
     async function deleteStoragePath(path) {
       if (IS_PREVIEW || !path || !fb) return;
-      try { await fb.deleteObject(fb.ref(fb.storage, path)); } catch (_) {}
+      try { await fb.deleteObject(fb.ref(fb.storage, path)); } catch (_) { }
     }
 
     async function logActivity(actionType, targetTitle) {
@@ -1279,9 +2339,9 @@
           ${list.length ? `
             <div class="grid-3">
               ${list.map((a) => {
-                const mediaInAlbum = state.media.filter((m) => m.album_id === a.id);
-                const cover = a.cover_url || mediaInAlbum[0]?.thumbnail_url || '';
-                return `
+        const mediaInAlbum = state.media.filter((m) => m.album_id === a.id);
+        const cover = a.cover_url || mediaInAlbum[0]?.thumbnail_url || '';
+        return `
                   <div class="media-card" data-action="open-album" data-id="${esc(a.id)}">
                     <div class="media-thumb-wrap">
                       ${cover ? `<img src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy" />` : `<div style="height:100%;display:grid;place-items:center;color:var(--muted)">${ico('book', 32)}</div>`}
@@ -1298,7 +2358,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+      }).join('')}
             </div>
           ` : `<div class="empty-state"><div class="empty-icon">${ico('book', 28)}</div><b>Belum ada album keluarga</b><button class="btn btn-primary" data-action="new-album">${ico('plus', 14)} Buat Album Pertama</button></div>`}
         </div>
@@ -1357,8 +2417,8 @@
           ${state.members.length ? `
             <div class="grid-3">
               ${state.members.map((m) => {
-                const countTag = state.media.filter((med) => (med.tagged_member_ids || []).includes(m.id)).length;
-                return `
+        const countTag = state.media.filter((med) => (med.tagged_member_ids || []).includes(m.id)).length;
+        return `
                   <div class="card" style="display:flex;flex-direction:column;gap:12px;cursor:pointer" data-action="open-member-profile" data-id="${esc(m.id)}">
                     <div style="display:flex;gap:13px;align-items:center">
                       ${renderAvatar(m, 'avatar-lg')}
@@ -1378,7 +2438,7 @@
                     </div>
                   </div>
                 `;
-              }).join('')}
+      }).join('')}
             </div>
           ` : `<div class="empty-state"><p>Belum ada data anggota keluarga.</p></div>`}
         </div>
@@ -1616,15 +2676,15 @@
               <div class="section-head"><h2>${esc(groupTitle)}</h2><span class="badge badge-muted">${list.length} berkas</span></div>
               <div class="grid-2">
                 ${list.map((d) => {
-                  const expDays = daysUntilExpiry(d.expiry_date);
-                  let expBadge = `<span class="badge badge-success">Aktif</span>`;
-                  if (expDays !== null) {
-                    if (expDays < 0) expBadge = `<span class="badge badge-danger">Kadaluarsa (${formatDate(d.expiry_date)})</span>`;
-                    else if (expDays <= 30) expBadge = `<span class="badge badge-warn">${expDays} hari lagi (${formatDate(d.expiry_date)})</span>`;
-                    else expBadge = `<span class="badge badge-success">s/d ${formatDate(d.expiry_date)}</span>`;
-                  }
-                  const canEdit = canManageItem(d.owner_member_id) || canManageItem(d.uploaded_by);
-                  return `
+        const expDays = daysUntilExpiry(d.expiry_date);
+        let expBadge = `<span class="badge badge-success">Aktif</span>`;
+        if (expDays !== null) {
+          if (expDays < 0) expBadge = `<span class="badge badge-danger">Kadaluarsa (${formatDate(d.expiry_date)})</span>`;
+          else if (expDays <= 30) expBadge = `<span class="badge badge-warn">${expDays} hari lagi (${formatDate(d.expiry_date)})</span>`;
+          else expBadge = `<span class="badge badge-success">s/d ${formatDate(d.expiry_date)}</span>`;
+        }
+        const canEdit = canManageItem(d.owner_member_id) || canManageItem(d.uploaded_by);
+        return `
                     <div class="card" style="padding:15px;display:flex;flex-direction:column;gap:8px;background:var(--bg)">
                       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
                         <span class="badge badge-primary">${esc(d.category)}</span>
@@ -1643,7 +2703,7 @@
                       </div>
                     </div>
                   `;
-                }).join('')}
+      }).join('')}
               </div>
             </div>
           `).join('') : `<div class="empty-state"><div class="empty-icon">${ico('file', 28)}</div><b>Belum ada berkas digital</b><button class="btn btn-primary" data-action="new-doc">${ico('plus', 14)} Unggah Berkas Pertama</button></div>`}
@@ -1659,30 +2719,30 @@
 
       const mediaRes = (sf.entity === 'all' || sf.entity === 'photo' || sf.entity === 'video')
         ? state.media.filter((m) => {
-            if (sf.entity === 'photo' && m.media_type !== 'photo') return false;
-            if (sf.entity === 'video' && m.media_type !== 'video') return false;
-            if (sf.memberId && !(m.tagged_member_ids || []).includes(sf.memberId)) return false;
-            if (sf.yearFrom && Number(m.taken_year) < Number(sf.yearFrom)) return false;
-            if (sf.yearTo && Number(m.taken_year) > Number(sf.yearTo)) return false;
-            return matchText([m.title, m.caption_story, m.location_name, ...(m.search_tokens || [])]);
-          })
+          if (sf.entity === 'photo' && m.media_type !== 'photo') return false;
+          if (sf.entity === 'video' && m.media_type !== 'video') return false;
+          if (sf.memberId && !(m.tagged_member_ids || []).includes(sf.memberId)) return false;
+          if (sf.yearFrom && Number(m.taken_year) < Number(sf.yearFrom)) return false;
+          if (sf.yearTo && Number(m.taken_year) > Number(sf.yearTo)) return false;
+          return matchText([m.title, m.caption_story, m.location_name, ...(m.search_tokens || [])]);
+        })
         : [];
 
       const albumRes = (sf.entity === 'all' || sf.entity === 'album')
         ? visibleAlbums().filter((a) => {
-            const yr = Number((a.event_date || '').slice(0, 4));
-            if (sf.yearFrom && yr && yr < Number(sf.yearFrom)) return false;
-            if (sf.yearTo && yr && yr > Number(sf.yearTo)) return false;
-            return matchText([a.title, a.description, a.category]);
-          })
+          const yr = Number((a.event_date || '').slice(0, 4));
+          if (sf.yearFrom && yr && yr < Number(sf.yearFrom)) return false;
+          if (sf.yearTo && yr && yr > Number(sf.yearTo)) return false;
+          return matchText([a.title, a.description, a.category]);
+        })
         : [];
 
       const docRes = (sf.entity === 'all' || sf.entity === 'document')
         ? visibleDocuments().filter((d) => {
-            if (sf.memberId && d.owner_member_id !== sf.memberId) return false;
-            if (sf.docCategory && d.category !== sf.docCategory) return false;
-            return matchText([d.title, d.category, d.document_number, d.notes]);
-          })
+          if (sf.memberId && d.owner_member_id !== sf.memberId) return false;
+          if (sf.docCategory && d.category !== sf.docCategory) return false;
+          return matchText([d.title, d.category, d.document_number, d.notes]);
+        })
         : [];
 
       return `
@@ -1741,8 +2801,8 @@
                     <div style="font-size:12px;color:var(--muted)">${esc(d.category)} ${state.vaultUnlocked && d.document_number ? `· No: ${esc(d.document_number)}` : '· Terkunci PIN'}</div>
                   </div>
                   ${state.vaultUnlocked
-                    ? `<button class="btn btn-sm btn-outline" data-action="preview-doc" data-id="${esc(d.id)}">${ico('eye', 13)} Lihat</button>`
-                    : `<button class="btn btn-sm btn-soft" data-action="nav" data-menu="vault">${ico('lock', 13)} Buka PIN</button>`}
+          ? `<button class="btn btn-sm btn-outline" data-action="preview-doc" data-id="${esc(d.id)}">${ico('eye', 13)} Lihat</button>`
+          : `<button class="btn btn-sm btn-soft" data-action="nav" data-menu="vault">${ico('lock', 13)} Buka PIN</button>`}
                 </div>
               `).join('') : `<p style="font-size:13px;color:var(--muted)">Tidak ada berkas yang cocok.</p>`}
             </div>
@@ -1880,8 +2940,8 @@
             <div class="lb-media-wrap">
               <button class="lb-nav lb-prev" data-action="step-lightbox" data-step="-1">${ico('chevLeft', 18)}</button>
               ${m.media_type === 'video'
-                ? `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`
-                : `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" class="${state.lightboxZoom ? 'zoomed' : ''}" data-action="zoom-lightbox" />`}
+          ? `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`
+          : `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" class="${state.lightboxZoom ? 'zoomed' : ''}" data-action="zoom-lightbox" />`}
               <button class="lb-nav lb-next" data-action="step-lightbox" data-step="1">${ico('chevRight', 18)}</button>
             </div>
           </div>
@@ -1904,9 +2964,9 @@
               <div class="kicker" style="margin-bottom:7px">Anggota dalam Foto</div>
               <div class="chip-wrap">
                 ${state.members.map((mem) => {
-                  const active = (m.tagged_member_ids || []).includes(mem.id);
-                  return `<button type="button" class="chip ${active ? 'selected' : ''}" data-action="toggle-tag" data-media="${esc(m.id)}" data-member="${esc(mem.id)}">${esc(mem.nickname || mem.full_name)}</button>`;
-                }).join('')}
+            const active = (m.tagged_member_ids || []).includes(mem.id);
+            return `<button type="button" class="chip ${active ? 'selected' : ''}" data-action="toggle-tag" data-media="${esc(m.id)}" data-member="${esc(mem.id)}">${esc(mem.nickname || mem.full_name)}</button>`;
+          }).join('')}
               </div>
             </div>
 
@@ -1914,10 +2974,10 @@
               <div class="kicker" style="margin-bottom:7px">Tanggapan</div>
               <div class="chip-wrap">
                 ${EMOJIS.map((em) => {
-                  const count = state.reactions.filter((r) => r.media_id === m.id && r.emoji_key === em.key).length;
-                  const mine = state.reactions.some((r) => r.media_id === m.id && r.member_id === state.currentUser.id && r.emoji_key === em.key);
-                  return `<button type="button" class="react-btn ${mine ? 'active' : ''}" data-action="toggle-reaction" data-media="${esc(m.id)}" data-emoji="${em.key}"><span>${em.icon}</span><span>${esc(em.label)}</span>${count ? `<b>${count}</b>` : ''}</button>`;
-                }).join('')}
+            const count = state.reactions.filter((r) => r.media_id === m.id && r.emoji_key === em.key).length;
+            const mine = state.reactions.some((r) => r.media_id === m.id && r.member_id === state.currentUser.id && r.emoji_key === em.key);
+            return `<button type="button" class="react-btn ${mine ? 'active' : ''}" data-action="toggle-reaction" data-media="${esc(m.id)}" data-emoji="${em.key}"><span>${em.icon}</span><span>${esc(em.label)}</span>${count ? `<b>${count}</b>` : ''}</button>`;
+          }).join('')}
               </div>
             </div>
 
@@ -2108,13 +3168,13 @@
                 <div class="kicker" style="margin-bottom:8px">Hubungan Terdaftar</div>
                 <div style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto">
                   ${state.relations.map((r) => {
-                    const a = memberById(r.from_member_id)?.full_name || '?';
-                    const b = memberById(r.to_member_id)?.full_name || '?';
-                    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px">
+          const a = memberById(r.from_member_id)?.full_name || '?';
+          const b = memberById(r.to_member_id)?.full_name || '?';
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px">
                       <span><b>${esc(a)}</b> ${r.relation_type === 'parent' ? '→ orang tua dari →' : '— pasangan —'} <b>${esc(b)}</b></span>
                       <button class="btn btn-sm btn-danger" data-action="delete-relation" data-id="${esc(r.id)}">Hapus</button>
                     </div>`;
-                  }).join('') || `<p style="font-size:12.5px;color:var(--muted)">Belum ada hubungan silsilah.</p>`}
+        }).join('') || `<p style="font-size:12.5px;color:var(--muted)">Belum ada hubungan silsilah.</p>`}
                 </div>
               </div>
             </div>
@@ -2173,8 +3233,8 @@
               <div class="modal-head"><h3>${esc(d.title)}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
               <div style="background:#1c1a17;border-radius:8px;min-height:360px;display:grid;place-items:center;overflow:hidden;padding:12px">
                 ${isImg ? `<img src="${esc(d.file_url)}" alt="${esc(d.title)}" style="max-height:65vh;object-fit:contain" />`
-                  : isPdf ? `<iframe src="${esc(d.file_url)}" style="width:100%;height:65vh;border:none;border-radius:6px;background:#fff"></iframe>`
-                  : `<div style="color:#f3efe6;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">${esc(d.file_name)} (${formatBytes(d.file_size_bytes)})</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Berkas siap diunduh dalam format aslinya.</p></div>`}
+            : isPdf ? `<iframe src="${esc(d.file_url)}" style="width:100%;height:65vh;border:none;border-radius:6px;background:#fff"></iframe>`
+              : `<div style="color:#f3efe6;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">${esc(d.file_name)} (${formatBytes(d.file_size_bytes)})</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Berkas siap diunduh dalam format aslinya.</p></div>`}
               </div>
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <span style="font-size:12.5px;color:var(--muted)">Kategori: <b>${esc(d.category)}</b> ${d.document_number ? `· Nomor: ${esc(d.document_number)}` : ''}</span>
@@ -2281,11 +3341,11 @@
             </div>
             <nav class="nav-list">
               ${MENUS.map((m) => {
-                let badge = '';
-                if (m.id === 'gallery') badge = `<span class="nav-badge">${state.media.length}</span>`;
-                if (m.id === 'vault') badge = `<span class="nav-badge">${ico(state.vaultUnlocked ? 'unlock' : 'lock', 11)}</span>`;
-                return `<button class="nav-btn ${state.activeMenu === m.id ? 'active' : ''}" data-action="nav" data-menu="${m.id}"><span class="nav-icon">${ico(m.icon, 16)}</span><span>${esc(m.label)}</span>${badge}</button>`;
-              }).join('')}
+        let badge = '';
+        if (m.id === 'gallery') badge = `<span class="nav-badge">${state.media.length}</span>`;
+        if (m.id === 'vault') badge = `<span class="nav-badge">${ico(state.vaultUnlocked ? 'unlock' : 'lock', 11)}</span>`;
+        return `<button class="nav-btn ${state.activeMenu === m.id ? 'active' : ''}" data-action="nav" data-menu="${m.id}"><span class="nav-icon">${ico(m.icon, 16)}</span><span>${esc(m.label)}</span>${badge}</button>`;
+      }).join('')}
             </nav>
             <div class="sidebar-footer">
               <div class="user-chip">
@@ -2721,7 +3781,7 @@
         notify('Dokumen dihapus dari brankas.', 'ok');
       }
       else if (act === 'copy-text') {
-        try { await navigator.clipboard.writeText(btn.dataset.text || ''); notify('Nomor dokumen disalin.', 'ok'); } catch (_) {}
+        try { await navigator.clipboard.writeText(btn.dataset.text || ''); notify('Nomor dokumen disalin.', 'ok'); } catch (_) { }
       }
       else if (act === 'download-file') {
         await downloadFileUrl(btn.dataset.url, btn.dataset.name || 'berkas');
@@ -2857,6 +3917,7 @@
         const taggedIds = fd.getAll('tag_members').map(String);
         const maxVideoMb = Number(state.systemStats.max_video_mb) || 50;
 
+        const uploadedPaths = [];
         try {
           for (let i = 0; i < pendingUploadFiles.length; i++) {
             const file = pendingUploadFiles[i];
@@ -2868,12 +3929,14 @@
             const processed = isVideo ? await processVideoFile(file, maxVideoMb) : await processPhotoFile(file);
             const id = uid('med');
             const yr = Number(takenDate.slice(0, 4)) || todayParts().year;
-            const ext = isVideo ? (file.name.split('.').pop() || 'mp4') : 'webp';
+            const ext = isVideo ? (file.name.split('.').pop() || 'mp4') : (processed.mainBlob?.type === 'image/jpeg' ? 'jpg' : 'webp');
 
             const mainRes = await uploadBlobToStorage(`family-media/originals/${yr}/${id}.${ext}`, processed.mainBlob, (pct) => {
               state.uploadPercent = Math.round(20 + pct * 0.6);
             });
+            if (mainRes.path) uploadedPaths.push(mainRes.path);
             const thumbRes = await uploadBlobToStorage(`family-media/thumbnails/${yr}/${id}_thumb.webp`, processed.thumbBlob);
+            if (thumbRes.path) uploadedPaths.push(thumbRes.path);
 
             const cleanTitle = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
             const mediaDoc = {
@@ -2886,7 +3949,7 @@
               storage_path: mainRes.path,
               thumbnail_url: thumbRes.url,
               thumbnail_path: thumbRes.path,
-              mime_type: isVideo ? file.type : 'image/webp',
+              mime_type: processed.mainBlob?.type || (isVideo ? file.type : 'image/webp'),
               file_size_bytes: processed.mainBlob.size,
               width: processed.width,
               height: processed.height,
@@ -2911,6 +3974,7 @@
           renderApp();
           notify('Seluruh media berhasil dikompresi & disimpan!', 'ok');
         } catch (err) {
+          await Promise.all(uploadedPaths.map((p) => deleteStoragePath(p)));
           state.uploadProgressText = '';
           renderApp();
           notify(err.message, 'err');
@@ -2967,56 +4031,60 @@
 
       // 6. Form Anggota Keluarga
       else if (form.id === 'member-form') {
-        const id = form.dataset.id || uid('mem');
-        const existing = memberById(id) || {};
-        const bdate = String(fd.get('birth_date') || '');
-        let avatarUrl = existing.avatar_url || '';
-        const avatarFile = fd.get('avatar_file');
-        if (avatarFile && avatarFile.size > 0) {
-          const img = await loadImg(avatarFile);
-          const av = await renderImageToWebp(img, 256, 0.8);
-          const up = await uploadBlobToStorage(`family-avatars/${id}_${Date.now()}.webp`, av.blob);
-          avatarUrl = up.url;
-        }
-
-        const patch = {
-          ...existing,
-          id,
-          full_name: String(fd.get('full_name') || '').trim(),
-          nickname: String(fd.get('nickname') || '').trim(),
-          family_role: String(fd.get('family_role') || 'Anak'),
-          birth_date: bdate,
-          birth_mmdd: bdate.slice(5, 10),
-          bio: String(fd.get('bio') || '').trim(),
-          avatar_url: avatarUrl,
-          created_at: existing.created_at || new Date().toISOString(),
-          updated_at: new Date().toISOString()
-        };
-
-        if (isAdmin()) {
-          patch.role_type = String(fd.get('role_type') || existing.role_type || 'member');
-          patch.username = String(fd.get('username') || existing.username || '').trim().toLowerCase();
-          patch.is_active = fd.get('is_active') !== 'false';
-          const newPass = String(fd.get('new_password') || '');
-          const newPin = String(fd.get('new_pin') || '');
-          if (newPass) {
-            const pSalt = randomSalt();
-            patch.password_salt = pSalt;
-            patch.password_hash = await hashSecret(newPass, pSalt);
-            patch.is_login_enabled = true;
+        try {
+          const id = form.dataset.id || uid('mem');
+          const existing = memberById(id) || {};
+          const bdate = String(fd.get('birth_date') || '');
+          let avatarUrl = existing.avatar_url || '';
+          const avatarFile = fd.get('avatar_file');
+          if (avatarFile && avatarFile.size > 0) {
+            const img = await loadImg(avatarFile);
+            const av = await renderImageToWebp(img, 256, 0.8);
+            const up = await uploadBlobToStorage(`family-avatars/${id}_${Date.now()}.webp`, av.blob);
+            avatarUrl = up.url;
           }
-          if (newPin) {
-            if (!/^\d{6}$/.test(newPin)) { notify('Vault PIN harus 6 digit angka.', 'err'); return; }
-            const pinSalt = randomSalt();
-            patch.vault_pin_salt = pinSalt;
-            patch.vault_pin_hash = await hashSecret(newPin, pinSalt);
+
+          const patch = {
+            ...existing,
+            id,
+            full_name: String(fd.get('full_name') || '').trim(),
+            nickname: String(fd.get('nickname') || '').trim(),
+            family_role: String(fd.get('family_role') || 'Anak'),
+            birth_date: bdate,
+            birth_mmdd: bdate.slice(5, 10),
+            bio: String(fd.get('bio') || '').trim(),
+            avatar_url: avatarUrl,
+            created_at: existing.created_at || new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          };
+
+          if (isAdmin()) {
+            patch.role_type = String(fd.get('role_type') || existing.role_type || 'member');
+            patch.username = String(fd.get('username') || existing.username || '').trim().toLowerCase();
+            patch.is_active = fd.get('is_active') !== 'false';
+            const newPass = String(fd.get('new_password') || '');
+            const newPin = String(fd.get('new_pin') || '');
+            if (newPass) {
+              const pSalt = randomSalt();
+              patch.password_salt = pSalt;
+              patch.password_hash = await hashSecret(newPass, pSalt);
+              patch.is_login_enabled = true;
+            }
+            if (newPin) {
+              if (!/^\d{6}$/.test(newPin)) { notify('Vault PIN harus 6 digit angka.', 'err'); return; }
+              const pinSalt = randomSalt();
+              patch.vault_pin_salt = pinSalt;
+              patch.vault_pin_hash = await hashSecret(newPin, pinSalt);
+            }
           }
+          await saveRecord('family_members', id, patch);
+          if (state.currentUser.id === id) state.currentUser = patch;
+          state.activeModal = null;
+          renderApp();
+          notify('Data anggota keluarga disimpan.', 'ok');
+        } catch (err) {
+          notify(err.message, 'err');
         }
-        await saveRecord('family_members', id, patch);
-        if (state.currentUser.id === id) state.currentUser = patch;
-        state.activeModal = null;
-        renderApp();
-        notify('Data anggota keluarga disimpan.', 'ok');
       }
 
       // 7. Form Relasi Pohon Keluarga
@@ -3047,39 +4115,46 @@
         const file = fd.get('doc_file');
         if (!file || !file.size) { notify('Pilih file berkas terlebih dahulu.', 'err'); return; }
         if (file.size > 20 * 1048576) { notify('Ukuran berkas melebihi batas 20 MB.', 'err'); return; }
-        const id = uid('doc');
-        const ownerId = isAdmin() ? String(fd.get('owner_member_id') || state.currentUser.id) : state.currentUser.id;
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const uploaded = await uploadBlobToStorage(`family-documents/${ownerId}/${id}_${safeName}`, file);
-        const title = String(fd.get('title') || '').trim();
-        const category = String(fd.get('category') || 'Lainnya');
-        const docNumber = String(fd.get('document_number') || '').trim();
-        const notes = String(fd.get('notes') || '').trim();
-        const docData = {
-          id,
-          title,
-          category,
-          document_number: docNumber,
-          owner_member_id: ownerId,
-          visibility: String(fd.get('visibility') || 'private'),
-          file_url: uploaded.url,
-          storage_path: uploaded.path,
-          file_name: file.name,
-          mime_type: file.type || 'application/octet-stream',
-          file_size_bytes: file.size,
-          issue_date: String(fd.get('issue_date') || ''),
-          expiry_date: String(fd.get('expiry_date') || ''),
-          notes,
-          search_tokens: tokenize([title, category, docNumber, notes]),
-          uploaded_by: state.currentUser.id,
-          created_at: new Date().toISOString()
-        };
-        await saveRecord('documents', id, docData);
-        await logActivity('vault', title);
-        state.activeModal = null;
-        resetVaultIdleTimer();
-        renderApp();
-        notify('Berkas asli berhasil diamankan ke Vault!', 'ok');
+        let uploadedPath = '';
+        try {
+          const id = uid('doc');
+          const ownerId = isAdmin() ? String(fd.get('owner_member_id') || state.currentUser.id) : state.currentUser.id;
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const uploaded = await uploadBlobToStorage(`family-documents/${ownerId}/${id}_${safeName}`, file);
+          uploadedPath = uploaded.path;
+          const title = String(fd.get('title') || '').trim();
+          const category = String(fd.get('category') || 'Lainnya');
+          const docNumber = String(fd.get('document_number') || '').trim();
+          const notes = String(fd.get('notes') || '').trim();
+          const docData = {
+            id,
+            title,
+            category,
+            document_number: docNumber,
+            owner_member_id: ownerId,
+            visibility: String(fd.get('visibility') || 'private'),
+            file_url: uploaded.url,
+            storage_path: uploaded.path,
+            file_name: file.name,
+            mime_type: file.type || 'application/octet-stream',
+            file_size_bytes: file.size,
+            issue_date: String(fd.get('issue_date') || ''),
+            expiry_date: String(fd.get('expiry_date') || ''),
+            notes,
+            search_tokens: tokenize([title, category, docNumber, notes]),
+            uploaded_by: state.currentUser.id,
+            created_at: new Date().toISOString()
+          };
+          await saveRecord('documents', id, docData);
+          await logActivity('vault', title);
+          state.activeModal = null;
+          resetVaultIdleTimer();
+          renderApp();
+          notify('Berkas asli berhasil diamankan ke Vault!', 'ok');
+        } catch (err) {
+          if (uploadedPath) await deleteStoragePath(uploadedPath);
+          notify(err.message, 'err');
+        }
       }
 
       // 9. Quick Switch Profile
@@ -3148,4 +4223,5 @@
     })();
   </script>
 </body>
+
 </html>
