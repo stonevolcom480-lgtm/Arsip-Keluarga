@@ -1291,16 +1291,16 @@
 
   <script type="module">
     // KONFIGURASI APLIKASI
-    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+    const IS_PREVIEW = false; // Mode produksi aktif: terhubung murni ke Firebase tanpa data dummy
 
     // PASTE FIREBASE CONFIG ANDA DI SINI
     const firebaseConfig = {
-  apiKey: "AIzaSyB_seUVdpa6dr5_m9V92h41AG_wu-qfUcs",
-  authDomain: "arsip-keluarga-inti.firebaseapp.com",
-  projectId: "arsip-keluarga-inti",
-  storageBucket: "arsip-keluarga-inti.firebasestorage.app",
-  messagingSenderId: "926235384195",
-  appId: "1:926235384195:web:7670c7b8464ca5fcbf3eb6"
+      apiKey: "AIzaSyB_seUVdpa6dr5_m9V92h41AG_wu-qfUcs",
+      authDomain: "arsip-keluarga-inti.firebaseapp.com",
+      projectId: "arsip-keluarga-inti",
+      storageBucket: "arsip-keluarga-inti.firebasestorage.app",
+      messagingSenderId: "926235384195",
+      appId: "1:926235384195:web:7670c7b8464ca5fcbf3eb6"
     };
 
     // ==================== PWA SERVICE WORKER (1-FILE BLOB) ====================
@@ -2725,11 +2725,19 @@
         const initials = (m.nickname || m.full_name || 'K').split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase();
         const nameLines = wrapNameLines(m.full_name, 21);
         const twoLines = nameLines.length > 1;
+        const safeId = esc(String(m.id).replace(/[^a-zA-Z0-9_-]/g, '_'));
+        const showPhoto = Boolean(m.avatar_url) && (!forExport || String(m.avatar_url).startsWith('data:'));
+        const avatarMarkup = showPhoto
+          ? `<defs><clipPath id="tav_${safeId}"><circle cx="30" cy="${n.h / 2}" r="18"/></clipPath></defs>
+             <circle cx="30" cy="${n.h / 2}" r="18" fill="${circleFill}"/>
+             <image href="${esc(m.avatar_url)}" x="12" y="${n.h / 2 - 18}" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#tav_${safeId})"/>
+             <circle cx="30" cy="${n.h / 2}" r="18" fill="none" stroke="${cardStroke}" stroke-width="1"/>`
+          : `<circle cx="30" cy="${n.h / 2}" r="18" fill="${circleFill}" stroke="${cardStroke}" stroke-width="1"/>
+             <text x="30" y="${n.h / 2 + 4.5}" text-anchor="middle" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(initials)}</text>`;
         return `
           <g class="tree-node" data-node-id="${esc(m.id)}" transform="translate(${n.x},${n.y})" style="cursor:pointer">
             <rect width="${n.w}" height="${n.h}" rx="8" fill="${cardFill}" stroke="${cardStroke}" stroke-width="1.2"/>
-            <circle cx="30" cy="${n.h / 2}" r="18" fill="${circleFill}" stroke="${cardStroke}" stroke-width="1"/>
-            <text x="30" y="${n.h / 2 + 4.5}" text-anchor="middle" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(initials)}</text>
+            ${avatarMarkup}
             <text x="58" y="${twoLines ? 26 : 32}" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(nameLines[0])}</text>
             ${twoLines ? `<text x="58" y="42" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(nameLines[1])}</text>` : ''}
             <text x="58" y="${twoLines ? 59 : 50}" font-size="11" fill="${accent}" font-family="sans-serif">${esc(m.family_role)}${yr ? ` · ${esc(yr)}` : ''}</text>
