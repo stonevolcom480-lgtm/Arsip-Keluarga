@@ -1291,7 +1291,7 @@
 
   <script type="module">
     // KONFIGURASI APLIKASI
-    const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
+    const IS_PREVIEW = true; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
 
     // PASTE FIREBASE CONFIG ANDA DI SINI
     const firebaseConfig = {
@@ -1381,7 +1381,35 @@
       return Math.round((exp - today) / 86400000);
     }
 
-    // ==================== CLIENT-SIDE MEDIA PIPELINE (WEBP & VIDEO THUMB) ====================
+    function parseMediaLink(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      const m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=)([a-zA-Z0-9_-]{10,})/)
+        || url.match(/docs\.google\.com\/(?:document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (m) {
+        const id = m[1];
+        return {
+          isDrive: true,
+          driveId: id,
+          openUrl: url,
+          viewUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w1600`,
+          thumbUrl: `https://drive.google.com/thumbnail?id=${id}&sz=w600`,
+          previewUrl: `https://drive.google.com/file/d/${id}/preview`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`
+        };
+      }
+      return { isDrive: false, driveId: '', openUrl: url, viewUrl: url, thumbUrl: url, previewUrl: url, downloadUrl: url };
+    }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = () => reject(new Error('Gagal membaca gambar'));
+        r.readAsDataURL(blob);
+      });
+    }
+
+    // ==================== CLIENT-SIDE MEDIA PIPELINE (AVATAR WEBP) ====================
     function loadImg(fileOrUrl) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -1716,17 +1744,15 @@
       }
       // Mode Produksi Murni (IS_PREVIEW === false)
       try {
-        const [{ initializeApp }, authMod, fsMod, stMod] = await Promise.all([
+        const [{ initializeApp }, authMod, fsMod] = await Promise.all([
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
           import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js')
+          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
         ]);
         const app = initializeApp(firebaseConfig);
         const auth = authMod.getAuth(app);
         const db = fsMod.getFirestore(app);
-        const storage = stMod.getStorage(app);
-        fb = { auth, db, storage, ...authMod, ...fsMod, ...stMod };
+        fb = { auth, db, ...authMod, ...fsMod };
 
         fb.onAuthStateChanged(auth, async (authUser) => {
           state.firebaseAdminAuth = authUser;
@@ -1835,46 +1861,8 @@
       await fb.deleteDoc(fb.doc(fb.db, colName, id));
     }
 
-    async function uploadBlobToStorage(path, blob, onProgress) {
-      if (!blob) throw new Error('Data file kosong dan tidak dapat diunggah.');
-      if (IS_PREVIEW) {
-        if (onProgress) onProgress(100);
-        return { url: URL.createObjectURL(blob), path: '' };
-      }
-      const storageRef = fb.ref(fb.storage, path);
-      const metadata = { contentType: blob.type || 'application/octet-stream' };
-      try {
-        const task = fb.uploadBytesResumable(storageRef, blob, metadata);
-        await new Promise((resolve, reject) => {
-          task.on('state_changed', (snap) => {
-            if (onProgress && snap.totalBytes) onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
-          }, reject, resolve);
-        });
-        const url = await fb.getDownloadURL(task.snapshot.ref);
-        return { url, path };
-      } catch (err) {
-        // Beberapa proxy/CORS memblokir protokol resumable PUT; coba simple upload sekali sebelum gagal.
-        if (err?.code === 'storage/unknown' && fb.uploadBytes) {
-          try {
-            const snap = await fb.uploadBytes(storageRef, blob, metadata);
-            if (onProgress) onProgress(100);
-            const url = await fb.getDownloadURL(snap.ref);
-            return { url, path };
-          } catch (retryErr) {
-            err = retryErr;
-          }
-        }
-        if (err?.code === 'storage/unknown') {
-          const detail = err?.customData?.serverResponse ? ` (${err.customData.serverResponse})` : '';
-          throw new Error(`Upload ke Firebase Storage ditolak/gagal (storage/unknown)${detail}. Pastikan Storage sudah aktif di Firebase Console, storageBucket di firebaseConfig benar (.firebasestorage.app / .appspot.com), dan Storage Rules sudah di-publish.`);
-        }
-        throw err;
-      }
-    }
-
-    async function deleteStoragePath(path) {
-      if (IS_PREVIEW || !path || !fb) return;
-      try { await fb.deleteObject(fb.ref(fb.storage, path)); } catch (_) { }
+    async function deleteStoragePath() {
+      // Penyimpanan file memakai tautan Google Drive / URL eksternal, tidak ada file di Firebase Storage.
     }
 
     async function logActivity(actionType, targetTitle) {
@@ -2390,7 +2378,7 @@
                     <span class="badge ${m.role_type === 'admin' ? 'badge-warn' : 'badge-muted'}">${m.role_type === 'admin' ? 'Admin' : 'Anggota'}</span>
                     <span class="badge ${m.is_active !== false ? 'badge-success' : 'badge-danger'}">${m.is_active !== false ? 'Aktif' : 'Nonaktif'}</span>
                   </div>
-                  <p style="font-size:13px;color:var(--muted);margin-top:4px">Panggilan: <b>${esc(m.nickname || '-')}</b> · Lahir: <b>${formatDate(m.birth_date)}</b> ${bday ? `(${bday.age - 1} tahun)` : ''}</p>
+                  <p style="font-size:13px;color:var(--muted);margin-top:4px">Panggilan: <b>${esc(m.nickname || '-')}</b> · Lahir: <b>${formatDate(m.birth_date)}</b> ${bday ? `(${bday.days === 0 ? bday.age : bday.age - 1} tahun)` : ''}</p>
                   <p style="font-size:13.5px;margin-top:6px;line-height:1.5">${esc(m.bio || 'Belum ada catatan biodata.')}</p>
                 </div>
                 <div style="display:flex;gap:10px">
@@ -2940,7 +2928,9 @@
             <div class="lb-media-wrap">
               <button class="lb-nav lb-prev" data-action="step-lightbox" data-step="-1">${ico('chevLeft', 18)}</button>
               ${m.media_type === 'video'
-          ? `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`
+          ? (m.drive_file_id || (m.preview_url || '').includes('drive.google.com')
+            ? `<iframe src="${esc(m.preview_url || `https://drive.google.com/file/d/${m.drive_file_id}/preview`)}" allow="autoplay; fullscreen" style="width:100%;max-width:900px;height:74vh;border:none;border-radius:6px;background:#000"></iframe>`
+            : `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`)
           : `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" class="${state.lightboxZoom ? 'zoomed' : ''}" data-action="zoom-lightbox" />`}
               <button class="lb-nav lb-next" data-action="step-lightbox" data-step="1">${ico('chevRight', 18)}</button>
             </div>
@@ -3010,13 +3000,21 @@
         return `
           <div class="modal-backdrop">
             <form id="global-upload-form" class="modal-box modal-lg">
-              <div class="modal-head"><h3>Unggah Foto &amp; Video</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
-              <div class="dropzone" id="upload-dropzone">
-                <div style="color:var(--muted);margin-bottom:6px">${ico('upload', 26)}</div>
-                <b style="font-weight:500">Tarik berkas foto atau video ke area ini, atau klik untuk memilih</b>
-                <p style="font-size:12px;color:var(--muted);margin-top:4px">Foto dioptimasi ke WebP (maks 1920px) beserta pratinjau 400px. Video maks ${Number(state.systemStats.max_video_mb) || 50} MB.</p>
-                <input type="file" id="upload-files-input" multiple accept="image/*,video/*" style="display:none" />
-                <div id="selected-files-info" style="margin-top:10px;font-size:12.5px;font-weight:500;color:var(--primary)"></div>
+              <div class="modal-head"><h3>Tambah Foto &amp; Video (Tautan Google Drive)</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="grid-3">
+                <div class="field" style="grid-column:span 2"><label>Judul Momen</label><input class="input" name="title" required placeholder="Contoh: Liburan Keluarga di Kaliurang" /></div>
+                <div class="field">
+                  <label>Jenis Media</label>
+                  <select class="select" name="media_type">
+                    <option value="photo">Foto</option>
+                    <option value="video">Video</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Tautan Google Drive atau URL Gambar/Video</label>
+                <input class="input" type="url" name="media_url" required placeholder="https://drive.google.com/file/d/..." />
+                <span style="font-size:11.5px;color:var(--muted)">Di Google Drive, klik <b>Bagikan (Share) → Siapa saja yang memiliki link (Viewer)</b> lalu salin tautannya ke sini.</span>
               </div>
               <div class="grid-3">
                 <div class="field"><label>Tanggal Momen</label><input class="input" type="date" name="taken_date" value="${todayParts().isoDate}" required /></div>
@@ -3036,12 +3034,6 @@
                   ${state.members.map((m) => `<label class="chip"><input type="checkbox" name="tag_members" value="${esc(m.id)}" /> ${esc(m.nickname || m.full_name)}</label>`).join('')}
                 </div>
               </div>
-              ${state.uploadProgressText ? `
-                <div>
-                  <div style="font-size:12px;font-weight:500;margin-bottom:5px">${esc(state.uploadProgressText)} (${state.uploadPercent}%)</div>
-                  <div class="progress-track"><div class="progress-fill" style="width:${state.uploadPercent}%"></div></div>
-                </div>
-              ` : ''}
               <div style="display:flex;justify-content:flex-end;gap:8px">
                 <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
                 <button type="submit" class="btn btn-primary">Simpan Dokumentasi</button>
@@ -3186,8 +3178,12 @@
         return `
           <div class="modal-backdrop">
             <form id="doc-upload-form" class="modal-box">
-              <div class="modal-head"><h3>Simpan Berkas Digital</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
-              <div class="field"><label>Berkas Dokumen (PDF, DOCX, JPG, PNG — Maks 20 MB)</label><input class="input" type="file" name="doc_file" accept=".pdf,.doc,.docx,image/*" required /></div>
+              <div class="modal-head"><h3>Simpan Berkas Digital (Tautan Google Drive)</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+              <div class="field">
+                <label>Tautan Google Drive atau URL Berkas (PDF / Scan / Word)</label>
+                <input class="input" type="url" name="doc_url" required placeholder="https://drive.google.com/file/d/..." />
+                <span style="font-size:11.5px;color:var(--muted)">Setel akses file di Google Drive ke <b>Siapa saja yang memiliki link (Viewer)</b> agar bisa dipratinjau di dalam brankas.</span>
+              </div>
               <div class="grid-2">
                 <div class="field"><label>Judul Dokumen</label><input class="input" name="title" required placeholder="Paspor RI - Rina" /></div>
                 <div class="field"><label>Kategori</label><select class="select" name="category">${DOC_CATEGORIES.map((c) => `<option>${c}</option>`).join('')}</select></div>
@@ -3225,20 +3221,25 @@
       if (state.activeModal === 'docPreview') {
         const d = visibleDocuments().find((x) => x.id === p.docId);
         if (!d) return '';
-        const isImg = (d.mime_type || '').startsWith('image/');
-        const isPdf = (d.mime_type || '').includes('pdf');
+        const isDrive = Boolean(d.drive_file_id || (d.preview_url || '').includes('drive.google.com'));
+        const isImg = !isDrive && (d.mime_type || '').startsWith('image/');
+        const isPdf = !isDrive && (d.mime_type || '').includes('pdf');
+        const previewSrc = d.preview_url || d.file_url;
         return `
           <div class="modal-backdrop">
             <div class="modal-box modal-lg">
               <div class="modal-head"><h3>${esc(d.title)}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
               <div style="background:#1c1a17;border-radius:8px;min-height:360px;display:grid;place-items:center;overflow:hidden;padding:12px">
                 ${isImg ? `<img src="${esc(d.file_url)}" alt="${esc(d.title)}" style="max-height:65vh;object-fit:contain" />`
-            : isPdf ? `<iframe src="${esc(d.file_url)}" style="width:100%;height:65vh;border:none;border-radius:6px;background:#fff"></iframe>`
-              : `<div style="color:#f3efe6;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">${esc(d.file_name)} (${formatBytes(d.file_size_bytes)})</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Berkas siap diunduh dalam format aslinya.</p></div>`}
+            : (isDrive || isPdf) ? `<iframe src="${esc(previewSrc)}" style="width:100%;height:65vh;border:none;border-radius:6px;background:#fff" allow="autoplay"></iframe>`
+              : `<div style="color:#f3efe6;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">${esc(d.file_name || d.title)}</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Berkas siap dibuka atau diunduh dari tautannya.</p></div>`}
               </div>
-              <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <span style="font-size:12.5px;color:var(--muted)">Kategori: <b>${esc(d.category)}</b> ${d.document_number ? `· Nomor: ${esc(d.document_number)}` : ''}</span>
-                <button type="button" class="btn btn-primary" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 14)} Unduh Berkas Asli</button>
+                <div style="display:flex;gap:8px">
+                  ${d.open_url ? `<a class="btn btn-outline" href="${esc(d.open_url)}" target="_blank" rel="noopener">${ico('link', 14)} Buka Tautan</a>` : ''}
+                  <button type="button" class="btn btn-primary" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 14)} Unduh Berkas</button>
+                </div>
               </div>
             </div>
           </div>
@@ -3491,14 +3492,22 @@
         const { default: JSZip } = await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');
         const zip = new JSZip();
         zip.file('cerita-album.txt', `Judul: ${album.title}\nKategori: ${album.category}\nTanggal: ${album.event_date}\nDeskripsi:\n${album.description || '-'}\n`);
+        const linksLog = [];
         for (let i = 0; i < items.length; i++) {
           const it = items[i];
-          const res = await fetch(it.file_url);
-          const blob = await res.blob();
-          const ext = it.media_type === 'video' ? 'mp4' : (it.mime_type?.includes('svg') ? 'svg' : 'webp');
-          const safeName = (it.title || `media_${i + 1}`).replace(/[^a-zA-Z0-9_-]/g, '_');
-          zip.file(`${String(i + 1).padStart(2, '0')}_${safeName}.${ext}`, blob);
+          linksLog.push(`${i + 1}. ${it.title} (${formatDate(it.taken_at)}) -> ${it.open_url || it.file_url}`);
+          try {
+            const res = await fetch(it.file_url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const blob = await res.blob();
+            const ext = it.media_type === 'video' ? 'mp4' : (it.mime_type?.includes('svg') ? 'svg' : 'webp');
+            const safeName = (it.title || `media_${i + 1}`).replace(/[^a-zA-Z0-9_-]/g, '_');
+            zip.file(`${String(i + 1).padStart(2, '0')}_${safeName}.${ext}`, blob);
+          } catch (_) {
+            // Tautan Google Drive lintas domain disimpan ke daftar tautan agar unduhan ZIP tetap berhasil.
+          }
         }
+        zip.file('daftar-tautan-media.txt', linksLog.join('\n'));
         const zipBlob = await zip.generateAsync({ type: 'blob' });
         triggerBlobDownload(zipBlob, `${album.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.zip`);
         notify('Album berhasil diunduh sebagai ZIP!', 'ok');
@@ -3689,7 +3698,12 @@
         else await saveRecord('media_reactions', recId, { id: recId, media_id: mediaId, member_id: state.currentUser.id, emoji_key: emojiKey, created_at: new Date().toISOString() });
         renderApp();
       }
-      else if (act === 'delete-comment') { await removeRecord('media_comments', btn.dataset.id); renderApp(); }
+      else if (act === 'delete-comment') {
+        const c = state.comments.find((x) => x.id === btn.dataset.id);
+        if (!c || !canManageItem(c.author_member_id)) return;
+        await removeRecord('media_comments', c.id);
+        renderApp();
+      }
       else if (act === 'delete-media') {
         const m = state.media.find((x) => x.id === btn.dataset.id);
         if (!m || !canManageItem(m.uploaded_by)) return;
@@ -3708,6 +3722,8 @@
       else if (act === 'edit-album') { state.activeModal = 'albumForm'; state.modalPayload = { album: state.albums.find((a) => a.id === btn.dataset.id) }; renderApp(); }
       else if (act === 'delete-album') {
         const id = btn.dataset.id;
+        const alb = state.albums.find((a) => a.id === id);
+        if (!alb || !canManageItem(alb.created_by)) return;
         await removeRecord('albums', id);
         await Promise.all(state.media.filter((m) => m.album_id === id).map((m) => saveRecord('media_items', m.id, { album_id: '' })));
         state.selectedAlbumId = null;
@@ -3723,6 +3739,8 @@
         }
       }
       else if (act === 'set-album-cover') {
+        const alb = state.albums.find((a) => a.id === btn.dataset.album);
+        if (!alb || !canManageItem(alb.created_by)) return;
         await saveRecord('albums', btn.dataset.album, { cover_url: btn.dataset.url });
         renderApp();
         notify('Foto sampul album diperbarui.', 'ok');
@@ -3735,7 +3753,11 @@
       else if (act === 'close-member-profile') { state.selectedMemberProfileId = null; renderApp(); }
       // Pohon Keluarga
       else if (act === 'open-relation-modal') { state.activeModal = 'relationForm'; renderApp(); }
-      else if (act === 'delete-relation') { await removeRecord('family_relations', btn.dataset.id); renderApp(); }
+      else if (act === 'delete-relation') {
+        if (!isAdmin()) return;
+        await removeRecord('family_relations', btn.dataset.id);
+        renderApp();
+      }
       else if (act === 'tree-zoom') { state.treeTransform.scale = Math.min(2.2, Math.max(0.4, +(state.treeTransform.scale + Number(btn.dataset.delta)).toFixed(2))); renderApp(); }
       else if (act === 'tree-reset') { state.treeTransform = { x: 40, y: 36, scale: 1 }; renderApp(); }
       else if (act === 'close-tree-node') { state.treeNodeModalId = null; renderApp(); }
@@ -3907,76 +3929,54 @@
         }
       }
 
-      // 3. Multi-Upload Foto & Video
+      // 3. Simpan Detail Foto & Video (Tautan Google Drive / URL)
       else if (form.id === 'global-upload-form') {
-        if (!pendingUploadFiles.length) { notify('Pilih minimal 1 file foto atau video terlebih dahulu.', 'err'); return; }
-        const takenDate = String(fd.get('taken_date') || todayParts().isoDate);
-        const locationName = String(fd.get('location_name') || '').trim();
-        const albumId = String(fd.get('album_id') || '');
-        const captionStory = String(fd.get('caption_story') || '').trim();
-        const taggedIds = fd.getAll('tag_members').map(String);
-        const maxVideoMb = Number(state.systemStats.max_video_mb) || 50;
-
-        const uploadedPaths = [];
         try {
-          for (let i = 0; i < pendingUploadFiles.length; i++) {
-            const file = pendingUploadFiles[i];
-            const isVideo = file.type.startsWith('video/');
-            state.uploadProgressText = `Memproses ${i + 1}/${pendingUploadFiles.length}: ${file.name}`;
-            state.uploadPercent = 15;
-            renderApp();
+          const title = String(fd.get('title') || '').trim();
+          const mediaType = String(fd.get('media_type') || 'photo');
+          const rawUrl = String(fd.get('media_url') || '').trim();
+          if (!title || !rawUrl) { notify('Judul dan tautan media wajib diisi.', 'err'); return; }
+          const parsed = parseMediaLink(rawUrl);
+          const takenDate = String(fd.get('taken_date') || todayParts().isoDate);
+          const locationName = String(fd.get('location_name') || '').trim();
+          const albumId = String(fd.get('album_id') || '');
+          const captionStory = String(fd.get('caption_story') || '').trim();
+          const taggedIds = fd.getAll('tag_members').map(String);
+          const id = uid('med');
+          const yr = Number(takenDate.slice(0, 4)) || todayParts().year;
 
-            const processed = isVideo ? await processVideoFile(file, maxVideoMb) : await processPhotoFile(file);
-            const id = uid('med');
-            const yr = Number(takenDate.slice(0, 4)) || todayParts().year;
-            const ext = isVideo ? (file.name.split('.').pop() || 'mp4') : (processed.mainBlob?.type === 'image/jpeg' ? 'jpg' : 'webp');
-
-            const mainRes = await uploadBlobToStorage(`family-media/originals/${yr}/${id}.${ext}`, processed.mainBlob, (pct) => {
-              state.uploadPercent = Math.round(20 + pct * 0.6);
-            });
-            if (mainRes.path) uploadedPaths.push(mainRes.path);
-            const thumbRes = await uploadBlobToStorage(`family-media/thumbnails/${yr}/${id}_thumb.webp`, processed.thumbBlob);
-            if (thumbRes.path) uploadedPaths.push(thumbRes.path);
-
-            const cleanTitle = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
-            const mediaDoc = {
-              id,
-              media_type: isVideo ? 'video' : 'photo',
-              title: cleanTitle,
-              caption_story: captionStory,
-              location_name: locationName,
-              file_url: mainRes.url,
-              storage_path: mainRes.path,
-              thumbnail_url: thumbRes.url,
-              thumbnail_path: thumbRes.path,
-              mime_type: processed.mainBlob?.type || (isVideo ? file.type : 'image/webp'),
-              file_size_bytes: processed.mainBlob.size,
-              width: processed.width,
-              height: processed.height,
-              duration_seconds: processed.duration,
-              taken_at: `${takenDate}T12:00:00Z`,
-              taken_year: yr,
-              taken_year_month: takenDate.slice(0, 7),
-              taken_mmdd: takenDate.slice(5, 10),
-              album_id: albumId,
-              sort_order: state.media.filter((x) => x.album_id === albumId).length + i + 1,
-              tagged_member_ids: taggedIds,
-              search_tokens: tokenize([cleanTitle, captionStory, locationName]),
-              uploaded_by: state.currentUser.id,
-              created_at: new Date().toISOString()
-            };
-            await saveRecord('media_items', id, mediaDoc);
-            await logActivity('upload', cleanTitle);
-          }
-          pendingUploadFiles = [];
+          const mediaDoc = {
+            id,
+            media_type: mediaType,
+            title,
+            caption_story: captionStory,
+            location_name: locationName,
+            open_url: parsed.openUrl,
+            file_url: mediaType === 'video' ? parsed.downloadUrl : parsed.viewUrl,
+            thumbnail_url: parsed.thumbUrl,
+            preview_url: parsed.previewUrl,
+            drive_file_id: parsed.driveId,
+            storage_path: '',
+            thumbnail_path: '',
+            mime_type: mediaType === 'video' ? 'video/mp4' : 'image/jpeg',
+            file_size_bytes: 0,
+            taken_at: `${takenDate}T12:00:00Z`,
+            taken_year: yr,
+            taken_year_month: takenDate.slice(0, 7),
+            taken_mmdd: takenDate.slice(5, 10),
+            album_id: albumId,
+            sort_order: state.media.filter((x) => x.album_id === albumId).length + 1,
+            tagged_member_ids: taggedIds,
+            search_tokens: tokenize([title, captionStory, locationName]),
+            uploaded_by: state.currentUser.id,
+            created_at: new Date().toISOString()
+          };
+          await saveRecord('media_items', id, mediaDoc);
+          await logActivity('upload', title);
           state.activeModal = null;
-          state.uploadProgressText = '';
           renderApp();
-          notify('Seluruh media berhasil dikompresi & disimpan!', 'ok');
+          notify('Detail foto/video berhasil disimpan!', 'ok');
         } catch (err) {
-          await Promise.all(uploadedPaths.map((p) => deleteStoragePath(p)));
-          state.uploadProgressText = '';
-          renderApp();
           notify(err.message, 'err');
         }
       }
@@ -4039,9 +4039,8 @@
           const avatarFile = fd.get('avatar_file');
           if (avatarFile && avatarFile.size > 0) {
             const img = await loadImg(avatarFile);
-            const av = await renderImageToWebp(img, 256, 0.8);
-            const up = await uploadBlobToStorage(`family-avatars/${id}_${Date.now()}.webp`, av.blob);
-            avatarUrl = up.url;
+            const av = await renderImageToWebp(img, 180, 0.72);
+            avatarUrl = await blobToDataUrl(av.blob);
           }
 
           const patch = {
@@ -4110,19 +4109,15 @@
         notify('Relasi silsilah ditambahkan.', 'ok');
       }
 
-      // 8. Form Unggah Berkas Digital (Tanpa Kompresi Destruktif)
+      // 8. Form Simpan Detail Berkas Digital (Tautan Google Drive / URL)
       else if (form.id === 'doc-upload-form') {
-        const file = fd.get('doc_file');
-        if (!file || !file.size) { notify('Pilih file berkas terlebih dahulu.', 'err'); return; }
-        if (file.size > 20 * 1048576) { notify('Ukuran berkas melebihi batas 20 MB.', 'err'); return; }
-        let uploadedPath = '';
         try {
+          const rawUrl = String(fd.get('doc_url') || '').trim();
+          const title = String(fd.get('title') || '').trim();
+          if (!rawUrl || !title) { notify('Judul dan tautan berkas wajib diisi.', 'err'); return; }
+          const parsed = parseMediaLink(rawUrl);
           const id = uid('doc');
           const ownerId = isAdmin() ? String(fd.get('owner_member_id') || state.currentUser.id) : state.currentUser.id;
-          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-          const uploaded = await uploadBlobToStorage(`family-documents/${ownerId}/${id}_${safeName}`, file);
-          uploadedPath = uploaded.path;
-          const title = String(fd.get('title') || '').trim();
           const category = String(fd.get('category') || 'Lainnya');
           const docNumber = String(fd.get('document_number') || '').trim();
           const notes = String(fd.get('notes') || '').trim();
@@ -4133,11 +4128,14 @@
             document_number: docNumber,
             owner_member_id: ownerId,
             visibility: String(fd.get('visibility') || 'private'),
-            file_url: uploaded.url,
-            storage_path: uploaded.path,
-            file_name: file.name,
-            mime_type: file.type || 'application/octet-stream',
-            file_size_bytes: file.size,
+            open_url: parsed.openUrl,
+            file_url: parsed.downloadUrl,
+            preview_url: parsed.previewUrl,
+            drive_file_id: parsed.driveId,
+            storage_path: '',
+            file_name: title,
+            mime_type: parsed.isDrive ? 'application/pdf' : 'application/octet-stream',
+            file_size_bytes: 0,
             issue_date: String(fd.get('issue_date') || ''),
             expiry_date: String(fd.get('expiry_date') || ''),
             notes,
@@ -4150,9 +4148,8 @@
           state.activeModal = null;
           resetVaultIdleTimer();
           renderApp();
-          notify('Berkas asli berhasil diamankan ke Vault!', 'ok');
+          notify('Detail & tautan berkas berhasil diamankan ke Brankas!', 'ok');
         } catch (err) {
-          if (uploadedPath) await deleteStoragePath(uploadedPath);
           notify(err.message, 'err');
         }
       }
