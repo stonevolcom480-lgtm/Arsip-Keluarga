@@ -2457,35 +2457,64 @@
       const members = state.members;
       const parentLinks = state.relations.filter((r) => r.relation_type === 'parent');
       const spouseLinks = state.relations.filter((r) => r.relation_type === 'spouse');
+      const siblingLinks = state.relations.filter((r) => r.relation_type === 'sibling');
+      const grandLinks = state.relations.filter((r) => r.relation_type === 'grandparent');
       const level = {};
       members.forEach((m) => { level[m.id] = 0; });
 
-      for (let i = 0; i < members.length + 2; i++) {
+      const parentsOf = {};
+      const childrenOf = {};
+      parentLinks.forEach((r) => {
+        (parentsOf[r.to_member_id] = parentsOf[r.to_member_id] || []).push(r.from_member_id);
+        (childrenOf[r.from_member_id] = childrenOf[r.from_member_id] || []).push(r.to_member_id);
+      });
+
+      // Kelompokkan pasangan eksplisit + co-parent implisit (dua orang tua dari anak yang sama) serta saudara
+      const pairMap = {};
+      const addPair = (a, b) => {
+        if (!a || !b || a === b) return;
+        (pairMap[a] = pairMap[a] || new Set()).add(b);
+        (pairMap[b] = pairMap[b] || new Set()).add(a);
+      };
+      spouseLinks.forEach((r) => addPair(r.from_member_id, r.to_member_id));
+      Object.values(parentsOf).forEach((pids) => {
+        for (let i = 0; i < pids.length; i++) {
+          for (let j = i + 1; j < pids.length; j++) addPair(pids[i], pids[j]);
+        }
+      });
+      const sibMap = {};
+      siblingLinks.forEach((r) => {
+        (sibMap[r.from_member_id] = sibMap[r.from_member_id] || new Set()).add(r.to_member_id);
+        (sibMap[r.to_member_id] = sibMap[r.to_member_id] || new Set()).add(r.from_member_id);
+      });
+
+      for (let i = 0; i < members.length + 3; i++) {
         parentLinks.forEach((r) => {
-          if (level[r.from_member_id] !== undefined && level[r.to_member_id] !== undefined) {
-            if (level[r.to_member_id] <= level[r.from_member_id]) {
-              level[r.to_member_id] = level[r.from_member_id] + 1;
-            }
+          if (level[r.from_member_id] !== undefined && level[r.to_member_id] !== undefined && level[r.to_member_id] <= level[r.from_member_id]) {
+            level[r.to_member_id] = level[r.from_member_id] + 1;
           }
         });
-        spouseLinks.forEach((r) => {
+        grandLinks.forEach((r) => {
+          if (level[r.from_member_id] !== undefined && level[r.to_member_id] !== undefined && level[r.to_member_id] < level[r.from_member_id] + 2) {
+            level[r.to_member_id] = level[r.from_member_id] + 2;
+          }
+        });
+        [...spouseLinks, ...siblingLinks].forEach((r) => {
           if (level[r.from_member_id] !== undefined && level[r.to_member_id] !== undefined) {
             const mx = Math.max(level[r.from_member_id], level[r.to_member_id]);
             level[r.from_member_id] = mx;
             level[r.to_member_id] = mx;
           }
         });
+        Object.entries(pairMap).forEach(([a, setB]) => {
+          setB.forEach((b) => {
+            if (level[a] !== undefined && level[b] !== undefined) {
+              const mx = Math.max(level[a], level[b]);
+              level[a] = mx; level[b] = mx;
+            }
+          });
+        });
       }
-
-      const spouseMap = {};
-      spouseLinks.forEach((r) => {
-        (spouseMap[r.from_member_id] = spouseMap[r.from_member_id] || []).push(r.to_member_id);
-        (spouseMap[r.to_member_id] = spouseMap[r.to_member_id] || []).push(r.from_member_id);
-      });
-      const parentsOf = {};
-      parentLinks.forEach((r) => {
-        (parentsOf[r.to_member_id] = parentsOf[r.to_member_id] || []).push(r.from_member_id);
-      });
 
       const rows = {};
       members.forEach((m) => {
@@ -2493,41 +2522,93 @@
         (rows[lv] = rows[lv] || []).push(m);
       });
 
-      const nodeW = 236, nodeH = 84, gapX = 36, gapY = 115;
       const lvKeys = Object.keys(rows).map(Number).sort((a, b) => a - b);
-
-      // Urutkan tiap generasi: pasangan bersebelahan dan anak ditempatkan tepat di bawah rata-rata X orang tuanya
       const colScore = {};
-      lvKeys.forEach((lv, rIdx) => {
-        const arr = rows[lv];
-        if (rIdx === 0) {
-          arr.sort((a, b) => String(a.birth_date || '').localeCompare(String(b.birth_date || '')));
-        } else {
-          arr.sort((a, b) => {
-            const pa = (parentsOf[a.id] || []).map((pid) => colScore[pid]).filter((v) => v !== undefined);
-            const pb = (parentsOf[b.id] || []).map((pid) => colScore[pid]).filter((v) => v !== undefined);
-            const sa = pa.length ? pa.reduce((x, y) => x + y, 0) / pa.length : 9999;
-            const sb = pb.length ? pb.reduce((x, y) => x + y, 0) / pb.length : 9999;
-            if (sa !== sb) return sa - sb;
-            return String(a.birth_date || '').localeCompare(String(b.birth_date || ''));
-          });
-        }
-        // Kelompokkan pasangan agar selalu bersebelahan
+      members.forEach((m, i) => { colScore[m.id] = i; });
+
+      const groupRowPairs = (arr) => {
         const grouped = [];
         const used = new Set();
         arr.forEach((m) => {
           if (used.has(m.id)) return;
           used.add(m.id);
           grouped.push(m);
-          (spouseMap[m.id] || []).forEach((sid) => {
-            const sp = arr.find((x) => x.id === sid && !used.has(x.id));
+          const partners = [...(pairMap[m.id] || [])];
+          partners.forEach((pid) => {
+            const sp = arr.find((x) => x.id === pid && !used.has(x.id));
             if (sp) { used.add(sp.id); grouped.push(sp); }
           });
         });
-        rows[lv] = grouped;
-        grouped.forEach((m, idx) => { colScore[m.id] = idx; });
-      });
+        return grouped;
+      };
 
+      const avgNeighborScore = (m, relIds) => {
+        const scores = relIds.map((id) => colScore[id]).filter((v) => v !== undefined);
+        return scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null;
+      };
+
+      // 2 pass: Top-down urutkan tiap generasi, lalu Bottom-up sejajarkan orang tua dengan posisi anak-anaknya
+      const isSpouse = (a, b) => spouseLinks.some((r) => (r.from_member_id === a && r.to_member_id === b) || (r.from_member_id === b && r.to_member_id === a));
+      const getSibs = (arr, m) => {
+        const pKey = [...(parentsOf[m.id] || [])].sort().join(',');
+        return arr.filter((o) => o.id !== m.id && ((pKey && pKey === [...(parentsOf[o.id] || [])].sort().join(',')) || (sibMap[m.id] && sibMap[m.id].has(o.id))));
+      };
+      const orderRowFamilies = (arr) => {
+        const ordered = [];
+        const seen = new Set();
+        arr.forEach((m) => {
+          if (seen.has(m.id)) return;
+          const spouse = arr.find((o) => !seen.has(o.id) && isSpouse(m.id, o.id));
+          if (spouse) {
+            seen.add(m.id);
+            seen.add(spouse.id);
+            getSibs(arr, m).filter((s) => !seen.has(s.id) && !isSpouse(s.id, spouse.id)).forEach((s) => { seen.add(s.id); ordered.push(s); });
+            ordered.push(m, spouse);
+            getSibs(arr, spouse).filter((s) => !seen.has(s.id)).forEach((s) => { seen.add(s.id); ordered.push(s); });
+          } else {
+            seen.add(m.id);
+            ordered.push(m);
+            getSibs(arr, m).filter((s) => !seen.has(s.id) && !arr.some((o) => isSpouse(s.id, o.id))).forEach((s) => { seen.add(s.id); ordered.push(s); });
+          }
+        });
+        return ordered;
+      };
+
+      for (let pass = 0; pass < 3; pass++) {
+        lvKeys.forEach((lv) => {
+          const arr = rows[lv];
+          arr.sort((a, b) => {
+            const pa = avgNeighborScore(a, parentsOf[a.id] || []);
+            const pb = avgNeighborScore(b, parentsOf[b.id] || []);
+            if (pa !== null && pb !== null && Math.abs(pa - pb) > 0.05) return pa - pb;
+            if (pa !== null && pb === null) return -1;
+            if (pa === null && pb !== null) return 1;
+            return String(a.birth_date || '').localeCompare(String(b.birth_date || ''));
+          });
+          rows[lv] = orderRowFamilies(arr);
+          rows[lv].forEach((m, idx) => { colScore[m.id] = idx; });
+        });
+
+        for (let rIdx = lvKeys.length - 2; rIdx >= 0; rIdx--) {
+          const lv = lvKeys[rIdx];
+          const arr = rows[lv];
+          const clusterScore = (m) => {
+            const ids = [m.id, ...(pairMap[m.id] || [])];
+            const allKids = ids.flatMap((id) => childrenOf[id] || []);
+            const sc = avgNeighborScore(m, allKids);
+            return sc !== null ? sc : colScore[m.id];
+          };
+          arr.sort((a, b) => {
+            const sa = clusterScore(a), sb = clusterScore(b);
+            if (Math.abs(sa - sb) > 0.05) return sa - sb;
+            return (colScore[a.id] ?? 0) - (colScore[b.id] ?? 0);
+          });
+          rows[lv] = groupRowPairs(orderRowFamilies(arr));
+          rows[lv].forEach((m, idx) => { colScore[m.id] = idx; });
+        }
+      }
+
+      const nodeW = 236, nodeH = 84, gapX = 36, gapY = 118;
       const maxCols = Math.max(1, ...Object.values(rows).map((r) => r.length));
       const totalWidth = Math.max(820, maxCols * (nodeW + gapX) + 80);
       const pos = {};
@@ -2542,11 +2623,11 @@
       });
 
       const totalHeight = Math.max(400, lvKeys.length * (nodeH + gapY) + 80);
-      return { pos, parentLinks, spouseLinks, totalWidth, totalHeight };
+      return { pos, parentLinks, spouseLinks, siblingLinks, grandLinks, parentsOf, totalWidth, totalHeight };
     }
 
     function buildTreeSvgMarkup(forExport = false) {
-      const { pos, parentLinks, spouseLinks, totalWidth, totalHeight } = computeTreeLayout();
+      const { pos, parentLinks, spouseLinks, siblingLinks, grandLinks, parentsOf, totalWidth, totalHeight } = computeTreeLayout();
       const isDark = !forExport && document.documentElement.getAttribute('data-theme') === 'dark';
       const cardFill = isDark ? '#24211d' : '#fcfbf8';
       const cardStroke = isDark ? '#3d3831' : '#d8d0c3';
@@ -2554,25 +2635,89 @@
       const textMain = isDark ? '#f3efe6' : '#1f1d1a';
       const textSub = isDark ? '#a0998e' : '#756f66';
       const accent = isDark ? '#8ab09d' : '#2f473c';
-      const lineStroke = isDark ? '#5c554b' : '#afa697';
+      const lineColors = isDark ? ['#7fa390', '#b8946e', '#7e9bb5', '#a3899e'] : ['#2f473c', '#8c5828', '#446680', '#70586d'];
       const t = forExport ? { x: 0, y: 0, scale: 1 } : state.treeTransform;
 
+      const spousePairsSet = new Set();
       const spouseLines = spouseLinks.map((r) => {
         const a = pos[r.from_member_id], b = pos[r.to_member_id];
         if (!a || !b) return '';
+        spousePairsSet.add([r.from_member_id, r.to_member_id].sort().join(':'));
         const x1 = a.x + a.w / 2, y1 = a.y + a.h / 2, x2 = b.x + b.w / 2, y2 = b.y + b.h / 2;
         return `<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8c5828" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="5" fill="${cardFill}" stroke="#8c5828" stroke-width="1.5"/></g>`;
       }).join('');
 
-      // Kurva Bezier halus agar tiap cabang orang tua -> anak terpisah jelas dan tidak menyambung antar keluarga berbeda
-      const pLines = parentLinks.map((r) => {
-        const p = pos[r.from_member_id], c = pos[r.to_member_id];
-        if (!p || !c) return '';
-        const x1 = p.x + p.w / 2, y1 = p.y + p.h;
-        const x2 = c.x + c.w / 2, y2 = c.y;
-        const dy = (y2 - y1) * 0.55;
-        return `<path d="M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}" fill="none" stroke="${lineStroke}" stroke-width="1.5"/>`;
+      // Kelompokkan anak per pasangan orang tua agar digambar sebagai satu pohon cabang T yang rapi (bukan garis miring bersilangan)
+      const familyGroups = {};
+      const childIds = [...new Set(parentLinks.map((r) => r.to_member_id))];
+      childIds.forEach((cid) => {
+        const pids = [...new Set(parentsOf[cid] || [])].filter((pid) => pos[pid]).sort();
+        if (!pids.length || !pos[cid]) return;
+        const key = pids.join('|');
+        (familyGroups[key] = familyGroups[key] || { pids, cids: [] }).cids.push(cid);
+      });
+
+      const familyLines = Object.values(familyGroups).map((grp, gIdx) => {
+        const stroke = lineColors[gIdx % lineColors.length];
+        const pNodes = grp.pids.map((pid) => pos[pid]);
+        const cNodes = grp.cids.map((cid) => pos[cid]);
+        const pBottom = Math.max(...pNodes.map((n) => n.y + n.h));
+        const cTop = Math.min(...cNodes.map((n) => n.y));
+        const trunkY = pBottom + 18;
+        const busY = pBottom + 44 + (gIdx % 3) * 12;
+
+        let d = '';
+        let trunkX = 0;
+        if (pNodes.length >= 2) {
+          const xs = pNodes.map((n) => n.x + n.w / 2).sort((a, b) => a - b);
+          const pairKey = grp.pids.slice(0, 2).sort().join(':');
+          trunkX = (xs[0] + xs[xs.length - 1]) / 2;
+          if (spousePairsSet.has(pairKey) && Math.abs(pNodes[0].y - pNodes[1].y) < 10) {
+            // Pasangan sudah terhubung di tengah kartu; turun langsung dari titik tengah pasangan
+            d += `M ${trunkX} ${pNodes[0].y + pNodes[0].h / 2 + 5} L ${trunkX} ${busY} `;
+          } else {
+            // Hubungkan co-parent di bawah kartu lalu turun satu batang utama
+            xs.forEach((px, i) => { d += `M ${px} ${pNodes[i].y + pNodes[i].h} L ${px} ${trunkY} `; });
+            d += `M ${xs[0]} ${trunkY} L ${xs[xs.length - 1]} ${trunkY} M ${trunkX} ${trunkY} L ${trunkX} ${busY} `;
+          }
+        } else {
+          trunkX = pNodes[0].x + pNodes[0].w / 2;
+          d += `M ${trunkX} ${pNodes[0].y + pNodes[0].h} L ${trunkX} ${busY} `;
+        }
+
+        const cXs = cNodes.map((n) => n.x + n.w / 2);
+        const minCx = Math.min(trunkX, ...cXs);
+        const maxCx = Math.max(trunkX, ...cXs);
+        if (Math.abs(maxCx - minCx) > 1) {
+          d += `M ${minCx} ${busY} L ${maxCx} ${busY} `;
+        }
+        cNodes.forEach((cn) => {
+          const cx = cn.x + cn.w / 2;
+          d += `M ${cx} ${busY} L ${cx} ${cn.y} `;
+        });
+        return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`;
       }).join('');
+
+      // Garis relasi saudara kandung (jika belum terhubung oleh orang tua yang sama) dan kakek/nenek langsung
+      const siblingLines = siblingLinks.map((r) => {
+        const a = pos[r.from_member_id], b = pos[r.to_member_id];
+        if (!a || !b) return '';
+        const pa = [...(parentsOf[r.from_member_id] || [])].sort().join('|');
+        const pb = [...(parentsOf[r.to_member_id] || [])].sort().join('|');
+        if (pa && pa === pb) return '';
+        const x1 = a.x + a.w / 2, x2 = b.x + b.w / 2, yTop = Math.min(a.y, b.y) - 12;
+        return `<path d="M ${x1} ${a.y} L ${x1} ${yTop} L ${x2} ${yTop} L ${x2} ${b.y}" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+      }).join('');
+
+      const grandLines = grandLinks.map((r) => {
+        const g = pos[r.from_member_id], c = pos[r.to_member_id];
+        if (!g || !c) return '';
+        const x1 = g.x + g.w / 2, y1 = g.y + g.h, x2 = c.x + c.w / 2, y2 = c.y;
+        const dy = (y2 - y1) * 0.5;
+        return `<path d="M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+      }).join('');
+
+      const pLines = familyLines + siblingLines + grandLines;
 
       const nodes = Object.values(pos).map((n) => {
         const m = n.member;
@@ -3217,8 +3362,13 @@
                   <div class="field">
                     <label>Jenis Hubungan</label>
                     <select class="select" name="relation_type">
-                      <option value="parent">Orang Tua dari</option>
-                      <option value="spouse">Pasangan dari</option>
+                      <option value="parent">Orang Tua dari →</option>
+                      <option value="child">Anak dari →</option>
+                      <option value="spouse">Pasangan (Suami / Istri) ↔</option>
+                      <option value="sibling">Saudara / Saudari Kandung ↔</option>
+                      <option value="grandparent">Kakek / Nenek dari →</option>
+                      <option value="grandchild">Cucu dari →</option>
+                      <option value="other">Kerabat Lainnya ↔</option>
                     </select>
                   </div>
                   <div class="field">
@@ -3234,8 +3384,9 @@
                   ${state.relations.map((r) => {
           const a = memberById(r.from_member_id)?.full_name || '?';
           const b = memberById(r.to_member_id)?.full_name || '?';
+          const relLabels = { parent: '→ orang tua dari →', spouse: '— pasangan —', sibling: '↔ saudara/saudari ↔', grandparent: '→ kakek/nenek dari →', other: '— kerabat —' };
           return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12.5px">
-                      <span><b>${esc(a)}</b> ${r.relation_type === 'parent' ? '→ orang tua dari →' : '— pasangan —'} <b>${esc(b)}</b></span>
+                      <span><b>${esc(a)}</b> ${relLabels[r.relation_type] || '—'} <b>${esc(b)}</b></span>
                       <button class="btn btn-sm btn-danger" data-action="delete-relation" data-id="${esc(r.id)}">Hapus</button>
                     </div>`;
         }).join('') || `<p style="font-size:12.5px;color:var(--muted)">Belum ada hubungan silsilah.</p>`}
@@ -4189,20 +4340,28 @@
 
       // 7. Form Relasi Pohon Keluarga
       else if (form.id === 'relation-form') {
-        const fromId = String(fd.get('from_id') || '');
-        const toId = String(fd.get('to_id') || '');
-        const relType = String(fd.get('relation_type') || 'parent');
+        let fromId = String(fd.get('from_id') || '');
+        let toId = String(fd.get('to_id') || '');
+        let relType = String(fd.get('relation_type') || 'parent');
         if (!fromId || !toId || fromId === toId) { notify('Pilih dua anggota keluarga yang berbeda.', 'err'); return; }
-        const dup = state.relations.some((r) => r.from_member_id === fromId && r.to_member_id === toId && r.relation_type === relType);
+        // Normalisasi arah relasi "Anak dari" dan "Cucu dari" ke arah atas->bawah agar pohon konsisten
+        if (relType === 'child') { [fromId, toId] = [toId, fromId]; relType = 'parent'; }
+        else if (relType === 'grandchild') { [fromId, toId] = [toId, fromId]; relType = 'grandparent'; }
+
+        const symTypes = ['spouse', 'sibling', 'other'];
+        const dup = state.relations.some((r) =>
+          (r.from_member_id === fromId && r.to_member_id === toId && r.relation_type === relType) ||
+          (symTypes.includes(relType) && r.from_member_id === toId && r.to_member_id === fromId && r.relation_type === relType)
+        );
         if (dup) { notify('Relasi tersebut sudah terdaftar.', 'err'); return; }
-        if (relType === 'parent') {
+        if (relType === 'parent' || relType === 'grandparent') {
           const isDescendant = (cur, target, seen = new Set()) => {
             if (cur === target) return true;
             if (seen.has(cur)) return false;
             seen.add(cur);
-            return state.relations.filter((r) => r.relation_type === 'parent' && r.from_member_id === cur).some((r) => isDescendant(r.to_member_id, target, seen));
+            return state.relations.filter((r) => (r.relation_type === 'parent' || r.relation_type === 'grandparent') && r.from_member_id === cur).some((r) => isDescendant(r.to_member_id, target, seen));
           };
-          if (isDescendant(toId, fromId)) { notify('Relasi orang tua melingkar tidak diizinkan.', 'err'); return; }
+          if (isDescendant(toId, fromId)) { notify('Relasi silsilah melingkar tidak diizinkan.', 'err'); return; }
         }
         const id = uid('rel');
         await saveRecord('family_relations', id, { id, from_member_id: fromId, to_member_id: toId, relation_type: relType, created_by: state.currentUser.id, created_at: new Date().toISOString() });
