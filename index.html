@@ -1301,7 +1301,6 @@
   storageBucket: "arsip-keluarga-inti.firebasestorage.app",
   messagingSenderId: "926235384195",
   appId: "1:926235384195:web:7670c7b8464ca5fcbf3eb6"
-    };
 
     // ==================== PWA SERVICE WORKER (1-FILE BLOB) ====================
     if ('serviceWorker' in navigator) {
@@ -2146,10 +2145,13 @@
       const reactTotal = state.reactions.filter((r) => r.media_id === m.id).length;
       const comTotal = state.comments.filter((c) => c.media_id === m.id).length;
       const pill = customPill || (m.media_type === 'video' ? `Video${m.duration_seconds ? ` · ${m.duration_seconds}d` : ''}` : '');
+      const imgSrc = m.thumbnail_url || m.file_url;
       return `
         <div class="media-card" data-action="open-lightbox" data-id="${esc(m.id)}">
           <div class="media-thumb-wrap">
-            <img src="${esc(m.thumbnail_url || m.file_url)}" alt="${esc(m.title)}" loading="lazy" />
+            ${imgSrc
+              ? `<img src="${esc(imgSrc)}" alt="${esc(m.title)}" loading="lazy" />`
+              : `<div style="height:100%;display:grid;place-items:center;color:var(--muted);font-size:12px;gap:4px;text-align:center;padding:12px"><div>${ico(m.media_type === 'video' ? 'play' : 'image', 26)}</div><span>Belum ada tautan</span></div>`}
             ${pill ? `<span class="media-type-pill">${esc(pill)}</span>` : ''}
           </div>
           <div class="media-card-body">
@@ -2434,6 +2436,22 @@
     }
 
     // ==================== 5. MENU POHON KELUARGA (SILSILAH SVG INTERAKTIF) ====================
+    function wrapNameLines(name, maxLen = 22) {
+      const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return ['Anggota'];
+      const lines = [''];
+      words.forEach((w) => {
+        const cur = lines[lines.length - 1];
+        if (!cur) lines[lines.length - 1] = w;
+        else if (cur.length + 1 + w.length <= maxLen) lines[lines.length - 1] = `${cur} ${w}`;
+        else if (lines.length < 2) lines.push(w);
+        else lines[1] = `${lines[1]} ${w}`;
+      });
+      if (lines[1] && lines[1].length > maxLen) lines[1] = lines[1].slice(0, maxLen - 1) + '…';
+      if (lines[0].length > maxLen) lines[0] = lines[0].slice(0, maxLen - 1) + '…';
+      return lines;
+    }
+
     function computeTreeLayout() {
       const members = state.members;
       const parentLinks = state.relations.filter((r) => r.relation_type === 'parent');
@@ -2458,31 +2476,71 @@
         });
       }
 
+      const spouseMap = {};
+      spouseLinks.forEach((r) => {
+        (spouseMap[r.from_member_id] = spouseMap[r.from_member_id] || []).push(r.to_member_id);
+        (spouseMap[r.to_member_id] = spouseMap[r.to_member_id] || []).push(r.from_member_id);
+      });
+      const parentsOf = {};
+      parentLinks.forEach((r) => {
+        (parentsOf[r.to_member_id] = parentsOf[r.to_member_id] || []).push(r.from_member_id);
+      });
+
       const rows = {};
       members.forEach((m) => {
         const lv = level[m.id] || 0;
         (rows[lv] = rows[lv] || []).push(m);
       });
-      Object.values(rows).forEach((arr) => {
-        arr.sort((a, b) => String(a.birth_date || '').localeCompare(String(b.birth_date || '')));
+
+      const nodeW = 236, nodeH = 84, gapX = 36, gapY = 115;
+      const lvKeys = Object.keys(rows).map(Number).sort((a, b) => a - b);
+
+      // Urutkan tiap generasi: pasangan bersebelahan dan anak ditempatkan tepat di bawah rata-rata X orang tuanya
+      const colScore = {};
+      lvKeys.forEach((lv, rIdx) => {
+        const arr = rows[lv];
+        if (rIdx === 0) {
+          arr.sort((a, b) => String(a.birth_date || '').localeCompare(String(b.birth_date || '')));
+        } else {
+          arr.sort((a, b) => {
+            const pa = (parentsOf[a.id] || []).map((pid) => colScore[pid]).filter((v) => v !== undefined);
+            const pb = (parentsOf[b.id] || []).map((pid) => colScore[pid]).filter((v) => v !== undefined);
+            const sa = pa.length ? pa.reduce((x, y) => x + y, 0) / pa.length : 9999;
+            const sb = pb.length ? pb.reduce((x, y) => x + y, 0) / pb.length : 9999;
+            if (sa !== sb) return sa - sb;
+            return String(a.birth_date || '').localeCompare(String(b.birth_date || ''));
+          });
+        }
+        // Kelompokkan pasangan agar selalu bersebelahan
+        const grouped = [];
+        const used = new Set();
+        arr.forEach((m) => {
+          if (used.has(m.id)) return;
+          used.add(m.id);
+          grouped.push(m);
+          (spouseMap[m.id] || []).forEach((sid) => {
+            const sp = arr.find((x) => x.id === sid && !used.has(x.id));
+            if (sp) { used.add(sp.id); grouped.push(sp); }
+          });
+        });
+        rows[lv] = grouped;
+        grouped.forEach((m, idx) => { colScore[m.id] = idx; });
       });
 
-      const nodeW = 200, nodeH = 76, gapX = 48, gapY = 110;
       const maxCols = Math.max(1, ...Object.values(rows).map((r) => r.length));
-      const totalWidth = Math.max(760, maxCols * (nodeW + gapX) + 80);
+      const totalWidth = Math.max(820, maxCols * (nodeW + gapX) + 80);
       const pos = {};
-      const lvKeys = Object.keys(rows).map(Number).sort((a, b) => a - b);
 
       lvKeys.forEach((lv, rowIdx) => {
         const arr = rows[lv];
         const rowW = arr.length * nodeW + (arr.length - 1) * gapX;
         const startX = (totalWidth - rowW) / 2;
         arr.forEach((m, colIdx) => {
-          pos[m.id] = { x: Math.round(startX + colIdx * (nodeW + gapX)), y: 50 + rowIdx * (nodeH + gapY), w: nodeW, h: nodeH, member: m };
+          pos[m.id] = { x: Math.round(startX + colIdx * (nodeW + gapX)), y: 48 + rowIdx * (nodeH + gapY), w: nodeW, h: nodeH, member: m };
         });
       });
 
-      const totalHeight = Math.max(380, lvKeys.length * (nodeH + gapY) + 90);
+      const totalHeight = Math.max(400, lvKeys.length * (nodeH + gapY) + 80);
       return { pos, parentLinks, spouseLinks, totalWidth, totalHeight };
     }
 
@@ -2495,7 +2553,7 @@
       const textMain = isDark ? '#f3efe6' : '#1f1d1a';
       const textSub = isDark ? '#a0998e' : '#756f66';
       const accent = isDark ? '#8ab09d' : '#2f473c';
-      const lineStroke = isDark ? '#575046' : '#b8afa0';
+      const lineStroke = isDark ? '#5c554b' : '#afa697';
       const t = forExport ? { x: 0, y: 0, scale: 1 } : state.treeTransform;
 
       const spouseLines = spouseLinks.map((r) => {
@@ -2505,27 +2563,31 @@
         return `<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8c5828" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="5" fill="${cardFill}" stroke="#8c5828" stroke-width="1.5"/></g>`;
       }).join('');
 
+      // Kurva Bezier halus agar tiap cabang orang tua -> anak terpisah jelas dan tidak menyambung antar keluarga berbeda
       const pLines = parentLinks.map((r) => {
         const p = pos[r.from_member_id], c = pos[r.to_member_id];
         if (!p || !c) return '';
         const x1 = p.x + p.w / 2, y1 = p.y + p.h;
         const x2 = c.x + c.w / 2, y2 = c.y;
-        const midY = (y1 + y2) / 2;
-        return `<path d="M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}" fill="none" stroke="${lineStroke}" stroke-width="1.5"/>`;
+        const dy = (y2 - y1) * 0.55;
+        return `<path d="M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}" fill="none" stroke="${lineStroke}" stroke-width="1.5"/>`;
       }).join('');
 
       const nodes = Object.values(pos).map((n) => {
         const m = n.member;
         const yr = m.birth_date ? m.birth_date.slice(0, 4) : '';
         const initials = (m.nickname || m.full_name || 'K').split(' ').map((s) => s[0]).join('').slice(0, 2).toUpperCase();
+        const nameLines = wrapNameLines(m.full_name, 21);
+        const twoLines = nameLines.length > 1;
         return `
           <g class="tree-node" data-node-id="${esc(m.id)}" transform="translate(${n.x},${n.y})" style="cursor:pointer">
             <rect width="${n.w}" height="${n.h}" rx="8" fill="${cardFill}" stroke="${cardStroke}" stroke-width="1.2"/>
-            <circle cx="32" cy="38" r="19" fill="${circleFill}" stroke="${cardStroke}" stroke-width="1"/>
-            <text x="32" y="43" text-anchor="middle" font-size="13" fill="${textMain}" font-family="Georgia, serif">${esc(initials)}</text>
-            <text x="60" y="31" font-size="13.5" fill="${textMain}" font-family="Georgia, serif">${esc((m.full_name || '').slice(0, 18))}</text>
-            <text x="60" y="48" font-size="11" fill="${accent}" font-family="sans-serif">${esc(m.family_role)}${yr ? ` · ${esc(yr)}` : ''}</text>
-            <text x="60" y="63" font-size="10" fill="${textSub}" font-family="sans-serif">${forExport ? esc(formatDate(m.birth_date)) : 'Lihat profil &amp; foto'}</text>
+            <circle cx="30" cy="${n.h / 2}" r="18" fill="${circleFill}" stroke="${cardStroke}" stroke-width="1"/>
+            <text x="30" y="${n.h / 2 + 4.5}" text-anchor="middle" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(initials)}</text>
+            <text x="58" y="${twoLines ? 26 : 32}" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(nameLines[0])}</text>
+            ${twoLines ? `<text x="58" y="42" font-size="12.5" fill="${textMain}" font-family="Georgia, serif">${esc(nameLines[1])}</text>` : ''}
+            <text x="58" y="${twoLines ? 59 : 50}" font-size="11" fill="${accent}" font-family="sans-serif">${esc(m.family_role)}${yr ? ` · ${esc(yr)}` : ''}</text>
+            <text x="58" y="${twoLines ? 73 : 65}" font-size="10" fill="${textSub}" font-family="sans-serif">${forExport ? esc(formatDate(m.birth_date)) : 'Lihat profil &amp; foto'}</text>
           </g>
         `;
       }).join('');
@@ -2685,7 +2747,8 @@
                         <span style="font-size:11.5px;color:var(--muted)">${formatBytes(d.file_size_bytes)} · ${d.visibility === 'family' ? 'Bersama' : 'Pribadi'}</span>
                         <div style="display:flex;gap:6px">
                           <button class="btn btn-sm btn-outline" data-action="preview-doc" data-id="${esc(d.id)}">${ico('eye', 13)} Lihat</button>
-                          <button class="btn btn-sm btn-soft" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 13)} Unduh</button>
+                          ${canEdit ? `<button class="btn btn-sm btn-outline" data-action="edit-doc" data-id="${esc(d.id)}" title="Sunting / Tambah Tautan">${ico('edit', 13)}</button>` : ''}
+                          ${d.file_url ? `<button class="btn btn-sm btn-soft" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 13)} Unduh</button>` : ''}
                           ${canEdit ? `<button class="btn btn-sm btn-danger" data-action="delete-doc" data-id="${esc(d.id)}" title="Hapus">${ico('trash', 13)}</button>` : ''}
                         </div>
                       </div>
@@ -2921,17 +2984,19 @@
                 ${m.media_type === 'photo' ? `<button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,0.1);color:#f5f2eb;border-color:rgba(255,255,255,0.15)" data-action="zoom-lightbox">${ico('zoom', 13)} Perbesar</button>` : ''}
               </div>
               <div style="display:flex;gap:8px">
-                <button class="btn btn-sm btn-primary" data-action="download-file" data-url="${esc(m.file_url)}" data-name="${esc((m.title || 'media').replace(/\s+/g, '_'))}">${ico('download', 13)} Unduh</button>
+                ${m.file_url ? `<button class="btn btn-sm btn-primary" data-action="download-file" data-url="${esc(m.file_url)}" data-name="${esc((m.title || 'media').replace(/\s+/g, '_'))}">${ico('download', 13)} Unduh</button>` : ''}
                 ${canEdit ? `<button class="btn btn-sm btn-danger" data-action="delete-media" data-id="${esc(m.id)}" title="Hapus">${ico('trash', 13)}</button>` : ''}
               </div>
             </div>
             <div class="lb-media-wrap">
               <button class="lb-nav lb-prev" data-action="step-lightbox" data-step="-1">${ico('chevLeft', 18)}</button>
-              ${m.media_type === 'video'
-          ? (m.drive_file_id || (m.preview_url || '').includes('drive.google.com')
-            ? `<iframe src="${esc(m.preview_url || `https://drive.google.com/file/d/${m.drive_file_id}/preview`)}" allow="autoplay; fullscreen" style="width:100%;max-width:900px;height:74vh;border:none;border-radius:6px;background:#000"></iframe>`
-            : `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`)
-          : `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" class="${state.lightboxZoom ? 'zoomed' : ''}" data-action="zoom-lightbox" />`}
+              ${!m.file_url && !m.drive_file_id
+          ? `<div style="text-align:center;color:#d6d0c4;padding:30px"><div>${ico('image', 42)}</div><p style="margin-top:10px">Belum ada tautan Google Drive / URL media.</p><p style="font-size:12px;opacity:0.75;margin-top:4px">Anda bisa menambahkannya di panel kanan.</p></div>`
+          : m.media_type === 'video'
+            ? (m.drive_file_id || (m.preview_url || '').includes('drive.google.com')
+              ? `<iframe src="${esc(m.preview_url || `https://drive.google.com/file/d/${m.drive_file_id}/preview`)}" allow="autoplay; fullscreen" style="width:100%;max-width:900px;height:74vh;border:none;border-radius:6px;background:#000"></iframe>`
+              : `<video src="${esc(m.file_url)}" controls autoplay playsinline></video>`)
+            : `<img src="${esc(m.file_url)}" alt="${esc(m.title)}" class="${state.lightboxZoom ? 'zoomed' : ''}" data-action="zoom-lightbox" />`}
               <button class="lb-nav lb-next" data-action="step-lightbox" data-step="1">${ico('chevRight', 18)}</button>
             </div>
           </div>
@@ -2945,8 +3010,9 @@
             ${canEdit ? `
               <form id="lb-story-form" data-id="${esc(m.id)}" style="display:flex;flex-direction:column;gap:8px">
                 <input class="input" name="title" value="${esc(m.title)}" placeholder="Judul momen" required />
+                <input class="input" type="url" name="media_url" value="${esc(m.open_url || m.file_url || '')}" placeholder="Tautan Google Drive / URL (opsional)" />
                 <textarea class="textarea" name="caption_story" placeholder="Tuliskan cerita di balik foto ini...">${esc(m.caption_story || '')}</textarea>
-                <button type="submit" class="btn btn-sm btn-soft" style="align-self:flex-end">Simpan Catatan</button>
+                <button type="submit" class="btn btn-sm btn-soft" style="align-self:flex-end">Simpan Perubahan</button>
               </form>
             ` : `<p style="font-size:13.5px;line-height:1.6;background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--border)">${esc(m.caption_story || 'Belum ada catatan cerita untuk momen ini.')}</p>`}
 
@@ -3012,9 +3078,9 @@
                 </div>
               </div>
               <div class="field">
-                <label>Tautan Google Drive atau URL Gambar/Video</label>
-                <input class="input" type="url" name="media_url" required placeholder="https://drive.google.com/file/d/..." />
-                <span style="font-size:11.5px;color:var(--muted)">Di Google Drive, klik <b>Bagikan (Share) → Siapa saja yang memiliki link (Viewer)</b> lalu salin tautannya ke sini.</span>
+                <label>Tautan Google Drive atau URL Gambar/Video (Opsional)</label>
+                <input class="input" type="url" name="media_url" placeholder="https://drive.google.com/file/d/... (bisa ditambahkan nanti)" />
+                <span style="font-size:11.5px;color:var(--muted)">Boleh dikosongkan dulu dan diisi nanti. Untuk Google Drive, pastikan akses link disetel ke <b>Viewer</b>.</span>
               </div>
               <div class="grid-3">
                 <div class="field"><label>Tanggal Momen</label><input class="input" type="date" name="taken_date" value="${todayParts().isoDate}" required /></div>
@@ -3122,9 +3188,14 @@
                   </div>
                 </div>
               ` : ''}
-              <div style="display:flex;justify-content:flex-end;gap:8px">
-                <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan</button>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div>
+                  ${m.id && adminMode && m.id !== state.currentUser.id ? `<button type="button" class="btn btn-danger" data-action="delete-member" data-id="${esc(m.id)}">${ico('trash', 14)} Hapus Anggota</button>` : ''}
+                </div>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
+                  <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
               </div>
             </form>
           </div>
@@ -3175,40 +3246,41 @@
       }
 
       if (state.activeModal === 'docForm') {
+        const d = p.doc || {};
         return `
           <div class="modal-backdrop">
-            <form id="doc-upload-form" class="modal-box">
-              <div class="modal-head"><h3>Simpan Berkas Digital (Tautan Google Drive)</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
+            <form id="doc-upload-form" class="modal-box" data-id="${esc(d.id || '')}">
+              <div class="modal-head"><h3>${d.id ? 'Sunting Berkas Digital' : 'Simpan Berkas Digital'}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
               <div class="field">
-                <label>Tautan Google Drive atau URL Berkas (PDF / Scan / Word)</label>
-                <input class="input" type="url" name="doc_url" required placeholder="https://drive.google.com/file/d/..." />
-                <span style="font-size:11.5px;color:var(--muted)">Setel akses file di Google Drive ke <b>Siapa saja yang memiliki link (Viewer)</b> agar bisa dipratinjau di dalam brankas.</span>
+                <label>Tautan Google Drive atau URL Berkas (Opsional)</label>
+                <input class="input" type="url" name="doc_url" value="${esc(d.open_url || d.file_url || '')}" placeholder="https://drive.google.com/file/d/... (boleh diisi belakangan)" />
+                <span style="font-size:11.5px;color:var(--muted)">Boleh dikosongkan dulu dan ditambahkan nanti. Untuk Google Drive, setel akses link ke <b>Viewer</b>.</span>
               </div>
               <div class="grid-2">
-                <div class="field"><label>Judul Dokumen</label><input class="input" name="title" required placeholder="Paspor RI - Rina" /></div>
-                <div class="field"><label>Kategori</label><select class="select" name="category">${DOC_CATEGORIES.map((c) => `<option>${c}</option>`).join('')}</select></div>
+                <div class="field"><label>Judul Dokumen</label><input class="input" name="title" value="${esc(d.title || '')}" required placeholder="Paspor RI - Rina" /></div>
+                <div class="field"><label>Kategori</label><select class="select" name="category">${DOC_CATEGORIES.map((c) => `<option ${d.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
               </div>
               <div class="grid-2">
                 <div class="field">
                   <label>Pemilik Dokumen</label>
                   <select class="select" name="owner_member_id" ${!isAdmin() ? 'disabled' : ''}>
-                    ${state.members.map((m) => `<option value="${esc(m.id)}" ${state.currentUser.id === m.id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}
+                    ${state.members.map((m) => `<option value="${esc(m.id)}" ${(d.owner_member_id || state.currentUser.id) === m.id ? 'selected' : ''}>${esc(m.full_name)}</option>`).join('')}
                   </select>
                 </div>
                 <div class="field">
                   <label>Lingkup Akses</label>
                   <select class="select" name="visibility">
-                    <option value="private">Pribadi (Pemilik &amp; Admin)</option>
-                    <option value="family">Bersama Seluruh Keluarga</option>
+                    <option value="private" ${d.visibility !== 'family' ? 'selected' : ''}>Pribadi (Pemilik &amp; Admin)</option>
+                    <option value="family" ${d.visibility === 'family' ? 'selected' : ''}>Bersama Seluruh Keluarga</option>
                   </select>
                 </div>
               </div>
               <div class="grid-3">
-                <div class="field"><label>Nomor Dokumen</label><input class="input" name="document_number" placeholder="NIK / Nomor Seri" /></div>
-                <div class="field"><label>Tanggal Terbit</label><input class="input" type="date" name="issue_date" /></div>
-                <div class="field"><label>Berlaku Sampai</label><input class="input" type="date" name="expiry_date" /></div>
+                <div class="field"><label>Nomor Dokumen</label><input class="input" name="document_number" value="${esc(d.document_number || '')}" placeholder="NIK / Nomor Seri" /></div>
+                <div class="field"><label>Tanggal Terbit</label><input class="input" type="date" name="issue_date" value="${esc(d.issue_date || '')}" /></div>
+                <div class="field"><label>Berlaku Sampai</label><input class="input" type="date" name="expiry_date" value="${esc(d.expiry_date || '')}" /></div>
               </div>
-              <div class="field"><label>Catatan Lokasi Fisik</label><textarea class="textarea" name="notes" placeholder="Map arsip laci ruang kerja"></textarea></div>
+              <div class="field"><label>Catatan Lokasi Fisik</label><textarea class="textarea" name="notes" placeholder="Map arsip laci ruang kerja">${esc(d.notes || '')}</textarea></div>
               <div style="display:flex;justify-content:flex-end;gap:8px">
                 <button type="button" class="btn btn-outline" data-action="close-modal">Batal</button>
                 <button type="submit" class="btn btn-primary">Simpan ke Brankas</button>
@@ -3221,16 +3293,18 @@
       if (state.activeModal === 'docPreview') {
         const d = visibleDocuments().find((x) => x.id === p.docId);
         if (!d) return '';
+        const hasFile = Boolean(d.file_url || d.drive_file_id);
         const isDrive = Boolean(d.drive_file_id || (d.preview_url || '').includes('drive.google.com'));
-        const isImg = !isDrive && (d.mime_type || '').startsWith('image/');
-        const isPdf = !isDrive && (d.mime_type || '').includes('pdf');
+        const isImg = hasFile && !isDrive && (d.mime_type || '').startsWith('image/');
+        const isPdf = hasFile && !isDrive && (d.mime_type || '').includes('pdf');
         const previewSrc = d.preview_url || d.file_url;
         return `
           <div class="modal-backdrop">
             <div class="modal-box modal-lg">
               <div class="modal-head"><h3>${esc(d.title)}</h3><button type="button" class="icon-btn" data-action="close-modal">${ico('close', 15)}</button></div>
               <div style="background:#1c1a17;border-radius:8px;min-height:360px;display:grid;place-items:center;overflow:hidden;padding:12px">
-                ${isImg ? `<img src="${esc(d.file_url)}" alt="${esc(d.title)}" style="max-height:65vh;object-fit:contain" />`
+                ${!hasFile ? `<div style="color:#d6d0c4;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">Belum ada tautan berkas terpasang.</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Klik tombol sunting pada kartu dokumen untuk menambahkan link Google Drive.</p></div>`
+            : isImg ? `<img src="${esc(d.file_url)}" alt="${esc(d.title)}" style="max-height:65vh;object-fit:contain" />`
             : (isDrive || isPdf) ? `<iframe src="${esc(previewSrc)}" style="width:100%;height:65vh;border:none;border-radius:6px;background:#fff" allow="autoplay"></iframe>`
               : `<div style="color:#f3efe6;text-align:center;padding:30px"><div>${ico('file', 36)}</div><p style="margin-top:10px">${esc(d.file_name || d.title)}</p><p style="font-size:12px;opacity:0.7;margin-top:4px">Berkas siap dibuka atau diunduh dari tautannya.</p></div>`}
               </div>
@@ -3238,7 +3312,7 @@
                 <span style="font-size:12.5px;color:var(--muted)">Kategori: <b>${esc(d.category)}</b> ${d.document_number ? `· Nomor: ${esc(d.document_number)}` : ''}</span>
                 <div style="display:flex;gap:8px">
                   ${d.open_url ? `<a class="btn btn-outline" href="${esc(d.open_url)}" target="_blank" rel="noopener">${ico('link', 14)} Buka Tautan</a>` : ''}
-                  <button type="button" class="btn btn-primary" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 14)} Unduh Berkas</button>
+                  ${d.file_url ? `<button type="button" class="btn btn-primary" data-action="download-file" data-url="${esc(d.file_url)}" data-name="${esc(d.file_name || d.title)}">${ico('download', 14)} Unduh Berkas</button>` : ''}
                 </div>
               </div>
             </div>
@@ -3749,6 +3823,20 @@
       // Anggota
       else if (act === 'new-member') { state.activeModal = 'memberForm'; state.modalPayload = {}; renderApp(); }
       else if (act === 'edit-member') { state.activeModal = 'memberForm'; state.modalPayload = { member: memberById(btn.dataset.id) }; renderApp(); }
+      else if (act === 'delete-member') {
+        const id = btn.dataset.id;
+        if (!isAdmin() || !id || id === state.currentUser.id) return;
+        const target = memberById(id);
+        if (!target) return;
+        await removeRecord('family_members', id);
+        const orphanRels = state.relations.filter((r) => r.from_member_id === id || r.to_member_id === id);
+        await Promise.all(orphanRels.map((r) => removeRecord('family_relations', r.id)));
+        state.activeModal = null;
+        if (state.selectedMemberProfileId === id) state.selectedMemberProfileId = null;
+        if (state.treeNodeModalId === id) state.treeNodeModalId = null;
+        renderApp();
+        notify(`Anggota ${target.full_name} berhasil dihapus.`, 'ok');
+      }
       else if (act === 'open-member-profile') { state.activeMenu = 'members'; state.selectedMemberProfileId = btn.dataset.id; renderApp(); }
       else if (act === 'close-member-profile') { state.selectedMemberProfileId = null; renderApp(); }
       // Pohon Keluarga
@@ -3792,7 +3880,8 @@
       else if (act === 'pin-back') { state.pinBuffer = state.pinBuffer.slice(0, -1); renderApp(); }
       else if (act === 'pin-clear') { state.pinBuffer = ''; renderApp(); }
       else if (act === 'lock-vault') { state.vaultUnlocked = false; state.pinBuffer = ''; renderApp(); notify('Brankas dikunci kembali.', 'info'); }
-      else if (act === 'new-doc') { state.activeModal = 'docForm'; renderApp(); }
+      else if (act === 'new-doc') { state.activeModal = 'docForm'; state.modalPayload = {}; renderApp(); }
+      else if (act === 'edit-doc') { state.activeModal = 'docForm'; state.modalPayload = { doc: visibleDocuments().find((x) => x.id === btn.dataset.id) }; renderApp(); }
       else if (act === 'preview-doc') { state.activeModal = 'docPreview'; state.modalPayload = { docId: btn.dataset.id }; resetVaultIdleTimer(); renderApp(); }
       else if (act === 'delete-doc') {
         const d = state.documents.find((x) => x.id === btn.dataset.id);
@@ -3929,14 +4018,14 @@
         }
       }
 
-      // 3. Simpan Detail Foto & Video (Tautan Google Drive / URL)
+      // 3. Simpan Detail Foto & Video (Tautan Google Drive / URL Opsional)
       else if (form.id === 'global-upload-form') {
         try {
           const title = String(fd.get('title') || '').trim();
           const mediaType = String(fd.get('media_type') || 'photo');
           const rawUrl = String(fd.get('media_url') || '').trim();
-          if (!title || !rawUrl) { notify('Judul dan tautan media wajib diisi.', 'err'); return; }
-          const parsed = parseMediaLink(rawUrl);
+          if (!title) { notify('Judul momen wajib diisi.', 'err'); return; }
+          const parsed = rawUrl ? parseMediaLink(rawUrl) : { driveId: '', openUrl: '', viewUrl: '', thumbUrl: '', previewUrl: '', downloadUrl: '' };
           const takenDate = String(fd.get('taken_date') || todayParts().isoDate);
           const locationName = String(fd.get('location_name') || '').trim();
           const albumId = String(fd.get('album_id') || '');
@@ -3952,7 +4041,7 @@
             caption_story: captionStory,
             location_name: locationName,
             open_url: parsed.openUrl,
-            file_url: mediaType === 'video' ? parsed.downloadUrl : parsed.viewUrl,
+            file_url: rawUrl ? (mediaType === 'video' ? parsed.downloadUrl : parsed.viewUrl) : '',
             thumbnail_url: parsed.thumbUrl,
             preview_url: parsed.previewUrl,
             drive_file_id: parsed.driveId,
@@ -3981,16 +4070,27 @@
         }
       }
 
-      // 4. Simpan Cerita & Komentar di Lightbox
+      // 4. Simpan Cerita, Tautan & Komentar di Lightbox
       else if (form.id === 'lb-story-form') {
         const id = form.dataset.id;
         const m = state.media.find((x) => x.id === id);
         if (!m) return;
         const title = String(fd.get('title') || '').trim();
         const caption_story = String(fd.get('caption_story') || '').trim();
-        await saveRecord('media_items', id, { title, caption_story, search_tokens: tokenize([title, caption_story, m.location_name]) });
+        const rawUrl = String(fd.get('media_url') || '').trim();
+        const parsed = rawUrl ? parseMediaLink(rawUrl) : { driveId: '', openUrl: '', viewUrl: '', thumbUrl: '', previewUrl: '', downloadUrl: '' };
+        await saveRecord('media_items', id, {
+          title,
+          caption_story,
+          open_url: parsed.openUrl,
+          file_url: rawUrl ? (m.media_type === 'video' ? parsed.downloadUrl : parsed.viewUrl) : '',
+          thumbnail_url: parsed.thumbUrl,
+          preview_url: parsed.previewUrl,
+          drive_file_id: parsed.driveId,
+          search_tokens: tokenize([title, caption_story, m.location_name])
+        });
         renderApp();
-        notify('Judul & cerita momen tersimpan.', 'ok');
+        notify('Detail, tautan & cerita momen tersimpan.', 'ok');
       }
       else if (form.id === 'lb-comment-form') {
         const mediaId = form.dataset.id;
@@ -4109,19 +4209,21 @@
         notify('Relasi silsilah ditambahkan.', 'ok');
       }
 
-      // 8. Form Simpan Detail Berkas Digital (Tautan Google Drive / URL)
+      // 8. Form Simpan / Sunting Detail Berkas Digital (Tautan Google Drive / URL Opsional)
       else if (form.id === 'doc-upload-form') {
         try {
           const rawUrl = String(fd.get('doc_url') || '').trim();
           const title = String(fd.get('title') || '').trim();
-          if (!rawUrl || !title) { notify('Judul dan tautan berkas wajib diisi.', 'err'); return; }
-          const parsed = parseMediaLink(rawUrl);
-          const id = uid('doc');
-          const ownerId = isAdmin() ? String(fd.get('owner_member_id') || state.currentUser.id) : state.currentUser.id;
+          if (!title) { notify('Judul dokumen wajib diisi.', 'err'); return; }
+          const id = form.dataset.id || uid('doc');
+          const existing = state.documents.find((x) => x.id === id) || {};
+          const parsed = rawUrl ? parseMediaLink(rawUrl) : { isDrive: false, driveId: '', openUrl: '', previewUrl: '', downloadUrl: '' };
+          const ownerId = isAdmin() ? String(fd.get('owner_member_id') || existing.owner_member_id || state.currentUser.id) : (existing.owner_member_id || state.currentUser.id);
           const category = String(fd.get('category') || 'Lainnya');
           const docNumber = String(fd.get('document_number') || '').trim();
           const notes = String(fd.get('notes') || '').trim();
           const docData = {
+            ...existing,
             id,
             title,
             category,
@@ -4140,15 +4242,16 @@
             expiry_date: String(fd.get('expiry_date') || ''),
             notes,
             search_tokens: tokenize([title, category, docNumber, notes]),
-            uploaded_by: state.currentUser.id,
-            created_at: new Date().toISOString()
+            uploaded_by: existing.uploaded_by || state.currentUser.id,
+            created_at: existing.created_at || new Date().toISOString(),
+            updated_at: new Date().toISOString()
           };
           await saveRecord('documents', id, docData);
-          await logActivity('vault', title);
+          if (!existing.id) await logActivity('vault', title);
           state.activeModal = null;
           resetVaultIdleTimer();
           renderApp();
-          notify('Detail & tautan berkas berhasil diamankan ke Brankas!', 'ok');
+          notify('Detail berkas berhasil disimpan ke Brankas!', 'ok');
         } catch (err) {
           notify(err.message, 'err');
         }
